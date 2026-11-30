@@ -1,0 +1,50 @@
+<div class="header-container">
+    <div class="wrapper">
+        <div class="header-section">
+
+            <!-- left-section -->
+            <div class="left-section">
+
+                <!-- app-logo -->
+                <div class="app-logo" (click)="goToHome()">
+                    <div class="logo-icon">
+                        <!-- <p>icon</p> -->
+                    </div>
+                    <div class="logo-text">
+                        <p class="font-dark">Shop</p>
+                        <p class="font-purple">Sphere</p>
+                    </div>
+                </div>
+
+                <!-- nav-btn -->
+                <div class="nav-btn">
+                    <p (click)="goToHome()" [class.active]="isUrlActive('/')">Home</p>
+                    <p (click)="goToProducts()" [class.active]="isUrlActive('/product')">Products</p>
+                    <p (click)="goToAdmin()" [class.active]="isUrlActive('/admin')">Admin demo</p>
+                </div>
+            </div>
+
+            <!-- right-section -->
+            <div class="right-section">
+
+                <!-- search-bar -->
+                <div class="search-bar">
+
+                </div>
+
+                <!-- user-added-products -->
+                <div class="user-added-products">
+                    <div class="wishlist" (click)="goToWishlist()">
+                        <p>icon</p>
+                        <p>1</p>
+                    </div>
+
+                    <div class="bag" (click)="goToBag()">
+                        <p>Bag</p>
+                        <p>1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

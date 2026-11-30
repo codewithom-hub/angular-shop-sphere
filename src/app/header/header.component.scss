@@ -1,0 +1,83 @@
+@use 'colors' as *;
+
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+
+    .left-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+
+        .app-logo {
+            display: flex;
+            gap: 10px;
+
+            .logo-text {
+                display: flex;
+            }
+        }
+
+        .nav-btn {
+            display: flex;
+        }
+    }
+
+    .right-section {
+        display: flex;
+
+        .user-added-products {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+
+            .wishlist,
+            .bag {
+                display: flex;
+                gap: 10px;
+            }
+        }
+    }
+}
+
+.nav-btn {
+    font-size: 14px;
+    font-weight: 500;
+    color: $light-bold;
+    
+    p {
+        cursor: pointer;
+        margin: 0;
+        padding: 9px 13px;
+        border-radius: 10px;
+
+        &:hover {
+            color: $purple;
+        }
+    }
+}
+
+.active {
+    background-color: $btn-fill;
+    border: 1px solid $nav-btn-border;
+    border-radius: 10px;
+    color: $purple;
+}
+
+.app-logo {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 19px;
+}
+
+.user-added-products{
+
+    p{
+        color: $light-bold;
+        font-weight: 500;
+        font-size: 14px;
+    }
+}

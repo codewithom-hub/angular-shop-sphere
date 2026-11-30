@@ -1,0 +1,22 @@
+@use 'colors' as *;
+
+.app-container{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .header{
+        border-bottom: 1px solid $border;
+        padding: 5px 0;
+    }
+
+    .main{
+        flex: 1;
+        background-color: $app-bg;
+    }
+
+    .footer{
+        border-top: 1px solid $border;
+        padding: 8px 0;
+    }
+}
