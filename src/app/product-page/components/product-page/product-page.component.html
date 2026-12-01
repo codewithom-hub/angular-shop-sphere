@@ -1,38 +1,132 @@
 <div class="product-conatiner">
     <div class="wrapper">
         <div class="product-page">
-            <div class="product-card-list">
-                @for(product of productList; track product.id){
-                    <div class="product-card">
-    
-                        <div class="image-container">
-                            <img [src]="product.images[0]" [alt]="product.title" width="100" height="100">
-                        </div>
-    
-                        <div class="category-tag">
-                            <span>{{product.category}}</span>
-                        </div>
-    
-                        <div class="name">
-                            <p class="font-dark">{{product.title}}</p>
-                        </div>
-    
-                        <div class="price">
-                            <p>{{product.price}}</p>
-                        </div>
-    
-                        <div class="info">
-                            <div class="rating">
-                                <p>{{product.rating}}</p>
-                            </div>
-        
-                            <div class="stock">
-                                <p>In stock</p>
-                            </div>
-                        </div>
-                    </div>
-                }
+            <div class="header">
+                <div class="eyebrow">
+                    <p class="font-purple">THE COLLECTION</p>
+                </div>
+                <div class="heading">
+                    <p class="font-dark">All Products</p>
+                </div>
+                <div class="tag">
+                    <p>Explore the pieces made to fit you everyday.</p>
+                </div>
             </div>
+
+            <div class="main">
+                <div class="filter-container">
+                    
+                    <!-- filter form -->
+                    <form [formGroup]="filterForm" class="filter-card">
+
+                        <!-- header -->
+                        <div class="head-text">
+                            <p class="font-dark">Filter</p>
+                            @if(hasActiveFilters()){
+                            <p class="font-purple filter-clear" (click)="clearFilters()"> Clear </p>
+                            }
+                        </div>
+
+                        <!-- search input -->
+                        <div class="serach-input">
+                            <p class="inp-label">Search</p>
+                            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                <input matInput placeholder="Product name" formControlName="search">
+                            </mat-form-field>
+                        </div>
+
+                        <!-- category-select -->
+                        <div class="category-select">
+                            <p class="inp-label">Category</p>
+                            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                <mat-select value="allcategory" formControlName="category">
+                                    <mat-option value="allcategory">All categories</mat-option>
+                                    @for(category of categoryList; track category){
+                                    <mat-option [value]="category" class="inp-label">{{category | titlecase}}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <!-- slider -->
+                        <div class="silder">
+                            <div class="label-container">
+                                <p class="inp-label">Maximum price</p>
+                                <label class="inp-label">{{slider.value | currency:'INR':'symbol':'1.0-0'}}</label>
+                            </div>
+                            <mat-slider max=1000000 min=0 step=0 class="price-slider" subscriptSizing="dynamic">
+                                <input matSliderThumb #slider formControlName="maxPrice" class="silde-style">
+                            </mat-slider>
+                        </div>
+
+                        <!-- sortBy-select -->
+                        <div class="sortBy-select">
+                            <p class="inp-label">Sort by</p>
+                            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                <mat-select value="popularity" formControlName="sortBy">
+                                    <mat-option value="popularity">Popularity</mat-option>
+                                    <mat-option value="low-high">Price: low to high</mat-option>
+                                    <mat-option value="high-low">Price: high to low</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="product-card-list">
+                    @for(product of productList; track product.id){
+                    <div class="product-card">
+
+                        <div class="image-container">
+                            <img [src]="product.images[0]" [alt]="product.title">
+                        </div>
+
+                        <div class="product-details">
+                            <div class="category-tag">
+                                <span>{{product.category | titlecase }}</span>
+                            </div>
+
+                            <div class="name">
+                                <p class="font-dark">{{product.title}}</p>
+                            </div>
+                        </div>
+
+
+                        <div class="aligned-info">
+                            <div class="price">
+                                <p>&#8377;{{Math.trunc(product.price)}}</p>
+                            </div>
+                            <div class="info">
+                                <div class="rating">
+                                    <p><mat-icon>star</mat-icon></p>
+                                    <p>{{product.rating}}</p>
+                                </div>
+                                <p>&CenterDot;</p>
+                                <div class="stock">
+                                    <p>In stock</p>
+                                </div>
+                            </div>
+
+                            <div class="add-to-btns">
+                                <button mat-flat-button class="bag-btn">
+                                    <div class="btn-text">
+                                        <p><mat-icon>add</mat-icon></p>
+                                        <p>Add to bag</p>
+                                    </div>
+                                </button>
+
+                                <button mat-flat-button class="wishlist-btn">
+                                    <p><mat-icon>favorite_outline</mat-icon></p>
+                                </button>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    }
+                </div>
+            </div>
+
         </div>
     </div>
 </div>
