@@ -8,6 +8,10 @@
     .header{
         border-bottom: 1px solid $border;
         padding: 5px 0;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background-color: $white-bg;
     }
 
     .main{
@@ -18,5 +22,7 @@
     .footer{
         border-top: 1px solid $border;
         padding: 8px 0;
+        background-color: $white-bg;
+
     }
 }
