@@ -1,19 +1,28 @@
 import { Injectable } from '@angular/core';
-import { Product } from '../../models/product.model';
+import { Bag } from '../../models/bag.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BagService {
 
-  bagList:Product[] = []
+  bagList: Bag[] = []
 
   constructor() { }
 
-  addToBag(product:any){
-    this.bagList.push(product);
-    console.log(this.bagList)
+  addToBag(product: any) {
+
+    const isAdded = this.bagList.find(
+      item => item.id === product.id
+    );
+
+    if (isAdded) {
+      isAdded.quantity++;
+    } else {
+      this.bagList.push({
+        ...product,
+        quantity: 1
+      });
+    }
   }
-
-
 }
