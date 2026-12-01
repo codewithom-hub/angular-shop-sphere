@@ -44,11 +44,10 @@
     align-items: center;
     background-color: $white-bg;
     border-radius: 12px;
-    border: 1px solid $border;
+    border: 1px solid $card-border;
     padding: 12px 15px 20px 15px;
     flex-shrink: 0; //temp
     height: fit-content; //temp
-    margin: 12px 0;
 
     .head-text {
         display: flex;
@@ -197,7 +196,7 @@
 
             mat-icon {
                 width: 13px;
-                font-size: 16px;
+                font-size: 17px;
                 display: flex;
                 align-items: center;
             }
@@ -207,8 +206,8 @@
             min-width: 30px;
 
             mat-icon {
-                width: 15px;
-                font-size: 16px;
+                width: 17px;
+                font-size: 17px;
                 display: flex;
                 align-items: center;
             }

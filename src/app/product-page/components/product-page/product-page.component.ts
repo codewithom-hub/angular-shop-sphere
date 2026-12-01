@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
 import { Product } from '../../../models/product.model';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { BagService } from '../../../shared-services/bag-services/bag.service';
 
 @Component({
   selector: 'app-product-page',
@@ -20,6 +21,7 @@ export class ProductPageComponent implements OnInit {
   constructor(
     private routes: Router,
     private dataService: ProductServiceService,
+    private bagService: BagService,
     private fb: FormBuilder
   ) {
     this.filterForm = this.fb.group({
@@ -47,6 +49,8 @@ export class ProductPageComponent implements OnInit {
     });
   }
 
+
+  //filter form methods
   hasActiveFilters(): boolean {
     const current = this.filterForm.value;
     return (
@@ -59,5 +63,11 @@ export class ProductPageComponent implements OnInit {
 
   clearFilters() {
     this.filterForm.reset(this.defaultFilters);
+  }
+
+
+  //add to abg methods
+  addProduct(product:any){
+    this.bagService.addToBag(product);
   }
 }

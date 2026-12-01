@@ -84,4 +84,20 @@
     .wishlist, .bag{
         cursor: pointer;
     }
+
+    .wishlist {
+            display: flex;
+            align-items: center;
+            color: $purple;
+            font-size: 13px;
+            font-weight: 400;
+            gap: 8px;
+
+            mat-icon {
+                width: 17px;
+                font-size: 17px;
+                display: flex;
+                align-items: center;
+            }
+        }
 }
