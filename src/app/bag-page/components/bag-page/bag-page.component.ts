@@ -14,7 +14,19 @@ export class BagPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.bagData = this.bagService.bagList
+  }
 
-    console.log(this.bagData)
+
+
+  removeItem(product:any){
+    this.bagService.removeFromBag(product)
+  }
+
+  addQuantity(product:any){
+    this.bagService.addToBag(product)
+  }
+
+  removeQuantity(product:any){
+    
   }
 }

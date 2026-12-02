@@ -13,31 +13,36 @@
             <div class="main">
                 <!-- product-list -->
                 <div class="product-list">
-                    <div class="product">
-                        <!-- image -->
-                        <div class="img-container">
-                            <img src="" alt="image">
-                        </div>
-
-                        <!-- detail -->
-                        <div class="product-detail">
-                            <p class="name">Name</p>
-                            <p class="price">price</p>
-
-                            <div class="quantity">
-                                <button>-</button>
-                                <p>1</p>
-                                <button>+</button>
+                    @for(bagItem of bagData; track bagItem.id){
+                        <div class="product">
+                            <!-- image -->
+                            <div class="img-container">
+                                <img [src]="bagItem.images[0]" alt="image">
                             </div>
+    
+                            <!-- detail -->
+                            <div class="product-detail">
+                                <div class="details">
+                                    <p class="name">{{bagItem.title}}</p>
+                                    <p class="price">Price: {{bagItem.price | currency:'INR':'symbol':'1.0-0'}}</p>
+                                </div>
+    
+                                <div class="quantity">
+                                    <button mat-flat-button class="decrement-btn" (click)="removeQuantity(bagItem)"><p class="font-purple">-</p></button>
+                                    <p>{{bagItem.quantity}}</p>
+                                    <button mat-flat-button class="increment-btn" (click)="addQuantity(bagItem)"><p class="font-purple">+</p></button>
+                                </div>
+                            </div>
+    
+                            <!-- total -->
+                            <div class="total-price">
+                                <p class="font-dark">Total Price</p>
+                                <p class="font-dark">{{ bagItem.price * bagItem.quantity | currency:'INR':'symbol':'1.0-0'}}</p>
+                                <button mat-flat-button class="remove-btn" (click)="removeItem(bagItem)"><p class="font-purple">Remove</p></button>
+                            </div>
+    
                         </div>
-
-                        <!-- total -->
-                        <div class="total-price">
-                            <p>total price</p>
-                            <button>remove</button>
-                        </div>
-
-                    </div>
+                    }
                 </div>
 
                 <!-- order summary -->

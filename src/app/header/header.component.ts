@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
+import { BagService } from '../shared-services/bag-services/bag.service';
+import { Bag } from '../models/bag.model';
 
 
 @Component({
@@ -12,9 +14,20 @@ import { Router } from '@angular/router';
     MatIconModule
   ]
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit{
 
-  constructor( private route:Router){}
+  bagItemList: Bag[] = []
+  ItemCount: number = 0
+
+  constructor( private route : Router, private bagData : BagService){}
+
+  ngOnInit(): void {
+    this.bagItemList = this.bagData.bagList
+
+    this.bagData.bagCount$.subscribe(count => {
+      this.ItemCount = count;
+    })
+  }
 
   isUrlActive(routePath: string){
     return this.route.url === routePath;
