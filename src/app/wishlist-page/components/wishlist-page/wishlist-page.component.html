@@ -1,1 +1,51 @@
-<p>wishlist-page works!</p>
+<div class="product-card-list">
+    @for(product of wishlistedProducts; track product.id){
+    <div class="product-card">
+
+        <div class="image-container">
+            <img [src]="product.images[0]" [alt]="product.title">
+        </div>
+
+        <div class="product-details">
+            <div class="category-tag">
+                <span>{{product.category | titlecase }}</span>
+            </div>
+
+            <div class="name">
+                <p class="font-dark">{{product.title}}</p>
+            </div>
+        </div>
+
+
+        <div class="aligned-info">
+            <div class="price">
+                <p>&#8377;{{Math.trunc(product.price)}}</p>
+            </div>
+            <div class="info">
+                <div class="rating">
+                    <p><mat-icon>star</mat-icon></p>
+                    <p>{{product.rating}}</p>
+                </div>
+                <p>&CenterDot;</p>
+                <div class="stock">
+                    <p>In stock</p>
+                </div>
+            </div>
+
+            <div class="add-to-btns">
+                <button mat-flat-button class="bag-btn">
+                    <div class="btn-text" (click)="addProduct(product)">
+                        <p><mat-icon>add</mat-icon></p>
+                        <p>Add to bag</p>
+                    </div>
+                </button>
+
+                <button mat-flat-button class="wishlist-btn" (click)="addToWishlist(product)">
+                    <p><mat-icon>favorite_outline</mat-icon></p>
+                </button>
+            </div>
+        </div>
+
+    </div>
+    }
+</div>

@@ -10,6 +10,8 @@ export class WishlistService {
 
   constructor() { }
 
+  
+
   addToWishlist(product:any){
     this.wishlistProductList.push(product)
   }

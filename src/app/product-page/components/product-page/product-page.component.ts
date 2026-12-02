@@ -4,6 +4,7 @@ import { ProductServiceService } from '../../../shared-services/product-services
 import { Product } from '../../../models/product.model';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { BagService } from '../../../shared-services/bag-services/bag.service';
+import { WishlistService } from '../../../shared-services/wishlist-services/wishlist.service';
 
 @Component({
   selector: 'app-product-page',
@@ -16,20 +17,19 @@ export class ProductPageComponent implements OnInit {
   categoryList = []
   value = 0;
   filterForm: FormGroup
+  wishlisted: Boolean = false
 
   Math = Math;
   constructor(
     private routes: Router,
     private dataService: ProductServiceService,
     private bagService: BagService,
+    private wishlistService: WishlistService,
     private fb: FormBuilder
   ) {
-    this.filterForm = this.fb.group({
-      search: [''],
-      category: ['allcategory'],
-      maxPrice: 0,
-      sortBy: ['popularity']
-    });
+    this.filterForm = this.fb.group(
+      this.defaultFilters
+    );
   }
 
   defaultFilters = {
@@ -67,7 +67,45 @@ export class ProductPageComponent implements OnInit {
 
 
   //add to abg methods
-  addProduct(product:any){
+  addProduct(product: any) {
     this.bagService.addToBag(product);
+  }
+
+
+  addToWishlist(product: any) {
+    this.wishlistService.addToWishlist(product);
+  }
+
+  //filter product
+  get filteredProducts(): Product[] {
+    const { search, category, maxPrice, sortBy } = this.filterForm.value;
+
+    let result = [...this.productList];
+
+    // Filter by name
+    if (search?.trim()) {
+      const term = search.toLowerCase();
+      result = result.filter(p => p.title.toLowerCase().includes(term));
+    }
+
+    // Filter by category
+    if (category !== 'allcategory') {
+      result = result.filter(p => p.category === category);
+    }
+
+    // Filter by max price
+    if (maxPrice > 0) {
+      result = result.filter(p => p.price >= maxPrice);
+    }
+
+    // Sort
+    switch (sortBy) {
+      case 'low-high': result.sort((a, b) => a.price - b.price); break;
+      case 'high-low': result.sort((a, b) => b.price - a.price); break;
+      case 'popularity': result.sort((a, b) => b.rating - a.rating); break;
+      default: break;
+    }
+
+    return result;
   }
 }
