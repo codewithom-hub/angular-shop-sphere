@@ -1,0 +1,121 @@
+<div class="checkout-page-container">
+    <div class="wrapper">
+        <div class="checkout-page">
+
+            <div class="header">
+                <div class="eyebrow">
+                    <p class="font-purple">ALMOST THERE</p>
+                </div>
+                <div class="heading">
+                    <p class="font-dark">Checkout</p>
+                </div>
+            </div>
+
+            <div class="main">
+                <div class="checkout-container">
+                    <div class="checkout-form">
+                        <div class="form-head">
+                            <p class="font-dark">Contact and delivery details</p>
+                        </div>
+                        <form class="order-detail-form" [formGroup]="orderForm">
+
+                            <div class="user-name">
+                                <p class="font-dark">Full name</p>
+                                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                    <input matInput formControlName="name">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="online-info flex-fields">
+                                <div class="email">
+                                    <p class="font-dark">Email</p>
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="email-mat">
+                                        <input matInput formControlName="email">
+                                    </mat-form-field>
+                                </div>
+                                <div class="phone">
+                                    <p class="font-dark">Phone</p>
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="phone-mat">
+                                        <input matInput formControlName="phone">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="add">
+                                <p class="font-dark">Address</p>
+                                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                    <input matInput formControlName="address">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="add-detail flex-fields">
+                                <div class="city">
+                                    <p class="font-dark">City</p>
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                        <input matInput formControlName="city">
+                                    </mat-form-field>
+                                </div>
+                                <div class="pin-code">
+                                    <p class="font-dark">PIN code</p>
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                        <input matInput formControlName="pinCode">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="delivery-info flex-fields">
+                                <div class="delivery">
+                                    <p class="font-dark">Delivery</p>
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                        <mat-select value="Standard" formControlName="delivery">
+                                            <mat-option value="Standard" class="inp-label">Standard</mat-option>
+                                            <mat-option value="Express" class="inp-label">Express</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="payment">
+                                    <p class="font-dark">Payment</p>
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                        <mat-select value="COD" formControlName="payment">
+                                            <mat-option value="COD" class="inp-label">Cash on Delivery</mat-option>
+                                            <mat-option value="UPI" class="inp-label">UPI</mat-option>
+                                            <mat-option value="Card" class="inp-label">Card</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="order-btn">
+                                <button mat-flat-button>Place order</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="order-summary-conatiner">
+                    <div class="order-summary">
+                        <div class="heading">
+                            <p>Order summary</p>
+                        </div>
+
+                        <div class="product-list">
+                            <div class="product">
+                                <p>Laptop</p>
+                                <p>₹ price</p>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <div class="total-final-price">
+                            <p>Total</p>
+                            <!-- <p>{{totalPrice | currency:'INR':'symbol':'1.0-0' }}</p> -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

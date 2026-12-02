@@ -1,0 +1,96 @@
+@use 'colors' as *;
+
+.header {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    margin-bottom: 30px;
+
+    p {
+        margin: 4px;
+    }
+
+    .eyebrow {
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .heading {
+        font-weight: 500;
+        font-size: 23px;
+    }
+
+    .tag {
+        color: $light-bold;
+        font-weight: 400;
+        font-size: 14px;
+    }
+}
+
+.flex-fields {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+    
+    .email, .phone, .delivery, .payment, .city, .pin-code{
+        flex-grow: 1;
+    }
+}
+
+.checkout-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: $white-bg;
+    border-radius: 12px;
+    border: 1px solid $card-border;
+    padding: 12px 15px 20px 15px;
+}
+
+.main {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    .checkout-container {
+        width: 800px;
+    }
+
+    .order-summary-conatiner {
+        width: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: $white-bg;
+        border-radius: 12px;
+        border: 1px solid $card-border;
+        padding: 12px 15px 20px 15px;
+
+
+        .product-list{
+            display: flex;
+            flex-direction: column;
+        }
+        .product{
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+}
+
+
+::ng-deep .mat-mdc-unelevated-button {
+    --mdc-filled-button-container-color: #{$btn-fill};
+    --mdc-filled-button-container-shape: 8px;
+    --mat-filled-button-horizontal-padding: 10px;
+    --mdc-filled-button-container-height: 35px;
+}
+
+::ng-deep .mat-mdc-form-field {
+    --mdc-outlined-text-field-container-shape: 12px;
+    --mdc-outlined-text-field-outline-color: #e5e8f2;
+    --mdc-outlined-text-field-hover-outline-color: #e5e8f2;
+    --mdc-outlined-text-field-focus-outline-color: #5429c7;
+    width: 100%;
+    --mat-select-focused-arrow-color: #5429c7;
+}

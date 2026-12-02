@@ -13,6 +13,9 @@ export class BagService {
   private bagCountSubject  = new BehaviorSubject<number>(0)
   bagCount$ = this.bagCountSubject.asObservable()
 
+  private subtotalSubject  = new BehaviorSubject<number>(0)
+  subTotal$ = this.subtotalSubject.asObservable()
+
   //add item
   addToBag(product: any) {
     const isAdded = this.bagList.find(
@@ -29,6 +32,7 @@ export class BagService {
     }
 
     this.updateCount();
+    this.updateSubtotal();
   }
 
   //remove item
@@ -40,19 +44,17 @@ export class BagService {
     if (index !== -1) {
       this.bagList.splice(index, 1);
       this.updateCount(); 
+      this.updateSubtotal();
     }
-  }
-
-  removeItemQuantity(product: any){
-    const index = this.bagList.findIndex(
-      item => item.id === product.id
-    )
-
-    
   }
 
   //update count
   private updateCount(): void{
     this.bagCountSubject.next(this.bagList.length)
+  }
+
+   updateSubtotal(): void{
+    //subtotal of products
+    this.subtotalSubject.next(this.bagList.reduce((sum, item) => sum + Number(item.price * item.quantity || 0), 0)) ;
   }
 }

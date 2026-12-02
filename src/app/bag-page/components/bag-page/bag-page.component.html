@@ -28,9 +28,9 @@
                                 </div>
     
                                 <div class="quantity">
-                                    <button mat-flat-button class="decrement-btn" (click)="removeQuantity(bagItem)"><p class="font-purple">-</p></button>
+                                    <button mat-flat-button class="decrement-btn" (click)="decreaseQuantity(bagItem)"><p class="font-purple">-</p></button>
                                     <p>{{bagItem.quantity}}</p>
-                                    <button mat-flat-button class="increment-btn" (click)="addQuantity(bagItem)"><p class="font-purple">+</p></button>
+                                    <button mat-flat-button class="increment-btn" (click)="increaseQuantity(bagItem)"><p class="font-purple">+</p></button>
                                 </div>
                             </div>
     
@@ -50,16 +50,16 @@
                     <div class="summary">
                         <!-- header -->
                         <div class="head">
-                            <p>Order Summary</p>
+                            <p class="font-dark">Order Summary</p>
                         </div>
 
                         <div class="order-info">
                             <div class="subtotal">
-                                <p>subtotal</p>
-                                <p>price</p>
+                                <p class="gray-text">Subtotal</p>
+                                <p>{{subtotal | currency:'INR':'symbol':'1.0-0' }}</p>
                             </div>
                             <div class="shipping">
-                                <p>shipping</p>
+                                <p class="gray-text">Shipping</p>
                                 <p>Free</p>
                             </div>
                         </div>
@@ -67,24 +67,32 @@
                         <div class="coupon">
                             <!-- input text field -->
                             <div class="input-field">
-
+                                <p>Coupon</p>
+                                <mat-form-field appearance="outline" class="coupon-input">
+                                    <input matInput placeholder="coupon code" [(ngModel)]="couponCode">
+                                </mat-form-field>
                             </div>
-                            <button>Apply coupon</button>
+                            <button mat-flat-button class="coupon-btn" (click)="applyCoupon()"><p class="font-purple">Apply coupon</p></button>
                         </div>
 
                         <div class="final-price">
                             <div class="discount">
-                                <p>Discount</p>
-                                <p>price</p>
+                                <p class="gray-text">Discount</p>
+                                <p>-{{discountPrice | currency:'INR':'symbol':'1.0-0'}}</p>
                             </div>
+                            <hr>
                             <div class="total-final-price">
                                 <p>Total</p>
-                                <p>price</p>
+                                <p>{{totalPrice | currency:'INR':'symbol':'1.0-0' }}</p>
                             </div>
                         </div>
 
-                        <div class="checkout-btn">
-                            <button>Continue to checkout</button>
+                        <div class="checkout">
+                            <button mat-flat-button class="checkout-btn" (click)="goToCheckout()">
+                                <div class="checkout-btn-text">
+                                    <p>Continue to checkout</p><p><mat-icon>east</mat-icon></p>
+                                </div>
+                            </button>
                         </div>
                     </div>
                 </div>

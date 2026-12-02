@@ -1,11 +1,11 @@
 @use 'colors' as *;
 
-.app-container{
+.app-container {
     display: flex;
     flex-direction: column;
     height: 100%;
 
-    .header{
+    .header {
         border-bottom: 1px solid $border;
         padding: 5px 0;
         position: sticky;
@@ -14,12 +14,13 @@
         background-color: $white-bg;
     }
 
-    .main{
+    .main {
         flex: 1;
         background-color: $app-bg;
+        padding-bottom: 35px;
     }
 
-    .footer{
+    .footer {
         border-top: 1px solid $border;
         padding: 8px 0;
         background-color: $white-bg;

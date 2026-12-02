@@ -28,6 +28,10 @@ const routes: Routes = [
     loadChildren: () => import('./bag-page/bag-page.module').then(m => m.BagPageModule)
   },
   {
+    path: 'checkout',
+    loadChildren: () => import('./checkout-page/checkout-page.module').then(m => m.CheckoutPageModule)
+  },
+  {
     path: '**',
     loadChildren: () => import('./not-found-page/not-found-page.module').then(m => m.NotFoundPageModule)
   }

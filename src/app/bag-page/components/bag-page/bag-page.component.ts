@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { BagService } from '../../../shared-services/bag-services/bag.service';
 import { Bag } from '../../../models/bag.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-bag-page',
@@ -9,24 +10,75 @@ import { Bag } from '../../../models/bag.model';
 })
 export class BagPageComponent implements OnInit {
 
+  //product in bag
   bagData: Bag[] = []
-  constructor(private bagService: BagService){}
+  
+
+  // coupon properties
+  subtotal: number = 0
+  couponCode: string = '';
+  discountPercentage: number = 0;
+  discountPrice: number = 0;
+  hintMsg: string = 'Inavlid coupon code'
+  totalPrice: number = 0;
+
+  constructor(
+    private bagService: BagService,
+    private route : Router
+  ) { }
 
   ngOnInit(): void {
-    this.bagData = this.bagService.bagList
+    this.bagData = this.bagService.bagList;
+
+    this.bagService.subTotal$.subscribe(res => {
+      this.subtotal = res;
+      this.totalPrice=res;
+    })
+
   }
 
+  //checkout redirect method
+  goToCheckout(){
+    this.route.navigate(['checkout'])
+  }
 
-
-  removeItem(product:any){
+  //bag list methods
+  removeItem(product: any) {
     this.bagService.removeFromBag(product)
+    this.bagService.updateSubtotal()
   }
 
-  addQuantity(product:any){
-    this.bagService.addToBag(product)
+  increaseQuantity(product: any) {
+    product.quantity++;
+    this.bagService.updateSubtotal()
   }
 
-  removeQuantity(product:any){
-    
+  decreaseQuantity(product: any) {
+    if (product.quantity > 1) {
+      product.quantity -= 1;
+    } else {
+      this.removeItem(product);
+    }
+  }
+
+  //coupon methods
+  applyCoupon(){
+    const code = this.couponCode.trim().toUpperCase()
+
+    if(code.startsWith('COUPON') && code.length > 6){
+      const discountValue = code.slice(6)
+      const discountPercent = Number(discountValue);
+
+      this.discountPercentage = discountPercent;
+    }else{
+      this.discountPercentage = 0
+    }
+
+    this.finalTotal();
+  }
+
+  finalTotal(){
+    this.discountPrice = Math.round((this.subtotal * this.discountPercentage) / 100);
+    this.totalPrice = this.subtotal - this.discountPrice;
   }
 }
