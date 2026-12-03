@@ -15,7 +15,7 @@
 
             <div class="main">
                 <div class="filter-container">
-                    
+
                     <!-- filter form -->
                     <form [formGroup]="filterForm" class="filter-card">
 
@@ -42,7 +42,8 @@
                                 <mat-select value="allcategory" formControlName="category">
                                     <mat-option value="allcategory">All categories</mat-option>
                                     @for(category of categoryList; track category){
-                                    <mat-option [value]="category" class="inp-label">{{category | titlecase}}</mat-option>
+                                    <mat-option [value]="category" class="inp-label">{{category |
+                                        titlecase}}</mat-option>
                                     }
                                 </mat-select>
                             </mat-form-field>
@@ -54,7 +55,7 @@
                                 <p class="inp-label">Maximum price</p>
                                 <label class="inp-label">{{slider.value | currency:'INR':'symbol':'1.0-0'}}</label>
                             </div>
-                            <mat-slider max=1000000 min=0 step=0 class="price-slider" subscriptSizing="dynamic">
+                            <mat-slider max=20000 min=0 step=1 class="price-slider" subscriptSizing="dynamic">
                                 <input matSliderThumb #slider formControlName="maxPrice" class="silde-style">
                             </mat-slider>
                         </div>
@@ -73,56 +74,63 @@
                     </form>
                 </div>
 
-                <div class="product-card-list">
-                    @for(product of filteredProducts; track product.id){
-                    <div class="product-card">
-
-                        <div class="image-container">
-                            <img [src]="product.images[0]" [alt]="product.title">
-                        </div>
-
-                        <div class="product-details">
-                            <div class="category-tag">
-                                <span>{{product.category | titlecase }}</span>
+                <div class="main-product-section">
+                    <div class="product-card-list">
+                        @for(product of filteredProducts.slice(pageIndex * pageSize,(pageIndex + 1) * pageSize); track
+                        product.id){
+                        <div class="product-card">
+    
+                            <div class="image-container">
+                                <img [src]="product.images[0]" [alt]="product.title">
                             </div>
-
-                            <div class="name">
-                                <p class="font-dark">{{product.title}}</p>
-                            </div>
-                        </div>
-
-
-                        <div class="aligned-info">
-                            <div class="price">
-                                <p>&#8377;{{Math.trunc(product.price)}}</p>
-                            </div>
-                            <div class="info">
-                                <div class="rating">
-                                    <p><mat-icon>star</mat-icon></p>
-                                    <p>{{product.rating}}</p>
+    
+                            <div class="product-details">
+                                <div class="category-tag">
+                                    <span>{{product.category | titlecase }}</span>
                                 </div>
-                                <p>&CenterDot;</p>
-                                <div class="stock">
-                                    <p>In stock</p>
+    
+                                <div class="name">
+                                    <p class="font-dark">{{product.title}}</p>
                                 </div>
                             </div>
-
-                            <div class="add-to-btns">
-                                <button mat-flat-button class="bag-btn">
-                                    <div class="btn-text" (click)="addProduct(product)">
-                                        <p><mat-icon>add</mat-icon></p>
-                                        <p>Add to bag</p>
+    
+    
+                            <div class="aligned-info">
+                                <div class="price">
+                                    <p>{{product.price | currency:'INR':'symbol':'1.0-0'}}</p>
+                                </div>
+                                <div class="info">
+                                    <div class="rating">
+                                        <p><mat-icon>star</mat-icon></p>
+                                        <p>{{product.rating}}</p>
                                     </div>
-                                </button>
-
-                                <button mat-flat-button class="wishlist-btn" (click)="addToWishlist(product)">
-                                    <p><mat-icon>favorite_outline</mat-icon></p>
-                                </button>
+                                    <p>&CenterDot;</p>
+                                    <div class="stock">
+                                        <p>In stock</p>
+                                    </div>
+                                </div>
+    
+                                <div class="add-to-btns">
+                                    <button mat-flat-button class="bag-btn">
+                                        <div class="btn-text" (click)="addProduct(product)">
+                                            <p><mat-icon>add</mat-icon></p>
+                                            <p>Add to bag</p>
+                                        </div>
+                                    </button>
+    
+                                    <button mat-flat-button class="wishlist-btn" (click)="addToWishlist(product)">
+                                        <p><mat-icon>favorite_outline</mat-icon></p>
+                                    </button>
+                                </div>
                             </div>
+    
                         </div>
-
+                        }
+    
                     </div>
-                    }
+                    <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize"
+                        [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)" showFirstLastButtons>
+                    </mat-paginator>
                 </div>
             </div>
 

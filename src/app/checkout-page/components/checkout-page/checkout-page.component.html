@@ -86,7 +86,7 @@
                             </div>
 
                             <div class="order-btn">
-                                <button mat-flat-button>Place order</button>
+                                <button mat-flat-button (click)="placeOrder()">Place order</button>
                             </div>
                         </form>
                     </div>
@@ -99,16 +99,29 @@
                         </div>
 
                         <div class="product-list">
+                            @for(product of checkoutList; track product.id){
                             <div class="product">
-                                <p>Laptop</p>
-                                <p>₹ price</p>
+                                <div class="item-info">
+                                    <p>{{product.title}}</p>
+                                    <p>x {{product.quantity}}</p>
+                                </div>
+                                <div class="item-price">
+                                    <p>{{product.price | currency:'INR':'symbol':'1.0-0' }}</p>
+                                </div>
                             </div>
+                            }
                         </div>
 
                         <hr>
-                        <div class="total-final-price">
-                            <p>Total</p>
-                            <!-- <p>{{totalPrice | currency:'INR':'symbol':'1.0-0' }}</p> -->
+                        <div class="order-payment-details">
+                            <div class="discount-price">
+                                <p class="payment-text">Discount</p>
+                                <p>-{{chk_discountPrice | currency:'INR':'symbol':'1.0-0' }}</p>
+                            </div>
+                            <div class="final-price">
+                                <p class="payment-text">Total</p>
+                                <p>{{chk_finalPrice | currency:'INR':'symbol':'1.0-0' }}</p>
+                            </div>
                         </div>
                     </div>
 

@@ -27,6 +27,64 @@
     }
 }
 
+//empaty bag
+.empty-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: $white-bg;
+  border: 1px solid $card-border;
+  border-radius: 12px;
+  padding: 64px 24px;
+  margin: 24px auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.icon-circle {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background-color: #f3e8ff; /* Soft purple tint to match the CTA button */
+  color: $purple;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+
+  svg{
+    height: 47px;
+    width: 92px;
+  }
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $purple;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #64748b;
+  max-width: 420px;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+//empaty bag
+
 .main {
     display: flex;
     align-items: flex-start;
@@ -203,6 +261,16 @@
     }
 }
 
+::ng-deep .explore-btn.mat-mdc-unelevated-button {
+    --mdc-filled-button-container-color: #{$purple};
+    --mdc-filled-button-container-shape: 8px;
+    --mat-filled-button-horizontal-padding: 10px;
+    --mdc-filled-button-container-height: 35px;
+    --mat-filled-button-ripple-color: #{$btn-ripple};
+    border: 1px solid $purple;
+    display: flex;
+    align-items: center;
+}
 
 
 ::ng-deep .checkout-btn.mat-mdc-unelevated-button {

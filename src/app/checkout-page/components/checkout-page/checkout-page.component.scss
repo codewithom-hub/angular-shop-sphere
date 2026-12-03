@@ -31,8 +31,13 @@
     display: flex;
     width: 100%;
     gap: 12px;
-    
-    .email, .phone, .delivery, .payment, .city, .pin-code{
+
+    .email,
+    .phone,
+    .delivery,
+    .payment,
+    .city,
+    .pin-code {
         flex-grow: 1;
     }
 }
@@ -45,6 +50,22 @@
     border-radius: 12px;
     border: 1px solid $card-border;
     padding: 12px 15px 20px 15px;
+
+    .form-head {
+        font-size: 19px;
+        font-weight: 500;
+    }
+
+    .order-btn{
+        margin-top: 20px;
+
+        width: 100%;
+
+        button{
+            width: 100%;
+        }
+    }
+
 }
 
 .main {
@@ -67,20 +88,54 @@
         padding: 12px 15px 20px 15px;
 
 
-        .product-list{
+        .heading {
+            font-size: 19px;
+            font-weight: 500;
+        }
+
+        .product-list {
             display: flex;
             flex-direction: column;
+
+            .item-info {
+                display: flex;
+                gap: 8px;
+                font-size: 16px;
+                color: $light-bold;
+            }
         }
-        .product{
+
+        .product {
             display: flex;
             justify-content: space-between;
+        }
+
+        .order-payment-details {
+            display: flex;
+            flex-direction: column;
+
+            p {
+                margin: 10px 0;
+                font-size: 17px;
+            }
+
+            .discount-price,
+            .final-price {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .payment-text {
+                font-weight: 500;
+
+            }
         }
     }
 }
 
 
 ::ng-deep .mat-mdc-unelevated-button {
-    --mdc-filled-button-container-color: #{$btn-fill};
+    --mdc-filled-button-container-color: #7656ec;
     --mdc-filled-button-container-shape: 8px;
     --mat-filled-button-horizontal-padding: 10px;
     --mdc-filled-button-container-height: 35px;

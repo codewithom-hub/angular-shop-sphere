@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { BagService } from '../../../shared-services/bag-services/bag.service';
 import { Bag } from '../../../models/bag.model';
 import { Router } from '@angular/router';
+import { CheckoutService } from '../../../shared-services/checkout-services/checkout.service';
 
 @Component({
   selector: 'app-bag-page',
@@ -12,7 +13,7 @@ export class BagPageComponent implements OnInit {
 
   //product in bag
   bagData: Bag[] = []
-  
+
 
   // coupon properties
   subtotal: number = 0
@@ -24,7 +25,8 @@ export class BagPageComponent implements OnInit {
 
   constructor(
     private bagService: BagService,
-    private route : Router
+    private checkoutService : CheckoutService,
+    private route: Router
   ) { }
 
   ngOnInit(): void {
@@ -32,15 +34,12 @@ export class BagPageComponent implements OnInit {
 
     this.bagService.subTotal$.subscribe(res => {
       this.subtotal = res;
-      this.totalPrice=res;
+      this.totalPrice = res;
     })
 
   }
 
-  //checkout redirect method
-  goToCheckout(){
-    this.route.navigate(['checkout'])
-  }
+
 
   //bag list methods
   removeItem(product: any) {
@@ -62,23 +61,40 @@ export class BagPageComponent implements OnInit {
   }
 
   //coupon methods
-  applyCoupon(){
+  applyCoupon() {
     const code = this.couponCode.trim().toUpperCase()
 
-    if(code.startsWith('COUPON') && code.length > 6){
+    if (code.startsWith('COUPON') && code.length > 6) {
       const discountValue = code.slice(6)
       const discountPercent = Number(discountValue);
 
       this.discountPercentage = discountPercent;
-    }else{
+    } else {
       this.discountPercentage = 0
     }
 
     this.finalTotal();
   }
 
-  finalTotal(){
+  finalTotal() {
     this.discountPrice = Math.round((this.subtotal * this.discountPercentage) / 100);
     this.totalPrice = this.subtotal - this.discountPrice;
+  }
+
+  //checkout redirect method
+  goToCheckout() {
+    this.route.navigate(['checkout']);
+
+    const product = this.bagData;
+    const discountPrice = this.discountPrice;
+    const finalPrice = this.totalPrice; 
+
+    this.checkoutService.orderDetail(product, discountPrice, finalPrice);
+
+    console.log(discountPrice,finalPrice,product)
+  }
+
+  goToProduct(){
+    this.route.navigate(['product'])
   }
 }

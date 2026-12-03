@@ -39,30 +39,12 @@
                 <!-- category-card-list -->
                 <div class="category-card-container">
                     <div class="card-list">
-                        <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">category</p>
-                        </div>
-                        <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">category</p>
-                        </div>
-                        <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">category</p>
-                        </div>
-                        <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">category</p>
-                        </div>
-                        <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">category</p>
-                        </div>
-                        <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">category</p>
-                        </div>
+                        @for(category of categoryList; track category){
+                            <div class="card">
+                                <p class="font-purple">icon</p>
+                                <p class="font-dark">{{category}}</p>
+                            </div>
+                        }
                     </div>
                 </div>
             </div>
@@ -89,7 +71,55 @@
                 <!-- product cards -->
                  <div class="product-card-container">
                     <div class="product-card-list">
-                        <div class="product-card"></div>
+                        @for(product of productList.slice(0,4); track product.id){
+                        <div class="product-card">
+    
+                            <div class="image-container">
+                                <img [src]="product.images[0]" [alt]="product.title">
+                            </div>
+    
+                            <div class="product-details">
+                                <div class="category-tag">
+                                    <span>{{product.category | titlecase }}</span>
+                                </div>
+    
+                                <div class="name">
+                                    <p class="font-dark">{{product.title}}</p>
+                                </div>
+                            </div>
+    
+    
+                            <div class="aligned-info">
+                                <div class="price">
+                                    <p>{{product.price | currency:'INR':'symbol':'1.0-0'}}</p>
+                                </div>
+                                <div class="info">
+                                    <div class="rating">
+                                        <p><mat-icon>star</mat-icon></p>
+                                        <p>{{product.rating}}</p>
+                                    </div>
+                                    <p>&CenterDot;</p>
+                                    <div class="stock">
+                                        <p>In stock</p>
+                                    </div>
+                                </div>
+    
+                                <div class="add-to-btns">
+                                    <button mat-flat-button class="bag-btn">
+                                        <div class="btn-text" (click)="addProduct(product)">
+                                            <p><mat-icon>add</mat-icon></p>
+                                            <p>Add to bag</p>
+                                        </div>
+                                    </button>
+    
+                                    <button mat-flat-button class="wishlist-btn" (click)="addToWishlist(product)">
+                                        <p><mat-icon>favorite_outline</mat-icon></p>
+                                    </button>
+                                </div>
+                            </div>
+    
+                        </div>
+                        }
                     </div>
                  </div>
             </div>

@@ -22,7 +22,7 @@
         margin: 30px 0;
     }
 
-    .category-card-container{
+    .category-card-container {
         margin: 20px 0;
     }
 }
@@ -70,7 +70,6 @@
 }
 
 .category-section {
-
     p {
         margin: 0;
         margin-bottom: 8px;
@@ -79,50 +78,198 @@
 }
 
 
-.card-list{
+.card-list {
     display: flex;
-    justify-content: space-between;
+    overflow-y: auto;
 
-    .card{
+    .card {
         display: flex;
         flex-direction: column;
         align-items: center;
         border: 1px solid $border;
         border-radius: 12px;
         background-color: $white-bg;
-        width: 220px;
+        width: 920px;
         padding: 12px 0;
 
-        .font-dark{
+        .font-dark {
             font-weight: 500;
             font-size: 14px;
         }
     }
 }
 
-.product-section{
+.product-card-container {
     display: flex;
+    margin-top: 19px;
+}
+
+.product-section {
 
 
-    .heading{
+    .heading {
         display: flex;
         justify-content: space-between;
         align-items: center;
         width: 100%;
     }
+
     p {
         margin: 0;
         margin-bottom: 8px;
     }
 
-    .right{
+    .right {
         display: flex;
         gap: 4px;
         cursor: pointer;
 
-        mat-icon{
+        mat-icon {
             padding-top: 3px;
             font-size: 14px;
         }
     }
+}
+
+.product-card-list {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    p {
+        margin: 0;
+    }
+}
+
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #e9e6f2;
+    border-radius: 10px;
+    width: 307px;
+    padding: 12px;
+    height: 340px;
+
+    .image-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: $card-imag-bg;
+        border-radius: 10px;
+
+        img {
+            padding: 14px;
+            width: 160px;
+        }
+    }
+
+    .product-details {
+        display: flex;
+        flex-direction: column;
+
+        .category-tag {
+            color: $light-bold;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .name {
+            font-size: 15px;
+            font-weight: 500;
+            margin-top: 3px;
+            margin-bottom: 5px;
+        }
+
+
+    }
+
+    .aligned-info {
+        margin-top: auto;
+
+        .price {
+            margin: 3px 0;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+
+        .info {
+            margin: 3px 0;
+            display: flex;
+            gap: 4px;
+            color: $light-bold;
+            font-size: 13px;
+            align-items: center;
+            font-weight: 400;
+
+            .rating {
+                display: flex;
+                align-items: center;
+                gap: 3px;
+
+                mat-icon {
+                    width: 13px;
+                    font-size: 13px;
+                    display: flex;
+                    align-items: center;
+                    padding-bottom: 3px;
+                }
+            }
+        }
+    }
+
+    .add-to-btns {
+        margin: 4px 0;
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+
+        .btn-text {
+            display: flex;
+            align-items: center;
+            color: $purple;
+            font-size: 13px;
+            font-weight: 400;
+            gap: 8px;
+
+            mat-icon {
+                width: 13px;
+                font-size: 17px;
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        .wishlist-btn {
+            min-width: 30px;
+
+            mat-icon {
+                width: 17px;
+                font-size: 17px;
+                display: flex;
+                align-items: center;
+            }
+        }
+    }
+}
+
+::ng-deep .bag-btn.mat-mdc-unelevated-button {
+    --mat-filled-button-ripple-color: #{$btn-ripple};
+}
+
+::ng-deep .wishlist-btn.mat-mdc-unelevated-button {
+    --mat-filled-button-ripple-color: #{$btn-ripple};
+
+    span {
+        color: $purple;
+    }
+}
+
+::ng-deep .mat-mdc-unelevated-button {
+    --mdc-filled-button-container-color: #{$btn-fill};
+    --mdc-filled-button-container-shape: 8px;
+    --mat-filled-button-horizontal-padding: 10px;
+    --mdc-filled-button-container-height: 35px;
 }

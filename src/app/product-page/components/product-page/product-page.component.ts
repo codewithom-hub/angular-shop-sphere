@@ -5,6 +5,7 @@ import { Product } from '../../../models/product.model';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { BagService } from '../../../shared-services/bag-services/bag.service';
 import { WishlistService } from '../../../shared-services/wishlist-services/wishlist.service';
+import { PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-product-page',
@@ -95,7 +96,7 @@ export class ProductPageComponent implements OnInit {
 
     // Filter by max price
     if (maxPrice > 0) {
-      result = result.filter(p => p.price >= maxPrice);
+      result = result.filter(p => p.price <= maxPrice);
     }
 
     // Sort
@@ -108,4 +109,14 @@ export class ProductPageComponent implements OnInit {
 
     return result;
   }
+
+  pageSize = 10;
+  pageIndex = 0;
+
+  onPageChange(event: PageEvent) {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
+  }
+
+  
 }
