@@ -1,1 +1,45 @@
-<p>admin-page works!</p>
+<div class="admin-container">
+    <div class="wrapper">
+        <div class="admin-page">
+            <div class="main">
+                <div class="navigation-container">
+                    <div class="heading">
+                        <div class="head">
+                            <p>ShopSphere</p>
+                        </div>
+                        <div class="tag">
+                            <p>ADMIN</p>
+                        </div>
+                    </div>
+
+                    <div class="navigation-btns">
+                        <p (click)="goToAll()" [class.active]="isUrlActive('/admin/all')">
+                            <mat-icon>apps</mat-icon>
+                            <span>All</span>
+                        </p>
+                        <p (click)="goToOverview()" [class.active]="isUrlActive('/admin/overview')">
+                            <mat-icon>grid_view</mat-icon>
+                            <span>Overview</span>
+                        </p>
+                        <p (click)="goToProducts()" [class.active]="isUrlActive('/admin/products')">
+                            <mat-icon>inventory_2</mat-icon>
+                            <span>Products</span>
+                        </p>
+                        <p (click)="goToOrders()" [class.active]="isUrlActive('/admin/orders')">
+                            <mat-icon>receipt_long</mat-icon>
+                            <span>Orders</span>
+                        </p>
+                        <p (click)="goToSettings()" [class.active]="isUrlActive('/admin/settings')">
+                            <mat-icon>settings</mat-icon>
+                            <span>Settings</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section-container">
+                    <router-outlet></router-outlet>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

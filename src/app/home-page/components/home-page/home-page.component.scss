@@ -70,6 +70,8 @@
 }
 
 .category-section {
+
+
     p {
         margin: 0;
         margin-bottom: 8px;
@@ -80,7 +82,7 @@
 
 .card-list {
     display: flex;
-    overflow-y: auto;
+    justify-content: space-between;
 
     .card {
         display: flex;
@@ -89,7 +91,7 @@
         border: 1px solid $border;
         border-radius: 12px;
         background-color: $white-bg;
-        width: 920px;
+        width: 220px;
         padding: 12px 0;
 
         .font-dark {

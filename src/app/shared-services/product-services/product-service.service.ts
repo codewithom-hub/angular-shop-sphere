@@ -11,7 +11,7 @@ export class ProductServiceService {
   constructor(private http:HttpClient) { }
 
   getProduct(): Observable<Product[]>{
-    return this.http.get<Product[]>('https://dummyjson.com/products?limit=194')
+    return this.http.get<Product[]>('https://dummyjson.com/products?limit=0')
   }
 
   getCategory(){

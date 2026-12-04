@@ -14,12 +14,12 @@ import { Bag } from '../models/bag.model';
     MatIconModule
   ]
 })
-export class HeaderComponent implements OnInit{
+export class HeaderComponent implements OnInit {
 
   bagItemList: Bag[] = []
   ItemCount: number = 0
 
-  constructor( private route : Router, private bagData : BagService){}
+  constructor(private route: Router, private bagData: BagService) { }
 
   ngOnInit(): void {
     this.bagItemList = this.bagData.bagList
@@ -29,28 +29,33 @@ export class HeaderComponent implements OnInit{
     })
   }
 
-  isUrlActive(routePath: string){
-    return this.route.url === routePath;
+  isUrlActive(routePath: string): boolean {
+    if (routePath === '/' || routePath === '') {
+      return this.route.url === '/';
+    }
+    return this.route.url.startsWith(routePath);
   }
 
+
+
   // naviagtion methods
-  goToHome(){
+  goToHome() {
     this.route.navigate([''])
   }
 
-  goToProducts(){
+  goToProducts() {
     this.route.navigate(['product'])
   }
 
-  goToAdmin(){
+  goToAdmin() {
     this.route.navigate(['admin'])
   }
 
-  goToBag(){
+  goToBag() {
     this.route.navigate(['bag'])
   }
 
-  goToWishlist(){
+  goToWishlist() {
     this.route.navigate(['wishlist'])
   }
 }

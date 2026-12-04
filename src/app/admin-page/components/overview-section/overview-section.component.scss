@@ -1,0 +1,66 @@
+@use 'colors' as *;
+
+.overview-conatiner{
+    background-color: $white-bg;
+    border: 1px solid $card-border;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+    margin-bottom: 20px;
+
+    p {
+        margin: 4px;
+    }
+
+    .eyebrow {
+        font-weight: 500;
+        font-size: 12px;
+    }
+
+    .heading {
+        font-weight: 500;
+        font-size: 27px;
+
+    }
+
+    .tag {
+        color: $light-bold;
+        font-weight: 400;
+        font-size: 13px;
+    }
+}
+
+.detail-card-list{
+    display: flex;
+    gap: 10px;
+}
+.card{
+   flex: 1;
+    border: 1px solid $card-border;
+    border-radius: 12px;
+    padding: 12px 0;
+    padding-left: 12px;
+
+    .details{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    p{
+        margin: 0;
+    }
+    .head p{
+        color: $light-bold;
+        font-size: 14px;
+    }
+
+    .count p{
+        font-size: 20px;
+        font-weight: 500;
+    }
+}

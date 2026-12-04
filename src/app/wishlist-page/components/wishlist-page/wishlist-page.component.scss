@@ -1,5 +1,33 @@
 @use 'colors' as *;
 
+.header {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+    margin-bottom: 20px;
+
+    p {
+        margin: 4px;
+    }
+
+    .eyebrow {
+        font-weight: 500;
+        font-size: 12px;
+    }
+
+    .heading {
+        font-weight: 500;
+        font-size: 27px;
+
+    }
+
+    .tag {
+        color: $light-bold;
+        font-weight: 400;
+        font-size: 13px;
+    }
+}
+
 .product-card-list {
     display: flex;
     gap: 12px;
@@ -13,12 +41,12 @@
 .product-card {
     display: flex;
     flex-direction: column;
-    background-color: $white-bg;
-    border: 1px solid $card-border;
+    background-color: #ffffff;
+    border: 1px solid #e9e6f2;
     border-radius: 10px;
-    width: 180px;
+    width: 238px;
     padding: 12px;
-    height: 300px;
+    height: 284px;
 
     .image-container {
         display: flex;
@@ -29,7 +57,7 @@
 
         img {
             padding: 14px;
-            width: 100px;
+            width: 108px;
         }
     }
 

@@ -18,7 +18,7 @@ export class HomePageComponent implements OnInit {
     private routes: Router,
     private productService: ProductServiceService,
     private bagService: BagService,
-    private wishlistService: WishlistService,
+    private wishlistService: WishlistService
   ) { }
 
   ngOnInit(): void {
