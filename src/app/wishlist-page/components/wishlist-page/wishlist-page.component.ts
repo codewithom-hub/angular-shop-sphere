@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Product } from '../../../models/product.model';
 import { WishlistService } from '../../../shared-services/wishlist-services/wishlist.service';
 import { BagService } from '../../../shared-services/bag-services/bag.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-wishlist-page',
@@ -14,7 +15,8 @@ export class WishlistPageComponent implements OnInit {
   Math = Math;
   constructor(
     private wishlistProductService: WishlistService,
-    private bagService: BagService
+    private bagService: BagService,
+    private route : Router
   ) { }
 
   ngOnInit(): void {
@@ -27,9 +29,13 @@ export class WishlistPageComponent implements OnInit {
     
   }
 
-  // add to wishlist
-  addToWishlist(product: any) {
+  // toggle to wishlist
+  toggleWishlist(product: any){
+    this.wishlistProductService.toggleWishlist(product)
+  }
 
+  goToProduct(){
+    this.route.navigate(['product'])
   }
 
 }

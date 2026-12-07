@@ -9,7 +9,15 @@ export class BagService {
 
   bagList: Bag[] = []
 
-  constructor() { }
+
+  constructor() { 
+    const savedData = localStorage.getItem('my_bag');
+    if(savedData){
+      this.bagList = JSON.parse(savedData);
+      this.updateCount();
+      this.updateSubtotal();
+    }
+  }
   private bagCountSubject  = new BehaviorSubject<number>(0)
   bagCount$ = this.bagCountSubject.asObservable()
 
@@ -51,10 +59,18 @@ export class BagService {
   //update count
   private updateCount(): void{
     this.bagCountSubject.next(this.bagList.length)
+    localStorage.setItem('my_bag', JSON.stringify(this.bagList));
   }
 
    updateSubtotal(): void{
     //subtotal of products
     this.subtotalSubject.next(this.bagList.reduce((sum, item) => sum + Number(item.price * item.quantity || 0), 0)) ;
+  }
+
+  clearBag(){
+    this.bagList = [];
+    this.bagCountSubject.next(0);
+    localStorage.removeItem('my_bag');
+
   }
 }

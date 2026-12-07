@@ -3,6 +3,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { BagService } from '../shared-services/bag-services/bag.service';
 import { Bag } from '../models/bag.model';
+import { WishlistService } from '../shared-services/wishlist-services/wishlist.service';
 
 
 @Component({
@@ -16,16 +17,25 @@ import { Bag } from '../models/bag.model';
 })
 export class HeaderComponent implements OnInit {
 
-  bagItemList: Bag[] = []
-  ItemCount: number = 0
+  bagItemList: Bag[] = [];
+  bagCount: number = 0;
+  wishlistCount: number = 0;
 
-  constructor(private route: Router, private bagData: BagService) { }
+  constructor(
+    private route: Router, 
+    private bagData: BagService,
+    private wishlistData: WishlistService
+  ) { }
 
   ngOnInit(): void {
     this.bagItemList = this.bagData.bagList
 
     this.bagData.bagCount$.subscribe(count => {
-      this.ItemCount = count;
+      this.bagCount = count;
+    })
+
+    this.wishlistData.wishlistCount$.subscribe( count =>{
+      this.wishlistCount =  count;
     })
   }
 

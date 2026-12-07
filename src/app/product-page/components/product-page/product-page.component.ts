@@ -72,10 +72,17 @@ export class ProductPageComponent implements OnInit {
     this.bagService.addToBag(product);
   }
 
-
-  addToWishlist(product: any) {
-    this.wishlistService.addToWishlist(product);
+  //wishlist
+  toggleWishlist(product: any) {
+    this.wishlistService.toggleWishlist(product);
+    this.wishlistService.isInWishlist(product.id);
   }
+
+  isWishlisted(productId: number): boolean {
+  return this.wishlistService.wishlistProductList.some(
+    item => item.id === productId
+  );
+}
 
   //filter product
   get filteredProducts(): Product[] {

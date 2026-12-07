@@ -36,12 +36,12 @@
                 <div class="user-added-products">
                     <div class="wishlist" (click)="goToWishlist()">
                         <p><mat-icon>favorite_outline</mat-icon></p>
-                        <p>1</p>
+                        <p>{{wishlistCount}}</p>
                     </div>
 
                     <div class="bag" (click)="goToBag()">
                         <p>Bag</p>
-                        <p>{{ItemCount}}</p>
+                        <p>{{bagCount}}</p>
                     </div>
                 </div>
             </div>

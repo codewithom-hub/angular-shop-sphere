@@ -118,8 +118,13 @@
                                         </div>
                                     </button>
     
-                                    <button mat-flat-button class="wishlist-btn" (click)="addToWishlist(product)">
-                                        <p><mat-icon>favorite_outline</mat-icon></p>
+                                    <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
+                                        @if(isWishlisted(product.id)){
+                                            <p><mat-icon>favorite</mat-icon></p>
+                                        }@else{
+                                            <p><mat-icon>favorite_outline</mat-icon></p>
+                                        }
+                                        
                                     </button>
                                 </div>
                             </div>

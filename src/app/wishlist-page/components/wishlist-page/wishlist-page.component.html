@@ -2,36 +2,67 @@
     <div class="wrapper">
         <div class="wishlist-page">
             <div class="header">
-            <div class="eyebrow">
-                <p class="font-purple">SAVED FOR LATER</p>
+                <div class="eyebrow">
+                    <p class="font-purple">SAVED FOR LATER</p>
+                </div>
+                <div class="heading">
+                    <p class="font-dark">Your wishlist</p>
+                </div>
             </div>
-            <div class="heading">
-                <p class="font-dark">Your wishlist</p>
+            @if(wishlistedProducts.length === 0){
+            <div class="empty-state-card">
+                <!-- Circular Icon Badge -->
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                </div>
+
+                <!-- Eyebrow Text -->
+                <span class="eyebrow">YOUR WISHLIST IS EMPTY</span>
+
+                <!-- Main Heading -->
+                <h2 class="title">Nothing in your wishlist yet.</h2>
+
+                <!-- Subtext -->
+                <p class="subtitle">
+                    Looks like you haven't saved anything to your wishlist. Start exploring to find something you love.
+                </p>
+
+                <!-- Primary CTA Button -->
+                <button mat-flat-button class="explore-btn" (click)="goToProduct()">
+                    Keep exploring &rarr;
+                </button>
             </div>
-        </div>
+
+            }
+            @else{
             <div class="main">
                 <div class="product-card-list">
                     @for(product of wishlistedProducts; track product.id){
                     <div class="product-card">
-        
+
                         <div class="image-container">
                             <img [src]="product.images[0]" [alt]="product.title">
                         </div>
-        
+
                         <div class="product-details">
                             <div class="category-tag">
                                 <span>{{product.category | titlecase }}</span>
                             </div>
-        
+
                             <div class="name">
                                 <p class="font-dark">{{product.title}}</p>
                             </div>
                         </div>
-        
-        
+
+
                         <div class="aligned-info">
                             <div class="price">
-                                <p>&#8377;{{Math.trunc(product.price)}}</p>
+                                <p>{{product.price | currency:'INR':'symbol':'1.0-0'}}</p>
                             </div>
                             <div class="info">
                                 <div class="rating">
@@ -43,7 +74,7 @@
                                     <p>In stock</p>
                                 </div>
                             </div>
-        
+
                             <div class="add-to-btns">
                                 <button mat-flat-button class="bag-btn">
                                     <div class="btn-text" (click)="addProduct(product)">
@@ -51,17 +82,18 @@
                                         <p>Add to bag</p>
                                     </div>
                                 </button>
-        
-                                <button mat-flat-button class="wishlist-btn" (click)="addToWishlist(product)">
-                                    <p><mat-icon>favorite_outline</mat-icon></p>
+
+                                <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
+                                    <p><mat-icon>favorite</mat-icon></p>
                                 </button>
                             </div>
                         </div>
-        
+
                     </div>
                     }
                 </div>
             </div>
+            }
         </div>
     </div>
 </div>

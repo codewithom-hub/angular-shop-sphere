@@ -1,6 +1,7 @@
 <div class="overview-conatiner">
     <div class="overview-section">
         <div class="header">
+            <div class="info">
                 <div class="eyebrow">
                     <p class="font-purple">STORE MANAGEMENT</p>
                 </div>
@@ -11,6 +12,47 @@
                     <p>Reference interaction for the Angular AG Grid task.</p>
                 </div>
             </div>
+
+            <div class="dialog-btn">
+                <button mat-flat-button class="add-product-dailog">
+                    <div class="text">
+                        <p><mat-icon>add</mat-icon></p>
+                        <p>Add product</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <div class="product-section">
+            <div class="input-field">
+                <div class="search-field">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <input matInput placeholder="Quick search product">
+                    </mat-form-field>
+                </div>
+                <div class="category-select-field">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-select value="allcategory">
+                            <mat-option value="allcategory">All categories</mat-option>
+                            @for(category of categoryList; track category){
+                            <mat-option [value]="category" class="inp-label">{{category | titlecase}}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="btn-grps">
+                    <button mat-flat-button class="action-btns">
+                        <p class="purple-text">Toggle selected status</p>
+                    </button>
+                    <button mat-flat-button class="action-btns">
+                        <p class="red-text">Delete selected</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="ag-grid">
+                
+            </div>
+        </div>
     </div>
 </div>
-

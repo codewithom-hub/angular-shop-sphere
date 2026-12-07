@@ -1,37 +1,23 @@
 @use 'colors' as *;
 
-
 .header {
     display: flex;
     flex-direction: column;
     margin-top: 20px;
     margin-bottom: 30px;
-
-    p {
-        margin: 4px;
+    p{
+        margin: 3px;
     }
 
     .eyebrow {
-        font-weight: 400;
-        font-size: 13px;
+        font-size: 12px;
+        font-weight: 500;
     }
 
     .heading {
         font-weight: 500;
-        font-size: 30px;
-
+        font-size: 23px;
     }
-
-    // optional style
-    // .eyebrow {
-    //     font-size: 12px;
-    //     font-weight: 500;
-    // }
-
-    // .heading {
-    //     font-weight: 500;
-    //     font-size: 23px;
-    // }
 
     .tag {
         color: $light-bold;
@@ -39,7 +25,6 @@
         font-size: 14px;
     }
 }
-
 //main
 .main {
     display: flex;
@@ -112,9 +97,6 @@
     }
 }
 
-.main-product-section{
-
-}
 
 .product-card {
     display: flex;
@@ -268,4 +250,6 @@
     border-radius: 12px;
     width: 60px !important;
 }
+
+
 

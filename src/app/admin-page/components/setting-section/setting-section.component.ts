@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { BagService } from '../../../shared-services/bag-services/bag.service';
+import { WishlistService } from '../../../shared-services/wishlist-services/wishlist.service';
 
 @Component({
   selector: 'app-setting-section',
@@ -7,4 +9,15 @@ import { Component } from '@angular/core';
 })
 export class SettingSectionComponent {
 
+  constructor(
+    private bagService: BagService,
+    private wishlistService: WishlistService
+  ){}
+
+  clearLocalData(){
+    localStorage.clear();
+
+    this.bagService.clearBag();
+    this.wishlistService.clearWishlist();
+  }
 }
