@@ -1,0 +1,14 @@
+@mixin modern-card-hover($accent-color: #6c4ce6) {
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
+    will-change: transform;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: rgba($accent-color, 0.35);
+        box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12),
+            0 4px 10px -4px rgba($accent-color, 0.08);
+    }
+}

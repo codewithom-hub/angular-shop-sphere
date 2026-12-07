@@ -79,10 +79,10 @@ export class ProductPageComponent implements OnInit {
   }
 
   isWishlisted(productId: number): boolean {
-  return this.wishlistService.wishlistProductList.some(
-    item => item.id === productId
-  );
-}
+    return this.wishlistService.wishlistProductList.some(
+      item => item.id === productId
+    );
+  }
 
   //filter product
   get filteredProducts(): Product[] {
@@ -125,5 +125,5 @@ export class ProductPageComponent implements OnInit {
     this.pageIndex = event.pageIndex;
   }
 
-  
+
 }

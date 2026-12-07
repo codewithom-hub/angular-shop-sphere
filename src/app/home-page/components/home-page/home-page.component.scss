@@ -93,13 +93,34 @@
         background-color: $white-bg;
         width: 220px;
         padding: 12px 0;
+        cursor: pointer;
 
         .font-dark {
             font-weight: 500;
             font-size: 14px;
         }
+
+        cursor: pointer;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
+
+        mat-icon {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        &:hover {
+            transform: translateY(-4px);
+            border-color: rgba($purple, 0.4);
+            box-shadow: 0 10px 20px -6px rgba(108, 76, 230, 0.14);
+
+            mat-icon {
+                transform: scale(1.12);
+            }
+        }
     }
 }
+
 
 .product-card-container {
     display: flex;
@@ -154,18 +175,43 @@
     padding: 12px;
     height: 340px;
 
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
+
     .image-container {
-        display: flex;
+         display: flex;
         justify-content: center;
         align-items: center;
         background-color: $card-imag-bg;
         border-radius: 10px;
+        overflow: hidden; // Keeps zoomed image neatly inside rounded corners
 
         img {
-            padding: 14px;
-            width: 160px;
+           padding: 14px;
+            width: 160px;;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
     }
+
+    // Hover state
+    &:hover {
+        transform: translateY(-5px);
+        border-color: rgba($purple, 0.35);
+        box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12),
+            0 4px 10px -4px rgba($purple, 0.08);
+
+        .image-container img {
+            transform: scale(1.07); // Subtle zoom on product photo
+        }
+    }
+
+    // Slight press feedback when clicked
+    &:active {
+        transform: translateY(-2px);
+    }
+
 
     .product-details {
         display: flex;

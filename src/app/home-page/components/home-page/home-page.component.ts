@@ -44,8 +44,15 @@ export class HomePageComponent implements OnInit {
   }
 
 
-  addToWishlist(product: any) {
-    this.wishlistService.addToWishlist(product);
+  toggleWishlist(product: any) {
+    this.wishlistService.toggleWishlist(product);
+    this.wishlistService.isInWishlist(product.id);
   }
+
+  isWishlisted(productId: number): boolean {
+  return this.wishlistService.wishlistProductList.some(
+    item => item.id === productId
+  );
+}
 
 }

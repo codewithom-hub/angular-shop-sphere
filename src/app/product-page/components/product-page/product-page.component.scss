@@ -5,7 +5,8 @@
     flex-direction: column;
     margin-top: 20px;
     margin-bottom: 30px;
-    p{
+
+    p {
         margin: 3px;
     }
 
@@ -25,6 +26,7 @@
         font-size: 14px;
     }
 }
+
 //main
 .main {
     display: flex;
@@ -108,17 +110,42 @@
     padding: 12px;
     height: 300px;
 
+    // Smooth modern transition
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
+
     .image-container {
         display: flex;
         justify-content: center;
         align-items: center;
         background-color: $card-imag-bg;
         border-radius: 10px;
+        overflow: hidden; // Keeps zoomed image neatly inside rounded corners
 
         img {
             padding: 14px;
             width: 100px;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
+    }
+
+    // Hover state
+    &:hover {
+        transform: translateY(-5px);
+        border-color: rgba($purple, 0.35);
+        box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12),
+            0 4px 10px -4px rgba($purple, 0.08);
+
+        .image-container img {
+            transform: scale(1.07); // Subtle zoom on product photo
+        }
+    }
+
+    // Slight press feedback when clicked
+    &:active {
+        transform: translateY(-2px);
     }
 
     .product-details {
@@ -250,6 +277,3 @@
     border-radius: 12px;
     width: 60px !important;
 }
-
-
-

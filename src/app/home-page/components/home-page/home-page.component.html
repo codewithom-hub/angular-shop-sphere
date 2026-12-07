@@ -40,28 +40,28 @@
                 <div class="category-card-container">
                     <div class="card-list">
                         <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">Electronics</p>
+                            <p class="font-purple"><mat-icon>auto_awesome</mat-icon></p>
+                            <p class="font-dark">Beauty</p>
                         </div>
                         <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">Fashion</p>
+                            <p class="font-purple"><mat-icon>spa</mat-icon></p>
+                            <p class="font-dark">Fragrances</p>
                         </div>
                         <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">Footwear</p>
+                            <p class="font-purple"><mat-icon>laptop_mac</mat-icon></p>
+                            <p class="font-dark">Laptops</p>
                         </div>
                         <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">Wearable</p>
+                            <p class="font-purple"><mat-icon>directions_car</mat-icon></p>
+                            <p class="font-dark">Vehicle</p>
                         </div>
                         <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">Home</p>
+                            <p class="font-purple"><mat-icon>clean_hands</mat-icon></p>
+                            <p class="font-dark">Skin Care</p>
                         </div>
                         <div class="card">
-                            <p class="font-purple">icon</p>
-                            <p class="font-dark">Accessories</p>
+                            <p class="font-purple"><mat-icon>chair</mat-icon></p>
+                            <p class="font-dark">Furniture</p>
                         </div>
                     </div>
                 </div>
@@ -130,8 +130,13 @@
                                         </div>
                                     </button>
     
-                                    <button mat-flat-button class="wishlist-btn" (click)="addToWishlist(product)">
-                                        <p><mat-icon>favorite_outline</mat-icon></p>
+                                    <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
+                                        @if(isWishlisted(product.id)){
+                                            <p><mat-icon>favorite</mat-icon></p>
+                                        }@else{
+                                            <p><mat-icon>favorite_outline</mat-icon></p>
+                                        }
+                                        
                                     </button>
                                 </div>
                             </div>
