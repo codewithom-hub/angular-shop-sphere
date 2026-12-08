@@ -4,10 +4,25 @@
 .footer-section{
     display: flex;
     justify-content: space-between;
+    align-items: center;
 
     p{
         color: $light-bold;
         font-weight: 400;
         font-size: 13px;
+    }
+
+    .left{
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        mat-icon{
+            display: flex;
+            justify-content: center;
+            font-size: 20px;
+            align-self: center;
+            font-weight: 400;
+        }
     }
 }

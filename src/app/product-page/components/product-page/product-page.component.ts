@@ -14,13 +14,15 @@ import { PageEvent } from '@angular/material/paginator';
 })
 export class ProductPageComponent implements OnInit {
 
-  productList: Product[] = []
-  categoryList = []
+  productList: Product[] = [];
+  categoryList = [];
   value = 0;
-  filterForm: FormGroup
-  wishlisted: Boolean = false
-
+  filterForm: FormGroup;
+  wishlisted: Boolean = false;
   Math = Math;
+
+  category:string = '';
+  
   constructor(
     private routes: Router,
     private dataService: ProductServiceService,
@@ -47,6 +49,11 @@ export class ProductPageComponent implements OnInit {
 
     this.dataService.getCategory().subscribe((data: any) => {
       this.categoryList = data;
+    });
+
+    this.dataService.category$.subscribe((selectedCategory: string) => {
+      this.filterForm.patchValue({ category: selectedCategory || 'allcategory' });
+      this.pageIndex = 0;
     });
   }
 

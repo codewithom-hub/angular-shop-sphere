@@ -16,6 +16,10 @@
                             <p>Thoughtful design &CenterDot; Everyday essentials &CenterDot; A little for every you</p>
                         </div>
 
+                        <button mat-flat-button class="explore-btn" (click)="goToProduct()">
+                            Keep exploring &rarr;
+                        </button>
+
                     </div>
 
                     <div class="banner-logo">
@@ -39,27 +43,27 @@
                 <!-- category-card-list -->
                 <div class="category-card-container">
                     <div class="card-list">
-                        <div class="card">
+                        <div class="card" (click)="clickedCategory('beauty')">
                             <p class="font-purple"><mat-icon>auto_awesome</mat-icon></p>
                             <p class="font-dark">Beauty</p>
                         </div>
-                        <div class="card">
+                        <div class="card" (click)="clickedCategory('fragrances')">
                             <p class="font-purple"><mat-icon>spa</mat-icon></p>
                             <p class="font-dark">Fragrances</p>
                         </div>
-                        <div class="card">
+                        <div class="card" (click)="clickedCategory('laptops')">
                             <p class="font-purple"><mat-icon>laptop_mac</mat-icon></p>
                             <p class="font-dark">Laptops</p>
                         </div>
-                        <div class="card">
+                        <div class="card" (click)="clickedCategory('vehicle')">
                             <p class="font-purple"><mat-icon>directions_car</mat-icon></p>
                             <p class="font-dark">Vehicle</p>
                         </div>
-                        <div class="card">
+                        <div class="card" (click)="clickedCategory('skin-care')">
                             <p class="font-purple"><mat-icon>clean_hands</mat-icon></p>
                             <p class="font-dark">Skin Care</p>
                         </div>
-                        <div class="card">
+                        <div class="card" (click)="clickedCategory('furniture')">
                             <p class="font-purple"><mat-icon>chair</mat-icon></p>
                             <p class="font-dark">Furniture</p>
                         </div>
@@ -87,26 +91,26 @@
                 </div>
 
                 <!-- product cards -->
-                 <div class="product-card-container">
+                <div class="product-card-container">
                     <div class="product-card-list">
                         @for(product of productList.slice(0,4); track product.id){
                         <div class="product-card">
-    
+
                             <div class="image-container">
                                 <img [src]="product.images[0]" [alt]="product.title">
                             </div>
-    
+
                             <div class="product-details">
                                 <div class="category-tag">
                                     <span>{{product.category | titlecase }}</span>
                                 </div>
-    
+
                                 <div class="name">
                                     <p class="font-dark">{{product.title}}</p>
                                 </div>
                             </div>
-    
-    
+
+
                             <div class="aligned-info">
                                 <div class="price">
                                     <p>{{product.price | currency:'INR':'symbol':'1.0-0'}}</p>
@@ -121,7 +125,7 @@
                                         <p>In stock</p>
                                     </div>
                                 </div>
-    
+
                                 <div class="add-to-btns">
                                     <button mat-flat-button class="bag-btn">
                                         <div class="btn-text" (click)="addProduct(product)">
@@ -129,22 +133,22 @@
                                             <p>Add to bag</p>
                                         </div>
                                     </button>
-    
+
                                     <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
                                         @if(isWishlisted(product.id)){
-                                            <p><mat-icon>favorite</mat-icon></p>
+                                        <p><mat-icon>favorite</mat-icon></p>
                                         }@else{
-                                            <p><mat-icon>favorite_outline</mat-icon></p>
+                                        <p><mat-icon>favorite_outline</mat-icon></p>
                                         }
-                                        
+
                                     </button>
                                 </div>
                             </div>
-    
+
                         </div>
                         }
                     </div>
-                 </div>
+                </div>
             </div>
         </div>
     </div>

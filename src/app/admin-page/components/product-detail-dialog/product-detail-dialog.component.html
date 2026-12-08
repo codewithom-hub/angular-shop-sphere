@@ -1,0 +1,75 @@
+<div class="dialog-container">
+    <div class="dialog">
+        <div class="dialog-head">
+            <h3 mat-dialog-title>Add product</h3>
+            <div class="icon-container">
+
+            </div>
+        </div>
+        <div class="wrapper">
+            <div class="form-container">
+                <form>
+                    <div class="title">
+                        <p>Name</p>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <input matInput>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="category">
+                        <p>Category</p>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-select>
+                                @for(category of categoryList; track category){
+                                <mat-option [value]="category" class="inp-label">{{category | titlecase}}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="price">
+                        <p>Price</p>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <input matInput>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="status">
+                        <p>Status</p>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <input matInput value="0">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="stock">
+                        <p>Stock</p>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <input matInput value="0">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="discount">
+                        <p>Discount</p>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <input matInput value="0">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="product-img">
+                        <p>Product image</p>
+                        
+                    </div>
+
+                    <div class="product-img-preview">
+
+                    </div>
+                </form>
+            </div>
+
+            <mat-dialog-actions>
+                <button mat-flat-button (click)="cancelFrom()">Cancel</button>
+                <button mat-flat-button (click)="saveForm()">Save product</button>
+            </mat-dialog-actions>
+        </div>
+    </div>
+</div>

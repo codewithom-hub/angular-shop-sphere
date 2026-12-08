@@ -1,17 +1,26 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Product } from '../../models/product.model';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductServiceService {
 
-  constructor(private http:HttpClient) { }
+  constructor(
+    private http:HttpClient
+  ) { }
+
+  private categorySubject = new BehaviorSubject<string>('allcategory');
+  category$ = this.categorySubject.asObservable();
+
+  changeCategory(params:any){
+    this.categorySubject.next(params)
+  }
 
   getProduct(): Observable<Product[]>{
-    return this.http.get<Product[]>('https://dummyjson.com/products?limit=0')
+    return this.http.get<Product[]>('https://dummyjson.com/products?limit=0');
   }
 
   getCategory(){

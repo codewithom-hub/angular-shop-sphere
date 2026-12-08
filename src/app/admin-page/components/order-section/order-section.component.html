@@ -1,15 +1,20 @@
 <div class="overview-conatiner">
     <div class="overview-section">
         <div class="header">
-                <div class="eyebrow">
-                    <p class="font-purple">STORE MANAGEMENT</p>
-                </div>
-                <div class="heading">
-                    <p class="font-dark">Order management</p>
-                </div>
-                <div class="tag">
-                    <p>Reference interaction for the Angular AG Grid task.</p>
-                </div>
+            <div class="eyebrow">
+                <p class="font-purple">STORE MANAGEMENT</p>
             </div>
+            <div class="heading">
+                <p class="font-dark">Order management</p>
+            </div>
+            <div class="tag">
+                <p>Reference interaction for the Angular AG Grid task.</p>
+            </div>
+        </div>
+
+        <div class="ag-grid">
+            <ag-grid-angular class="ag-theme-alpine" style="height: 477px; width: 100%;" [rowData]="rowData"
+                [columnDefs]="colDefs" rowSelection="multiple" [defaultColDef]="defaultColDef" [pagination]="true" />
+        </div>
     </div>
 </div>

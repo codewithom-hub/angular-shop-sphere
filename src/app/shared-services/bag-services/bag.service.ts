@@ -9,7 +9,6 @@ export class BagService {
 
   bagList: Bag[] = []
 
-
   constructor() { 
     const savedData = localStorage.getItem('my_bag');
     if(savedData){

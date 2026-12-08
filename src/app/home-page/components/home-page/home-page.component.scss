@@ -321,3 +321,14 @@
     --mat-filled-button-horizontal-padding: 10px;
     --mdc-filled-button-container-height: 35px;
 }
+
+::ng-deep .explore-btn.mat-mdc-unelevated-button {
+    --mdc-filled-button-container-color: #{$purple};
+    --mdc-filled-button-container-shape: 8px;
+    --mat-filled-button-horizontal-padding: 10px;
+    --mdc-filled-button-container-height: 35px;
+    --mat-filled-button-ripple-color: #{$btn-ripple};
+    border: 1px solid $purple;
+    display: flex;
+    align-items: center;
+}

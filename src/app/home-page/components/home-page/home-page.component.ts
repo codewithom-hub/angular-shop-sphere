@@ -43,6 +43,11 @@ export class HomePageComponent implements OnInit {
     this.bagService.addToBag(product);
   }
 
+  clickedCategory(data:any){
+    this.productService.changeCategory(data);
+    this.routes.navigate(['product']);
+  }
+
 
   toggleWishlist(product: any) {
     this.wishlistService.toggleWishlist(product);

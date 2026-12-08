@@ -14,7 +14,7 @@
             </div>
 
             <div class="dialog-btn">
-                <button mat-flat-button class="add-product-dailog">
+                <button mat-flat-button class="add-product-dailog" (click)="openDialog()">
                     <div class="text">
                         <p><mat-icon>add</mat-icon></p>
                         <p>Add product</p>
@@ -51,7 +51,9 @@
             </div>
 
             <div class="ag-grid">
-                
+                <ag-grid-angular class="ag-theme-alpine" style="height: 477px; width: 100%;" [rowData]="rowData"
+                    [columnDefs]="colDefs" rowSelection="multiple" [defaultColDef]="defaultColDef" [pagination]="true"
+                    [paginationPageSize]="paginationPageSize" />
             </div>
         </div>
     </div>

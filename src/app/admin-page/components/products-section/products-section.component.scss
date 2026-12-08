@@ -1,5 +1,6 @@
 @use 'colors' as *;
 
+
 .overview-conatiner {
     background-color: $white-bg;
     border: 1px solid $card-border;
@@ -74,6 +75,10 @@
 .red-text{
     color: #dd5e70;
     font-weight: 400;
+}
+
+ag-grid{
+    width: 100%;
 }
 
 ::ng-deep .add-product-dailog.mat-mdc-unelevated-button {

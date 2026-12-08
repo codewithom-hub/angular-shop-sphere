@@ -1,0 +1,26 @@
+.dialog-container {
+    width: 100%;
+}
+.dialog{
+    width: 500px;
+}
+
+.row1,
+.row2 {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    padding: 0 12px;
+}
+
+@media (max-width: 768px) {
+
+    .dialog {
+        width: 350px;
+    }
+
+    .row1,
+    .row2 {
+        flex-direction: column;
+    }
+}

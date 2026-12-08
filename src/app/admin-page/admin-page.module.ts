@@ -14,7 +14,9 @@ import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { AgGridModule } from 'ag-grid-angular';
-
+import { ProductDetailDialogComponent } from './components/product-detail-dialog/product-detail-dialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -24,7 +26,8 @@ import { AgGridModule } from 'ag-grid-angular';
     ProductsSectionComponent,
     OrderSectionComponent,
     SettingSectionComponent,
-    AllSectionComponent
+    AllSectionComponent,
+    ProductDetailDialogComponent
   ],
   imports: [
     CommonModule,
@@ -34,7 +37,9 @@ import { AgGridModule } from 'ag-grid-angular';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-    AgGridModule
+    AgGridModule,
+    MatDialogModule,
+    ReactiveFormsModule
   ],
   exports: [
     AdminPageComponent
