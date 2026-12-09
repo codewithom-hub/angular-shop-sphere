@@ -14,15 +14,27 @@ import { PageEvent } from '@angular/material/paginator';
 })
 export class ProductPageComponent implements OnInit {
 
+  isLoading = true;
+  skeletonItems = Array(10).fill(0);
+
   productList: Product[] = [];
   categoryList = [];
   value = 0;
   filterForm: FormGroup;
   wishlisted: Boolean = false;
   Math = Math;
+  category: string = '';
 
-  category:string = '';
-  
+  defaultFilters = {
+    search: '',
+    category: 'allcategory',
+    maxPrice: 0,
+    sortBy: 'popularity'
+  };
+
+  pageSize = 10;
+  pageIndex = 0;
+
   constructor(
     private routes: Router,
     private dataService: ProductServiceService,
@@ -30,21 +42,20 @@ export class ProductPageComponent implements OnInit {
     private wishlistService: WishlistService,
     private fb: FormBuilder
   ) {
-    this.filterForm = this.fb.group(
-      this.defaultFilters
-    );
-  }
-
-  defaultFilters = {
-    search: '',
-    category: 'allcategory',
-    maxPrice: 0,
-    sortBy: 'popularity'
+    this.filterForm = this.fb.group(this.defaultFilters);
   }
 
   ngOnInit() {
-    this.dataService.getProduct().subscribe((data: any) => {
-      this.productList = data.products;
+    this.isLoading = true;
+
+    this.dataService.getProduct().subscribe({
+      next: (data: any) => {
+        this.productList = data.products;
+        this.isLoading = false;
+      },
+      error: () => {
+        this.isLoading = false;
+      }
     });
 
     this.dataService.getCategory().subscribe((data: any) => {
@@ -57,8 +68,7 @@ export class ProductPageComponent implements OnInit {
     });
   }
 
-
-  //filter form methods
+  // Filter form methods
   hasActiveFilters(): boolean {
     const current = this.filterForm.value;
     return (
@@ -73,13 +83,12 @@ export class ProductPageComponent implements OnInit {
     this.filterForm.reset(this.defaultFilters);
   }
 
-
-  //add to abg methods
+  // Add to bag methods
   addProduct(product: any) {
     this.bagService.addToBag(product);
   }
 
-  //wishlist
+  // Wishlist methods
   toggleWishlist(product: any) {
     this.wishlistService.toggleWishlist(product);
     this.wishlistService.isInWishlist(product.id);
@@ -91,29 +100,25 @@ export class ProductPageComponent implements OnInit {
     );
   }
 
-  //filter product
+  // Filter product getter
   get filteredProducts(): Product[] {
     const { search, category, maxPrice, sortBy } = this.filterForm.value;
 
     let result = [...this.productList];
 
-    // Filter by name
     if (search?.trim()) {
       const term = search.toLowerCase();
       result = result.filter(p => p.title.toLowerCase().includes(term));
     }
 
-    // Filter by category
     if (category !== 'allcategory') {
       result = result.filter(p => p.category === category);
     }
 
-    // Filter by max price
     if (maxPrice > 0) {
       result = result.filter(p => p.price <= maxPrice);
     }
 
-    // Sort
     switch (sortBy) {
       case 'low-high': result.sort((a, b) => a.price - b.price); break;
       case 'high-low': result.sort((a, b) => b.price - a.price); break;
@@ -124,13 +129,8 @@ export class ProductPageComponent implements OnInit {
     return result;
   }
 
-  pageSize = 10;
-  pageIndex = 0;
-
   onPageChange(event: PageEvent) {
     this.pageSize = event.pageSize;
     this.pageIndex = event.pageIndex;
   }
-
-
 }

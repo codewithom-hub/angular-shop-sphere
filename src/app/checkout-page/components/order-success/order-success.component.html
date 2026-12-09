@@ -1,0 +1,19 @@
+<div class="wrapper">
+  <div class="success-card">
+    <div class="check-circle">
+      <mat-icon>check</mat-icon>
+    </div>
+
+    <p class="eyebrow">ORDER CONFIRMED</p>
+    <h1 class="title">It's officially yours.</h1>
+
+    <p class="subtitle">
+      Order <strong>{{ order?.orderId || 'SS-54528673' }}</strong> has been placed for 
+      <strong>{{ order?.name || 'Customer' }}</strong>.
+    </p>
+
+    <button mat-flat-button class="explore-btn" (click)="keepExploring()">
+      Keep exploring &rarr;
+    </button>
+  </div>
+</div>

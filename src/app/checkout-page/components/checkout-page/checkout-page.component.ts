@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckoutService } from '../../../shared-services/checkout-services/checkout.service';
 import { Bag } from '../../../models/bag.model';
+import { Router } from '@angular/router';
+import { BagService } from '../../../shared-services/bag-services/bag.service';
 
 @Component({
   selector: 'app-checkout-page',
@@ -17,7 +19,9 @@ export class CheckoutPageComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private checkoutService: CheckoutService
+    private checkoutService: CheckoutService,
+    private router: Router,
+    private bagService: BagService
   ) {
 
     this.orderForm = this.fb.group({
@@ -33,11 +37,11 @@ export class CheckoutPageComponent implements OnInit {
         Validators.pattern(/^\+?[0-9\s\-()]{10,15}$/)
       ]],
       address: ['', [
-        Validators.required,Validators.minLength(5),
+        Validators.required, Validators.minLength(5),
         Validators.maxLength(200),
         Validators.pattern(/^[a-zA-Z0-9\s,.\-\/#]+$/)
       ]],
-      city: ['',  [
+      city: ['', [
         Validators.required,
         Validators.minLength(2),
         Validators.maxLength(50),
@@ -60,9 +64,13 @@ export class CheckoutPageComponent implements OnInit {
     this.chk_finalPrice = this.checkoutService.finalPrice;
   }
 
-  placeOrder(){
+  placeOrder() {
     const formValues = this.orderForm.value;
-    this.checkoutService.placeOrderDetail(formValues)
+    this.checkoutService.placeOrderDetail(formValues);
+
+    this.bagService.clearBag();
+
+    this.router.navigate(['/checkout/order-success']);
   }
 
 }

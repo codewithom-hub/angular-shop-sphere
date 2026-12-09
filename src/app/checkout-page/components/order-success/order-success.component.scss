@@ -1,0 +1,74 @@
+@use 'colors' as *;
+
+
+  .success-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: $white-bg;
+    border: 1px solid $card-border;
+    border-radius: 12px;
+    padding: 64px 24px;
+    margin: 24px auto;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+
+    .check-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: #e6f7ef;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+
+      mat-icon {
+        font-size: 26px;
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: $purple;
+      margin: 0 0 10px 0;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 10px 0;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #64748b;
+      max-width: 480px;
+      line-height: 1.5;
+      margin: 0 0 24px 0;
+
+      strong {
+        color: #0f172a;
+        font-weight: 500;
+      }
+    }
+
+    .explore-btn {
+      background-color: $purple;
+      color: $white-bg;
+      border-radius: 8px;
+      padding: 0 22px;
+      height: 40px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+

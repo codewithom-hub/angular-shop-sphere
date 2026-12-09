@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 import { Bag } from '../../models/bag.model';
 import { Order } from '../../models/order.model';
 
@@ -7,20 +8,82 @@ import { Order } from '../../models/order.model';
 })
 export class CheckoutService {
 
-  orderProductList:Bag[] = []
-  orderDetailList: Order[] = [] 
-  discountPrice: number = 0
-  finalPrice: number = 0
+  orderProductList: Bag[] = [];
+  discountPrice: number = 0;
+  finalPrice: number = 0;
+  latestOrder: Order | null = null;
 
-  constructor() { }
+  private storageKey = 'shopsphere_orders';
 
-  orderDetail(product:any, discountPrice:any, finalPrice:any){
+  private initialOrders: Order[] = [
+    {
+      orderId: 'ORD-2408001',
+      name: 'Ava Wilson',
+      email: 'ava@example.com',
+      phone: '9876543210',
+      address: '12 Main St',
+      city: 'Mumbai',
+      pinCode: '400001',
+      delivery: 'Express',
+      payment: 'UPI',
+      items: 2,
+      total: 7398,
+      status: 'Shipped',
+      products: []
+    },
+    {
+      orderId: 'ORD-2408000',
+      name: 'Noah Martin',
+      email: 'noah@example.com',
+      phone: '9876543211',
+      address: '45 Park Ave',
+      city: 'Pune',
+      pinCode: '411001',
+      delivery: 'Standard',
+      payment: 'Card',
+      items: 1,
+      total: 89999,
+      status: 'Processing',
+      products: []
+    }
+  ];
+
+  private orderDetailSubject = new BehaviorSubject<Order[]>(this.loadOrders());
+  orders$ = this.orderDetailSubject.asObservable();
+
+  constructor() {}
+
+  private loadOrders(): Order[] {
+    const saved = localStorage.getItem(this.storageKey);
+    return saved ? JSON.parse(saved) : this.initialOrders;
+  }
+
+  orderDetail(product: Bag[], discountPrice: number, finalPrice: number) {
     this.orderProductList = [...product];
     this.discountPrice = discountPrice;
     this.finalPrice = finalPrice;
   }
 
-  placeOrderDetail(orderValue:any){
-    this.orderDetailList.unshift({...orderValue})
+  placeOrderDetail(formValues: any): Order {
+    const totalItems = this.orderProductList.reduce(
+      (sum, item) => sum + (item.quantity || 1), 0
+    );
+
+    const newOrder: Order = {
+      ...formValues,
+      orderId: 'ORD-' + Math.floor(1000000 + Math.random() * 9000000),
+      items: totalItems,
+      total: this.finalPrice,
+      status: 'Processing',
+      products: [...this.orderProductList]
+    };
+
+    this.latestOrder = newOrder;
+
+    const updatedOrders = [newOrder, ...this.orderDetailSubject.value];
+    localStorage.setItem(this.storageKey, JSON.stringify(updatedOrders));
+    this.orderDetailSubject.next(updatedOrders);
+
+    return newOrder;
   }
 }

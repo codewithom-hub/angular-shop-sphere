@@ -8,12 +8,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { OrderSuccessComponent } from './components/order-success/order-success.component';
 
 
 
 @NgModule({
   declarations: [
-    CheckoutPageComponent
+    CheckoutPageComponent,
+    OrderSuccessComponent
   ],
   imports: [
     CommonModule,

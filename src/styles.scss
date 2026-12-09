@@ -36,6 +36,11 @@ body {
   height: 100%;
 }
 
+html{
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
@@ -59,10 +64,6 @@ body {
 }
 
 .mat-mdc-select-arrow {
-  width: 24px;
-  height: 24px;
-  background-image: url("/icons/chevron-right.svg");
-  rotate: 90deg;
 
   svg {
     display: none;

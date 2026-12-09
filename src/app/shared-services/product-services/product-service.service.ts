@@ -27,3 +27,6 @@ export class ProductServiceService {
     return this.http.get('https://dummyjson.com/products/category-list')
   }
 }
+
+
+

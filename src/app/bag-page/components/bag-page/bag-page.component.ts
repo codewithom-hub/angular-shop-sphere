@@ -89,6 +89,7 @@ export class BagPageComponent implements OnInit {
     const discountPrice = this.discountPrice;
     const finalPrice = this.totalPrice; 
 
+    
     this.checkoutService.orderDetail(product, discountPrice, finalPrice);
 
     console.log(discountPrice,finalPrice,product)

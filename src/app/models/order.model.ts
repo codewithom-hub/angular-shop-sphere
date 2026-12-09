@@ -1,11 +1,7 @@
-export type OrderStatus = 'Processing' | 'Shipped' | 'Delivered';
+import { Bag } from './bag.model';
 
 export interface Order {
     orderId: string;
-    items: number;
-    total: number;
-    status: OrderStatus;
-
     name: string;
     email: string;
     phone: string;
@@ -14,4 +10,8 @@ export interface Order {
     pinCode: string;
     delivery: string;
     payment: string;
+    items: number;          // Total quantity of items
+    total: number;          // Final price paid
+    status: string;         // e.g., 'Processing', 'Shipped'
+    products: Bag[];        // List of ordered products
 }

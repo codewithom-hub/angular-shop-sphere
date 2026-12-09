@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-not-found-page',
@@ -6,5 +7,14 @@ import { Component } from '@angular/core';
   styleUrl: './not-found-page.component.scss'
 })
 export class NotFoundPageComponent {
+  
+  constructor(private router: Router) {}
 
+  goToProducts(): void {
+    this.router.navigate(['/product']);
+  }
+
+  goToHome(): void {
+    this.router.navigate(['/']);
+  }
 }
