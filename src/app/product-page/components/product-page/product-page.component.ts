@@ -24,11 +24,14 @@ export class ProductPageComponent implements OnInit {
   wishlisted: Boolean = false;
   Math = Math;
   category: string = '';
+  isPageSize = 10;
+  productTitle: string = '';
 
   defaultFilters = {
     search: '',
     category: 'allcategory',
-    maxPrice: 0,
+    maxPrice: 20000,
+    minPrice: 0,
     sortBy: 'popularity'
   };
 
@@ -66,6 +69,11 @@ export class ProductPageComponent implements OnInit {
       this.filterForm.patchValue({ category: selectedCategory || 'allcategory' });
       this.pageIndex = 0;
     });
+
+    this.dataService.searchedProduct$.subscribe((productName: string) => {
+      this.filterForm.patchValue({ search: productName });
+      this.pageIndex = 0;
+    })
   }
 
   // Filter form methods
@@ -75,6 +83,7 @@ export class ProductPageComponent implements OnInit {
       current.search?.trim() !== this.defaultFilters.search ||
       current.category !== this.defaultFilters.category ||
       current.maxPrice !== this.defaultFilters.maxPrice ||
+      current.minPrice !== this.defaultFilters.minPrice ||
       current.sortBy !== this.defaultFilters.sortBy
     );
   }
@@ -102,7 +111,7 @@ export class ProductPageComponent implements OnInit {
 
   // Filter product getter
   get filteredProducts(): Product[] {
-    const { search, category, maxPrice, sortBy } = this.filterForm.value;
+    const { search, category, maxPrice, minPrice, sortBy } = this.filterForm.value;
 
     let result = [...this.productList];
 
@@ -115,9 +124,10 @@ export class ProductPageComponent implements OnInit {
       result = result.filter(p => p.category === category);
     }
 
-    if (maxPrice > 0) {
-      result = result.filter(p => p.price <= maxPrice);
+    if (minPrice > 0 || maxPrice < 20000) {
+      result = result.filter(p => p.price >= minPrice && p.price <= maxPrice);
     }
+
 
     switch (sortBy) {
       case 'low-high': result.sort((a, b) => a.price - b.price); break;
@@ -131,6 +141,14 @@ export class ProductPageComponent implements OnInit {
 
   onPageChange(event: PageEvent) {
     this.pageSize = event.pageSize;
+    this.isPageSize = event.pageSize;
     this.pageIndex = event.pageIndex;
+  }
+
+  scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
   }
 }

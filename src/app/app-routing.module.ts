@@ -9,36 +9,46 @@ import { BagPageComponent } from './bag-page/components/bag-page/bag-page.compon
 const routes: Routes = [
   {
     path: '',
-    loadChildren: () => import('./home-page/home-page.module').then(m => m.HomePageModule)
+    loadChildren: () => import('./home-page/home-page.module').then(m => m.HomePageModule),
+    data: { animation: 'HomePage' }
   },
   {
     path:'product',
-    loadChildren: () => import('./product-page/product-page.module').then(m => m.ProductPageModule)
+    loadChildren: () => import('./product-page/product-page.module').then(m => m.ProductPageModule),
+    data: { animation: 'ProductsPage' }
   },
   {
     path: 'admin',
-    loadChildren: () => import('./admin-page/admin-page.module').then(m => m.AdminPageModule)
+    loadChildren: () => import('./admin-page/admin-page.module').then(m => m.AdminPageModule),
+    data: { animation: 'AdminPage' }
   },
   {
     path: 'wishlist',
-    loadChildren: () => import('./wishlist-page/wishlist-page.module').then(m => m.WishlistPageModule)
+    loadChildren: () => import('./wishlist-page/wishlist-page.module').then(m => m.WishlistPageModule),
+    data: { animation: 'WishlistPage' }
   },
   {
     path: 'bag',
-    loadChildren: () => import('./bag-page/bag-page.module').then(m => m.BagPageModule)
+    loadChildren: () => import('./bag-page/bag-page.module').then(m => m.BagPageModule),
+    data: { animation: 'BagPage' }
   },
   {
     path: 'checkout',
-    loadChildren: () => import('./checkout-page/checkout-page.module').then(m => m.CheckoutPageModule)
+    loadChildren: () => import('./checkout-page/checkout-page.module').then(m => m.CheckoutPageModule),
+    data: { animation: 'CheckoutPage' }
   },
   {
     path: '**',
-    loadChildren: () => import('./not-found-page/not-found-page.module').then(m => m.NotFoundPageModule)
+    loadChildren: () => import('./not-found-page/not-found-page.module').then(m => m.NotFoundPageModule),
+    data: { animation: 'NotFoundPage' }
   }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes,{
+    scrollPositionRestoration: 'enabled'
+  })
+],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

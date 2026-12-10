@@ -19,6 +19,13 @@ export class ProductServiceService {
     this.categorySubject.next(params)
   }
 
+  private searchedProductSubject = new BehaviorSubject<string>('');
+  searchedProduct$ = this.searchedProductSubject.asObservable();
+
+  productName(params:any){
+    this.searchedProductSubject.next(params);
+  }
+
   getProduct(): Observable<Product[]>{
     return this.http.get<Product[]>('https://dummyjson.com/products?limit=0');
   }

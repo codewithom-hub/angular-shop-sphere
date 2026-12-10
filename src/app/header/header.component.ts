@@ -4,6 +4,10 @@ import { Router } from '@angular/router';
 import { BagService } from '../shared-services/bag-services/bag.service';
 import { Bag } from '../models/bag.model';
 import { WishlistService } from '../shared-services/wishlist-services/wishlist.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { ProductServiceService } from '../shared-services/product-services/product-service.service';
 
 
 @Component({
@@ -12,7 +16,10 @@ import { WishlistService } from '../shared-services/wishlist-services/wishlist.s
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   imports: [
-    MatIconModule
+    MatIconModule,
+    MatFormFieldModule,
+    ReactiveFormsModule,
+    MatInputModule
   ]
 })
 export class HeaderComponent implements OnInit {
@@ -20,11 +27,13 @@ export class HeaderComponent implements OnInit {
   bagItemList: Bag[] = [];
   bagCount: number = 0;
   wishlistCount: number = 0;
+  searchValue = new FormControl('');
 
   constructor(
     private route: Router, 
     private bagData: BagService,
-    private wishlistData: WishlistService
+    private wishlistData: WishlistService,
+    private productService: ProductServiceService
   ) { }
 
   ngOnInit(): void {
@@ -46,6 +55,11 @@ export class HeaderComponent implements OnInit {
     return this.route.url.startsWith(routePath);
   }
 
+  searchProduct(params:any){
+    this.productService.productName(params);
+    this.route.navigate(['product']);
+    this.searchValue.reset('');
+  }
 
 
   // naviagtion methods

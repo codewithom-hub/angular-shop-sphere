@@ -3,8 +3,8 @@
 .header {
     display: flex;
     flex-direction: column;
-    margin-top: 20px;
-    margin-bottom: 30px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 
     p {
         margin: 4px;
@@ -148,4 +148,6 @@
     --mdc-outlined-text-field-focus-outline-color: #5429c7;
     width: 100%;
     --mat-select-focused-arrow-color: #5429c7;
+    --mat-form-field-container-height: 40px;
+    --mat-form-field-container-vertical-padding: 10px;
 }

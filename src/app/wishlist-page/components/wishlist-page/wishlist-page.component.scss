@@ -2,9 +2,10 @@
 
 .header {
     display: flex;
-    flex-direction: column;
     margin-top: 20px;
     margin-bottom: 30px;
+    justify-content: space-between;
+    align-items: flex-start;
 
     p {
         margin: 0;
@@ -24,6 +25,24 @@
         color: $light-bold;
         font-weight: 400;
         font-size: 14px;
+    }
+
+    .clear-bag-btn {
+        align-self: center;
+        background-color: transparent;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        border-radius: 8px;
+        font-size: 13px;
+        padding: 8px 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background-color: #fef2f2;
+            border-color: #f87171;
+        }
     }
 }
 

@@ -2,12 +2,19 @@
     <div class="wrapper">
         <div class="wishlist-page">
             <div class="header">
-                <div class="eyebrow">
-                    <p class="font-purple">SAVED FOR LATER</p>
+                <div class="info">
+                    <div class="eyebrow">
+                        <p class="font-purple">SAVED FOR LATER</p>
+                    </div>
+                    <div class="heading">
+                        <p class="font-dark">Your wishlist</p>
+                    </div>
                 </div>
-                <div class="heading">
-                    <p class="font-dark">Your wishlist</p>
-                </div>
+                @if (wishlistedProducts.length > 1) {
+                <button type="button" class="clear-bag-btn" (click)="emptyList()">
+                    Clear bag
+                </button>
+                }
             </div>
             @if(wishlistedProducts.length === 0){
             <div class="empty-state-card">

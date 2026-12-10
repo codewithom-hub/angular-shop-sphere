@@ -2,20 +2,27 @@
     <div class="wrapper">
         <div class="bag-page">
             <div class="header">
-                <div class="eyebrow">
-                    <p class="font-purple">YOUR BAG</p>
+                <div class="info">
+                    <div class="eyebrow">
+                        <p class="font-purple">YOUR BAG</p>
+                    </div>
+                    <div class="heading">
+                        <p class="font-dark">Shopping cart</p>
+                    </div>
                 </div>
-                <div class="heading">
-                    <p class="font-dark">Shopping cart</p>
-                </div>
+                @if (bagData.length > 1) {
+                <button type="button" class="clear-bag-btn" (click)="emptyBag()">
+                    Clear bag
+                </button>
+                }
             </div>
 
             @if(bagData.length === 0){
             <div class="empty-state-card">
                 <!-- Circular Icon Badge -->
                 <div class="icon-circle">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
                         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <path d="M16 10a4 4 0 0 1-8 0"></path>
@@ -106,7 +113,10 @@
                             <div class="input-field">
                                 <p>Coupon</p>
                                 <mat-form-field appearance="outline" class="coupon-input">
-                                    <input matInput placeholder="coupon code" [(ngModel)]="couponCode">
+                                    <input matInput placeholder="coupon code" [formControl]="couponCode">
+                                    @if(couponCode.hasError('invalidCoupon')){
+                                    <mat-error>Inavild coupon code</mat-error>
+                                    }
                                 </mat-form-field>
                             </div>
                             <button mat-flat-button class="coupon-btn" (click)="applyCoupon()">

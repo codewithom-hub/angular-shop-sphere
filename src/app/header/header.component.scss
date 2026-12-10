@@ -3,6 +3,11 @@
 // Smooth exponential ease-out curve for modern UI motion
 $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
+.header-container{
+    position: sticky;
+    top: 0;
+}
+
 .header-section {
     display: flex;
     justify-content: space-between;
@@ -22,25 +27,22 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
             font-size: 19px;
             transition: transform 0.25s $ease-smooth, opacity 0.25s $ease-smooth;
 
-            &:hover {
-                transform: translateY(-1px);
-            }
 
-            &:active {
-                transform: scale(0.98);
-            }
+            .logo-icon {
+                display: flex;
+                justify-content: center;
+                align-items: center;
 
-            .logo-icon{
+                mat-icon {
                     display: flex;
                     justify-content: center;
                     align-items: center;
-
-                    mat-icon{
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    }
                 }
+
+                &:hover {
+                    transform: translateY(-1px);
+                }
+            }
 
             .logo-text {
                 display: flex;
@@ -64,7 +66,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
                 border: 1px solid transparent;
                 background-color: transparent;
                 user-select: none;
-                
+
                 // Smoothly animates color, pill fill, border, shadow, and press scale
                 transition:
                     color 0.25s $ease-smooth,
@@ -161,8 +163,27 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         transform: scale(0.95);
         opacity: 0.85;
     }
+
     100% {
         transform: scale(1);
         opacity: 1;
     }
+}
+
+.search-bar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 280px;
+    font-size: 13.5px;
+}
+
+::ng-deep .search-bar.mat-mdc-form-field {
+    --mdc-outlined-text-field-outline-color: #e5e8f2;
+    --mdc-outlined-text-field-hover-outline-color: #e5e8f2;
+    --mdc-outlined-text-field-focus-outline-color: #5429c7;
+    --mat-select-focused-arrow-color: #5429c7;
+    --mat-form-field-container-height: 40px;
+    --mat-form-field-container-vertical-padding: 8px;
+    --mdc-outlined-text-field-container-shape: 20px;
 }

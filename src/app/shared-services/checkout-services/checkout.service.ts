@@ -51,7 +51,7 @@ export class CheckoutService {
   private orderDetailSubject = new BehaviorSubject<Order[]>(this.loadOrders());
   orders$ = this.orderDetailSubject.asObservable();
 
-  constructor() {}
+  constructor() { }
 
   private loadOrders(): Order[] {
     const saved = localStorage.getItem(this.storageKey);
@@ -85,5 +85,12 @@ export class CheckoutService {
     this.orderDetailSubject.next(updatedOrders);
 
     return newOrder;
+  }
+
+  clearOrder() {
+    this.orderProductList = [];
+    this.discountPrice = 0;
+    this.finalPrice = 0;
+    this.latestOrder = null;
   }
 }

@@ -57,7 +57,7 @@ export class BagService {
 
   //update count
   private updateCount(): void{
-    this.bagCountSubject.next(this.bagList.length)
+    this.bagCountSubject.next(this.bagList.reduce((sum, item) => sum + Number(item.quantity), 0))
     localStorage.setItem('my_bag', JSON.stringify(this.bagList));
   }
 

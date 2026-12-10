@@ -29,7 +29,9 @@
 
                 <!-- search-bar -->
                 <div class="search-bar">
-
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-bar" (keydown.enter)="searchProduct(searchValue.value)">
+                        <input matInput placeholder="Search products and press Enter &#8617;" [formControl]="searchValue">
+                    </mat-form-field>
                 </div>
 
                 <!-- user-added-products -->

@@ -3,6 +3,7 @@ import { BagService } from '../../../shared-services/bag-services/bag.service';
 import { Bag } from '../../../models/bag.model';
 import { Router } from '@angular/router';
 import { CheckoutService } from '../../../shared-services/checkout-services/checkout.service';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-bag-page',
@@ -17,7 +18,7 @@ export class BagPageComponent implements OnInit {
 
   // coupon properties
   subtotal: number = 0
-  couponCode: string = '';
+  couponCode: any = new FormControl('');
   discountPercentage: number = 0;
   discountPrice: number = 0;
   hintMsg: string = 'Inavlid coupon code'
@@ -60,20 +61,31 @@ export class BagPageComponent implements OnInit {
     }
   }
 
+  emptyBag(){
+    this.bagData = [];
+    this.bagService.clearBag();
+  }
+
   //coupon methods
   applyCoupon() {
-    const code = this.couponCode.trim().toUpperCase()
+    const value = this.couponCode.value || '';
+    const code = value.trim().toUpperCase();
 
     if (code.startsWith('COUPON') && code.length > 6) {
-      const discountValue = code.slice(6)
+      const discountValue = code.slice(6);
       const discountPercent = Number(discountValue);
 
       this.discountPercentage = discountPercent;
     } else {
+      this.triggerInvalidCoupon()
       this.discountPercentage = 0
     }
 
     this.finalTotal();
+  }
+
+  triggerInvalidCoupon(){
+    this.couponCode.setErrors({ invalidCoupon : true })
   }
 
   finalTotal() {

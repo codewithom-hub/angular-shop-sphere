@@ -2,10 +2,12 @@
 
 .header {
     display: flex;
-    flex-direction: column;
     margin-top: 20px;
     margin-bottom: 30px;
-    p{
+    justify-content: space-between;
+    align-items: flex-start;
+
+    p {
         margin: 0;
     }
 
@@ -24,62 +26,85 @@
         font-weight: 400;
         font-size: 14px;
     }
+
+    .clear-bag-btn {
+        align-self: center;
+        background-color: transparent;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        border-radius: 8px;
+        font-size: 13px;
+        padding: 8px 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background-color: #fef2f2;
+            border-color: #f87171;
+        }
+    }
+}
+
+.input-field {
+    margin-bottom: 2px;
 }
 
 //empaty bag
 .empty-state-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background-color: $white-bg;
-  border: 1px solid $card-border;
-  border-radius: 12px;
-  padding: 64px 24px;
-  margin: 24px auto;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: $white-bg;
+    border: 1px solid $card-border;
+    border-radius: 12px;
+    padding: 64px 24px;
+    margin: 24px auto;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 }
 
 .icon-circle {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background-color: #f3e8ff; /* Soft purple tint to match the CTA button */
-  color: $purple;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background-color: #f3e8ff;
+    /* Soft purple tint to match the CTA button */
+    color: $purple;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
 
-  svg{
-    height: 47px;
-    width: 92px;
-  }
+    svg {
+        height: 47px;
+        width: 92px;
+    }
 }
 
 .eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: $purple;
-  margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $purple;
+    margin-bottom: 10px;
 }
 
 .title {
-  font-size: 24px;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 10px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 10px 0;
 }
 
 .subtitle {
-  font-size: 14px;
-  color: #64748b;
-  max-width: 420px;
-  line-height: 1.5;
-  margin: 0 0 24px 0;
+    font-size: 14px;
+    color: #64748b;
+    max-width: 420px;
+    line-height: 1.5;
+    margin: 0 0 24px 0;
 }
 
 //empaty bag
@@ -123,7 +148,7 @@
         font-size: 17px;
         margin-left: auto;
 
-        p{
+        p {
             margin: 0;
         }
     }
@@ -160,6 +185,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
+
         img {
             width: 90px;
         }
@@ -200,47 +226,48 @@
     }
 }
 
-.summary{
-    p{
+.summary {
+    p {
         margin: 8px 0;
     }
 
-    .gray-text{
+    .gray-text {
         font-size: 15px;
         color: $light-bold;
         font-weight: 400;
-    
+
     }
 
-    .head{
+    .head {
         font-size: 19px;
         font-weight: 500;
         padding-bottom: 8px;
     }
 
-    .coupon{
-        p{
+    .coupon {
+        p {
             font-weight: 400;
         }
     }
 
-    .checkout{
+    .checkout {
         margin-bottom: 10px;
     }
 
-    .checkout-btn{
+    .checkout-btn {
         width: 100%;
-        p{
+
+        p {
             margin: 0;
             font-size: 15px;
         }
 
-        .checkout-btn-text{
+        .checkout-btn-text {
             display: flex;
             align-items: center;
             gap: 6px;
 
-            mat-icon{
+            mat-icon {
                 display: flex;
                 align-items: center;
                 font-size: 19px;
@@ -249,11 +276,11 @@
     }
 
 
-    .coupon-input{
+    .coupon-input {
         font-size: 14px;
         font-weight: 500;
-        
-        input{
+
+        input {
             color: $light-bold;
             text-transform: uppercase;
         }

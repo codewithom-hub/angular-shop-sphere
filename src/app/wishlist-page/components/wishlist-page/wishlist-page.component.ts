@@ -29,6 +29,11 @@ export class WishlistPageComponent implements OnInit {
     
   }
 
+  emptyList(){
+    this.wishlistedProducts = [];
+    this.wishlistProductService.clearWishlist();
+  }
+
   // toggle to wishlist
   toggleWishlist(product: any){
     this.wishlistProductService.toggleWishlist(product)

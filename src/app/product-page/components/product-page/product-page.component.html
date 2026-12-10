@@ -52,11 +52,15 @@
                         <!-- slider -->
                         <div class="silder">
                             <div class="label-container">
-                                <p class="inp-label">Maximum price</p>
-                                <label class="inp-label">{{slider.value | currency:'INR':'symbol':'1.0-0'}}</label>
+                                <p class="inp-label">Price</p>
+                                <label class="inp-label">
+                                    {{ filterForm.value.minPrice | currency:'INR':'symbol':'1.0-0' }} -
+                                    {{ filterForm.value.maxPrice | currency:'INR':'symbol':'1.0-0' }}
+                                </label>
                             </div>
                             <mat-slider max=20000 min=0 step=1 class="price-slider" subscriptSizing="dynamic">
-                                <input matSliderThumb #slider formControlName="maxPrice" class="silde-style">
+                                <input matSliderStartThumb formControlName="minPrice" class="silde-style">
+                                <input matSliderEndThumb formControlName="maxPrice" class="silde-style">
                             </mat-slider>
                         </div>
 
@@ -156,9 +160,16 @@
                         }
                     </div>
                     @if (!isLoading) {
-                    <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize"
-                        [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)" showFirstLastButtons>
-                    </mat-paginator>
+                    <div class="page-nav">
+                        <div class="paginator">
+                            <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize"
+                                [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)" showFirstLastButtons>
+                            </mat-paginator>
+                        </div>
+                        @if(isPageSize === 50){
+                        <mat-icon (click)="scrollToTop()">navigation</mat-icon>
+                        }
+                    </div>
                     }
                 </div>
             </div>
