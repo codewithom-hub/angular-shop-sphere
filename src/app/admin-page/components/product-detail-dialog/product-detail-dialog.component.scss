@@ -23,8 +23,9 @@
 .field-grps {
     display: flex;
     gap: 8px;
-    
-    .stock, .discount{
+
+    .stock,
+    .discount {
         flex: 1;
     }
 }
@@ -34,7 +35,7 @@
     height: 500px;
 }
 
-.formProduct{
+.formProduct {
     padding-bottom: 12px;
 }
 
@@ -76,23 +77,152 @@
         }
     }
 
-    .font-dark {
-        font-size: 15px;
-        margin-bottom: 3px;
-    }
-
-    .font-light {
-        color: $light-bold;
-        font-size: 13px;
-    }
-
     .info {
-        align-self: center;
         display: flex;
         flex-direction: column;
         gap: 8px;
+
+        p {
+            margin: 0;
+        }
     }
 
+}
+
+.font-dark {
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.font-light {
+    color: $light-bold;
+    font-size: 13px;
+}
+
+.upload-dropzone {
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 24px 16px;
+    background-color: #fafafa;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &.dragging {
+        border-color: #6366f1;
+        background-color: #f5f3ff;
+    }
+
+    &.has-image {
+        padding: 14px;
+        border-style: solid;
+        border-color: #e2e8f0;
+        background-color: #ffffff;
+    }
+
+    .container {
+        display: flex;
+        gap: 12px;
+    }
+
+    .img-container {
+        width: 120px;
+        height: 110px;
+        border-radius: 8px;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid #e2e8f0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+    }
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+
+    p {
+        margin: 0;
+    }
+
+    .upload-icon-circle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: #eef2ff;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 4px;
+    }
+
+    .primary-text {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1e293b;
+    }
+
+    .secondary-text {
+        margin: 0;
+        font-size: 12px;
+        color: #64748b;
+    }
+}
+
+.preview-state {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+
+    .info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        overflow: hidden;
+
+        .file-name {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .secondary-text {
+            margin: 0 0 4px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .remove-btn {
+            height: 30px;
+            font-size: 12px;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+    }
+}
+
+.error-text {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #dc2626;
 }
 
 

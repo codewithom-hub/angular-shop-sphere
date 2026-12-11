@@ -13,7 +13,7 @@
                     <div class="title">
                         <p>Name</p>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic">
-                            <input matInput formControlName="name">
+                            <input matInput formControlName="title">
                         </mat-form-field>
                     </div>
 
@@ -51,36 +51,67 @@
                         </div>
                     </div>
 
+                    <!-- Unified Product Image Dropzone & Preview -->
                     <div class="product-img">
                         <p>Product image</p>
-                        <div class="form-field">
-                            <input type="file" #fileInput accept="image/jpeg, image/png, image/webp"
-                                (change)="onImageSelected($event)">
-                        </div>
-                        @if (imageError) {
-                        <small style="color: #dc2626;">{{ imageError }}</small>
-                        }
-                    </div>
 
-                    <div class="product-img-preview">
-                        <div class="container">
-                            <div class="img-container">
-                                <img [src]="imageUrl" alt="Product Preview">
-                            </div>
-                            <div class="info">
-                                <p class="font-dark">Image Preview</p>
-                                <p class="font-light">JPG, PNG or WEBP &CenterDot; up to 2 MB</p>
-                                <button mat-flat-button class="remove-btn" (click)="removeImage(fileInput)">Remove image</button>
-                            </div>
+                        <input 
+                            type="file" 
+                            #fileInput 
+                            hidden
+                            accept="image/jpeg, image/png, image/webp"
+                            (change)="onImageSelected($event)"
+                        >
+
+                        <div 
+                            class="upload-dropzone"
+                            [class.has-image]="uploadImage"
+                            [class.dragging]="isDragging"
+                            (click)="fileInput.click()"
+                            (dragover)="onDragOver($event)"
+                            (dragleave)="onDragLeave($event)"
+                            (drop)="onDrop($event, fileInput)"
+                        >
+                            @if (!uploadImage) {
+                                <div class="empty-state">
+                                    <div class="upload-icon-circle">
+                                        <mat-icon>image_arrow_up</mat-icon>
+                                    </div>
+                                    <p class="font-dark">Click to upload or drop image here</p>
+                                    <p class="font-light">JPG, PNG or WEBP &CenterDot; up to 2 MB</p>
+                                </div>
+                            } @else {
+                                <div class="container">
+                                    <div class="img-container">
+                                        <img [src]="imageUrl" alt="Product Preview">
+                                    </div>
+                                    <div class="info">
+                                        <p class="font-dark">{{ uploadImage.name }}</p>
+                                        <p class="font-light">Click anywhere to replace image</p>
+                                        <button 
+                                            mat-flat-button 
+                                            type="button" 
+                                            class="remove-btn" 
+                                            (click)="removeImage($event, fileInput)"
+                                        >
+                                            Remove image
+                                        </button>
+                                    </div>
+                                </div>
+                            }
                         </div>
+
+                        @if (imageError) {
+                            <small style="color: #dc2626;">{{ imageError }}</small>
+                        }
                     </div>
                 </form>
             </div>
         </div>
         <mat-divider></mat-divider>
         <mat-dialog-actions>
-            <button mat-flat-button (click)="cancelFrom()" class="cancel-btn">Cancel</button>
-            <button mat-flat-button (click)="saveForm()" class="save-btn" [disabled]="!productForm.valid">Save product</button>
+            <button mat-flat-button type="button" (click)="cancelFrom()" class="cancel-btn">Cancel</button>
+            <button mat-flat-button type="button" (click)="saveForm()" class="save-btn" [disabled]="!productForm.valid">Save product</button>
         </mat-dialog-actions>
     </div>
 </div>

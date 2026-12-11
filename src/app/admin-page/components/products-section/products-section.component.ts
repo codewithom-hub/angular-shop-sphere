@@ -38,7 +38,15 @@ export class ProductsSectionComponent implements OnInit {
 
 
   openDialog(){
-    const dialogmemRef = this.dialog.open(ProductDetailDialogComponent);
+    const dialogRef = this.dialog.open(ProductDetailDialogComponent, {
+      disableClose: true
+    });
+
+    dialogRef.afterClosed().subscribe( (data:Product | undefined) => {
+      if(data){
+        this.rowData = [data,...this.rowData];
+      }
+    })
   }
 
   colDefs: ColDef[] = [

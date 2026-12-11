@@ -14,10 +14,10 @@ export class ProductDetailDialogComponent implements OnInit {
   categoryList = [];
   productForm: FormGroup;
 
-  defaultImageUrl = '/products/p101.jpg';
-  imageUrl: string | ArrayBuffer | null = this.defaultImageUrl;
+  imageUrl: string | ArrayBuffer | null = null;
   uploadImage: File | null = null;
   imageError = '';
+  isDragging = false;
 
   constructor(
     private service: ProductServiceService,
@@ -25,7 +25,7 @@ export class ProductDetailDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<ProductDetailDialogComponent>
   ) {
     this.productForm = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(3)]],
+      title: ['', [Validators.required, Validators.minLength(3)]],
       category: ['', Validators.required],
       price: [null, [Validators.required, Validators.min(1)]],
       stock: [null, Validators.required],
@@ -40,24 +40,52 @@ export class ProductDetailDialogComponent implements OnInit {
     })
   }
 
-  onImageSelected(event: Event) {
+  onImageSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    const file = input.files?.[0]
-
-    if (!file) {
-      return;
+    const file = input.files?.[0];
+    if (file) {
+      this.processFile(file, input);
     }
+  }
 
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.isDragging = true;
+  }
+
+  onDragLeave(event: DragEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.isDragging = false;
+  }
+
+  onDrop(event: DragEvent, fileInput: HTMLInputElement): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.isDragging = false;
+
+    const file = event.dataTransfer?.files?.[0];
+    if (file) {
+      this.processFile(file, fileInput);
+    }
+  }
+
+  private processFile(file: File, input?: HTMLInputElement): void {
+    this.imageError = '';
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-    const maxSize = 2 * 1024 * 1024;
+    const maxSize = 2 * 1024 * 1024; // 2 MB
 
     if (!allowedTypes.includes(file.type)) {
-      input.value = '';
+      this.imageError = 'Only JPG, PNG, or WEBP images are allowed.';
+      if (input) input.value = '';
       return;
     }
 
     if (file.size > maxSize) {
-      input.value = '';
+      this.imageError = 'File size must be under 2 MB.';
+      if (input) input.value = '';
       return;
     }
 
@@ -65,20 +93,19 @@ export class ProductDetailDialogComponent implements OnInit {
     this.productForm.patchValue({ image: file.name });
     this.productForm.get('image')?.markAsDirty();
 
-    // Update the live preview box
     const reader = new FileReader();
     reader.onload = () => {
       this.imageUrl = reader.result;
     };
     reader.readAsDataURL(file);
-
   }
 
-  removeImage(fileInput: HTMLInputElement): void {
+  removeImage(event: Event, fileInput: HTMLInputElement): void {
+    event.stopPropagation(); // Prevents the parent dropzone click from opening the file explorer
     this.uploadImage = null;
-    this.imageUrl = this.defaultImageUrl;
+    this.imageUrl = null;
     this.imageError = '';
-    fileInput.value = ''; // Resets the native file input
+    fileInput.value = '';
     this.productForm.patchValue({ image: '' });
   }
 

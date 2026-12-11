@@ -8,7 +8,7 @@
     padding: 12px;
 }
 
-.product-section{
+.product-section {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -44,14 +44,15 @@
     .dialog-btn {
         align-self: flex-end;
 
-        .text{
+        .text {
             display: flex;
             align-items: center;
-            p{
+
+            p {
                 margin: 0;
             }
 
-            mat-icon{
+            mat-icon {
                 font-size: 17px;
                 display: flex;
                 align-items: center;
@@ -62,32 +63,39 @@
 
 .input-field {
     display: flex;
-    align-items:first baseline;
+    align-items: first baseline;
     gap: 8px;
 
-    .search-field, .category-select-field{
+    .search-field,
+    .category-select-field {
         flex: 1;
     }
 }
 
-.btn-grps{
+.btn-grps {
     display: flex;
     gap: 8px;
     align-self: center;
-    
+
 }
-.purple-text{
+
+.purple-text {
     color: $purple;
     font-weight: 400;
 }
-.red-text{
+
+.red-text {
     color: #dd5e70;
     font-weight: 400;
 }
 
-ag-grid{
+ag-grid {
     width: 100%;
 }
+
+
+
+
 
 ::ng-deep .add-product-dailog.mat-mdc-unelevated-button {
     --mdc-filled-button-container-color: #{$purple};
