@@ -90,6 +90,7 @@ export class ProductPageComponent implements OnInit {
 
   clearFilters() {
     this.filterForm.reset(this.defaultFilters);
+    this.dataService.resetCategory();
   }
 
   // Add to bag methods

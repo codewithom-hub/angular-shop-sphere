@@ -19,6 +19,10 @@ export class ProductServiceService {
     this.categorySubject.next(params)
   }
 
+  resetCategory(){
+    this.categorySubject.next('allcategory');
+  }
+
   private searchedProductSubject = new BehaviorSubject<string>('');
   searchedProduct$ = this.searchedProductSubject.asObservable();
 

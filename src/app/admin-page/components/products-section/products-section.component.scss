@@ -8,6 +8,12 @@
     padding: 12px;
 }
 
+.product-section{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -56,7 +62,7 @@
 
 .input-field {
     display: flex;
-    align-items: center;
+    align-items:first baseline;
     gap: 8px;
 
     .search-field, .category-select-field{
@@ -67,6 +73,8 @@
 .btn-grps{
     display: flex;
     gap: 8px;
+    align-self: center;
+    
 }
 .purple-text{
     color: $purple;
@@ -84,28 +92,39 @@ ag-grid{
 ::ng-deep .add-product-dailog.mat-mdc-unelevated-button {
     --mdc-filled-button-container-color: #{$purple};
     --mdc-filled-button-container-shape: 8px;
-    --mat-filled-button-horizontal-padding: 10px;
-    --mdc-filled-button-container-height: 35px;
+    --mat-filled-button-horizontal-padding: 11px;
+    --mdc-filled-button-container-height: 36px;
     --mat-filled-button-ripple-color: #{$btn-ripple};
     border: 1px solid $purple;
     display: flex;
     align-items: center;
 }
 
-::ng-deep .action-btns.mat-mdc-unelevated-button {
+::ng-deep .status-btns.mat-mdc-unelevated-button {
     --mdc-filled-button-container-color: #{$white-bg};
     --mdc-filled-button-container-shape: 8px;
-    --mat-filled-button-horizontal-padding: 10px;
+    --mat-filled-button-horizontal-padding: 11px;
     --mdc-filled-button-container-height: 35px;
     --mat-filled-button-ripple-color: #6845e82f;
     border: 1px solid $banner-bg;
 }
 
+::ng-deep .delete-btns.mat-mdc-unelevated-button {
+    --mdc-filled-button-container-color: #{$white-bg};
+    --mdc-filled-button-container-shape: 8px;
+    --mat-filled-button-horizontal-padding: 11px;
+    --mdc-filled-button-container-height: 35px;
+    --mat-filled-button-ripple-color: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
 ::ng-deep .mat-mdc-form-field {
-    --mdc-outlined-text-field-container-shape: 12px;
     --mdc-outlined-text-field-outline-color: #e5e8f2;
     --mdc-outlined-text-field-hover-outline-color: #e5e8f2;
     --mdc-outlined-text-field-focus-outline-color: #5429c7;
-    width: 100%;
     --mat-select-focused-arrow-color: #5429c7;
+    --mat-form-field-container-height: 36px;
+    --mat-form-field-container-vertical-padding: 8px;
+    --mdc-outlined-text-field-container-shape: 12px;
+    width: 100%;
 }

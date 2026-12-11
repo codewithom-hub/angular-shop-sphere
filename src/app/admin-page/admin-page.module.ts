@@ -14,6 +14,7 @@ import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { AgGridModule } from 'ag-grid-angular';
+import {MatDividerModule} from '@angular/material/divider';
 import { ProductDetailDialogComponent } from './components/product-detail-dialog/product-detail-dialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -39,7 +40,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     MatSelectModule,
     AgGridModule,
     MatDialogModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatDividerModule
   ],
   exports: [
     AdminPageComponent
