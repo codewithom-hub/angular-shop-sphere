@@ -54,14 +54,14 @@
                     <div class="product">
                         <!-- image -->
                         <div class="img-container">
-                            <img [src]="bagItem.images[0]" alt="image">
+                            <img [src]="bagItem.thumbnail" alt="image">
                         </div>
 
                         <!-- detail -->
                         <div class="product-detail">
                             <div class="details">
                                 <p class="name">{{bagItem.title}}</p>
-                                <p class="price">Price: {{bagItem.price | currency:'INR':'symbol':'1.0-0'}}</p>
+                                <p class="price">Price: {{bagItem.price | currency:'USD'}}</p>
                             </div>
 
                             <div class="quantity">
@@ -78,7 +78,7 @@
                         <!-- total -->
                         <div class="total-price">
                             <p class="font-dark">Total Price</p>
-                            <p class="font-dark">{{ bagItem.price * bagItem.quantity | currency:'INR':'symbol':'1.0-0'}}
+                            <p class="font-dark">{{ bagItem.price * bagItem.quantity | currency:'USD'}}
                             </p>
                             <button mat-flat-button class="remove-btn" (click)="removeItem(bagItem)">
                                 <p class="font-purple">Remove</p>
@@ -100,7 +100,7 @@
                         <div class="order-info">
                             <div class="subtotal">
                                 <p class="gray-text">Subtotal</p>
-                                <p>{{subtotal | currency:'INR':'symbol':'1.0-0' }}</p>
+                                <p>{{subtotal | currency:'USD'}}</p>
                             </div>
                             <div class="shipping">
                                 <p class="gray-text">Shipping</p>
@@ -127,12 +127,12 @@
                         <div class="final-price">
                             <div class="discount">
                                 <p class="gray-text">Discount</p>
-                                <p>-{{discountPrice | currency:'INR':'symbol':'1.0-0'}}</p>
+                                <p>-{{discountPrice | currency:'USD'}}</p>
                             </div>
                             <hr>
                             <div class="total-final-price">
                                 <p>Total</p>
-                                <p>{{totalPrice | currency:'INR':'symbol':'1.0-0' }}</p>
+                                <p>{{totalPrice | currency:'USD'}}</p>
                             </div>
                         </div>
 

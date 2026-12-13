@@ -1,4 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
+
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
 import { Product } from '../../../models/product.model';
@@ -12,8 +13,13 @@ import { BagService } from '../../../shared-services/bag-services/bag.service';
 })
 export class HomePageComponent implements OnInit {
 
-  productList: Product[] = []
-  categoryList = []
+  productList: Product[] = [];
+  categoryList = [];
+
+  trendingProductList: Product[] = [];
+  isLoading = true;
+  arrayItems = Array(4).fill(0);
+
   constructor(
     private routes: Router,
     private productService: ProductServiceService,
@@ -22,42 +28,57 @@ export class HomePageComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.productService.getProduct().subscribe((data: any) => {
-      this.productList = data.products;
+
+    // Listen for product list changes
+    this.productService.products$.subscribe((products: Product[]) => {
+
+      this.productList = products;
+
+      // Show top 4 products on homepage
+      this.trendingProductList = products.slice(0, 4);
+
     });
 
-    this.productService.getCategory().subscribe((res:any) => {
-      this.categoryList = res;
+    //loading
+    this.productService.loading$.subscribe( loading =>{
+      this.isLoading = loading;
     })
+
+    // Fetch products through service
+    this.productService.loadProducts();
+
+    // Get categories
+    this.productService.getCategory().subscribe((res: any) => {
+      this.categoryList = res;
+    });
+
   }
 
-  trendingProductList: Product[] = { ...this.productList }
-
-  //navigate method
+  // Navigate to product page
   goToProduct() {
     this.routes.navigate(['product']);
   }
 
-  //add to abg methods
+  // Add to bag
   addProduct(product: any) {
     this.bagService.addToBag(product);
   }
 
-  clickedCategory(data:any){
+  // Category navigation
+  clickedCategory(data: any) {
     this.productService.changeCategory(data);
     this.routes.navigate(['product']);
   }
 
-
+  // Wishlist
   toggleWishlist(product: any) {
     this.wishlistService.toggleWishlist(product);
-    this.wishlistService.isInWishlist(product.id);
   }
 
   isWishlisted(productId: number): boolean {
-  return this.wishlistService.wishlistProductList.some(
-    item => item.id === productId
-  );
-}
+    return this.wishlistService.wishlistProductList.some(
+      item => item.id === productId
+    );
+  }
 
 }

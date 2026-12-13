@@ -47,7 +47,6 @@
 }
 
 
-//empaty bag
 // empty wishlist
 .empty-state-card {
     display: flex;
@@ -140,6 +139,7 @@
         align-items: center;
         background-color: $card-imag-bg;
         border-radius: 10px;
+        height: 131px;
         overflow: hidden; // Keeps zoomed image neatly inside rounded corners
 
         img {

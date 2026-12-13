@@ -32,7 +32,7 @@
                 </div>
                 <div class="category-select-field">
                     <mat-form-field appearance="outline" subscriptSizing="dynamic">
-                        <mat-select value="allcategory">
+                        <mat-select value="allcategory" (selectionChange)="filterChange($event.value)">
                             <mat-option value="allcategory">All categories</mat-option>
                             @for(category of categoryList; track category){
                             <mat-option [value]="category" class="inp-label">{{category | titlecase}}</mat-option>
@@ -51,9 +51,14 @@
             </div>
 
             <div class="ag-grid">
-                <ag-grid-angular class="ag-theme-alpine" style="height: 477px; width: 100%;" [rowData]="rowData"
-                    [columnDefs]="colDefs" rowSelection="multiple" [defaultColDef]="defaultColDef" [pagination]="true"
-                    [paginationPageSize]="paginationPageSize" />
+                <ag-grid-angular class="ag-theme-alpine" style="height: 477px; width: 100%;" 
+                    [rowData]="rowData"
+                    [columnDefs]="colDefs" 
+                    rowSelection="multiple" 
+                    [defaultColDef]="defaultColDef" 
+                    [pagination]="true"
+                    [paginationPageSize]="paginationPageSize" 
+                    (gridReady)="onGridReady($event)"/>
             </div>
         </div>
     </div>

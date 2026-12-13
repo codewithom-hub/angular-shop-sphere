@@ -1,8 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, RequiredValidator, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { ProductsSectionComponent } from '../products-section/products-section.component';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
+import { Product } from '../../../models/product.model';
 
 @Component({
   selector: 'app-product-detail-dialog',
@@ -29,7 +29,7 @@ export class ProductDetailDialogComponent implements OnInit {
       category: ['', Validators.required],
       price: [null, [Validators.required, Validators.min(1)]],
       stock: [null, Validators.required],
-      discount: [null, Validators.required],
+      discountPercentage: [null, [Validators.required, Validators.min(0), Validators.max(100)]],
       image: ['', Validators.required]
     });
   }
@@ -110,25 +110,30 @@ export class ProductDetailDialogComponent implements OnInit {
   }
 
   saveForm() {
+
     if (this.productForm.invalid || !this.uploadImage) {
       this.productForm.markAllAsTouched();
       return;
     }
 
-    const payload = {
+    const payload: Product = {
+      id: Date.now(),
       ...this.productForm.value,
-      imageFile: this.uploadImage,
+      thumbnail: this.imageUrl as string,
+      images: [this.imageUrl as string],
+      imageFile: this.uploadImage!,
       previewUrl: this.imageUrl
     };
 
-    console.log('Form Valid:', payload);
-    this.dialogRef.close(payload);
+    // Add product directly to service
+    this.service.addProduct(payload);
+
+    // Close dialog
+    this.dialogRef.close();
+
   }
 
   cancelForm(): void {
-    this.dialogRef.close();
-  }
-  cancelFrom() {
     this.dialogRef.close();
   }
 }

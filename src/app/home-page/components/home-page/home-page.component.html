@@ -93,11 +93,33 @@
                 <!-- product cards -->
                 <div class="product-card-container">
                     <div class="product-card-list">
+                        @if(isLoading){
+                        @for(items of arrayItems; track items){
+                        <div class="product-card skeleton-card">
+                            <div class="skeleton-box skeleton-image"></div>
+
+                            <div class="product-details">
+                                <div class="skeleton-box skeleton-category"></div>
+                                <div class="skeleton-box skeleton-title"></div>
+                            </div>
+
+                            <div class="aligned-info">
+                                <div class="skeleton-box skeleton-price"></div>
+                                <div class="skeleton-box skeleton-rating"></div>
+
+                                <div class="add-to-btns">
+                                    <div class="skeleton-box skeleton-bag-btn"></div>
+                                    <div class="skeleton-box skeleton-wishlist-btn"></div>
+                                </div>
+                            </div>
+                        </div>
+                        }
+                        }@else {
                         @for(product of productList.slice(0,4); track product.id){
                         <div class="product-card">
 
                             <div class="image-container">
-                                <img [src]="product.images[0]" [alt]="product.title">
+                                <img [src]="product.thumbnail" [alt]="product.title">
                             </div>
 
                             <div class="product-details">
@@ -113,7 +135,7 @@
 
                             <div class="aligned-info">
                                 <div class="price">
-                                    <p>{{product.price | currency:'INR':'symbol':'1.0-0'}}</p>
+                                    <p>{{product.price | currency:'USD'}}</p>
                                 </div>
                                 <div class="info">
                                     <div class="rating">
@@ -146,6 +168,7 @@
                             </div>
 
                         </div>
+                        }
                         }
                     </div>
                 </div>

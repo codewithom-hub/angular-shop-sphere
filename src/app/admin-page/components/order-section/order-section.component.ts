@@ -26,7 +26,10 @@ export class OrderSectionComponent implements OnInit {
       field: 'total',
       headerName: 'Total',
       flex: 1,
-      valueFormatter: (params) => `₹${params.value?.toLocaleString('en-IN')}`
+      valueFormatter: (params) => `$${params.value?.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}`
     },
     { field: 'payment', headerName: 'Payment', flex: 1 },
     {
@@ -54,7 +57,7 @@ export class OrderSectionComponent implements OnInit {
     }
   ];
 
-  constructor(private checkoutService: CheckoutService) {}
+  constructor(private checkoutService: CheckoutService) { }
 
   ngOnInit(): void {
     this.checkoutService.orders$.subscribe((orders) => {

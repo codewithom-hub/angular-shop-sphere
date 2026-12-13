@@ -1,9 +1,10 @@
 @use 'colors' as *;
 
+
 .app-container {
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100vh;
 
     .header {
         border-bottom: 1px solid $border;
@@ -12,20 +13,21 @@
         top: 0;
         z-index: 2;
         background-color: $white-bg;
+        flex-shrink: 0;
     }
 
     .main {
         background-color: $app-bg;
         padding-bottom: 35px;
         position: relative;
-        flex: 1;
+        flex: 1 0 auto;
     }
 
     .footer {
         border-top: 1px solid $border;
         padding: 8px 0;
         background-color: $white-bg;
-
+        flex-shrink: 0;
     }
 
 }

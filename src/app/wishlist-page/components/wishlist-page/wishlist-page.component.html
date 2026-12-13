@@ -53,7 +53,7 @@
                     <div class="product-card">
 
                         <div class="image-container">
-                            <img [src]="product.images[0]" [alt]="product.title">
+                            <img [src]="product.thumbnail" [alt]="product.title">
                         </div>
 
                         <div class="product-details">
@@ -69,7 +69,7 @@
 
                         <div class="aligned-info">
                             <div class="price">
-                                <p>{{product.price | currency:'INR':'symbol':'1.0-0'}}</p>
+                                <p>{{product.price | currency:'USD'}}</p>
                             </div>
                             <div class="info">
                                 <div class="rating">

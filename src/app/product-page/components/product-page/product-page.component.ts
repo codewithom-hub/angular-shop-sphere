@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
@@ -48,37 +49,48 @@ export class ProductPageComponent implements OnInit {
     this.filterForm = this.fb.group(this.defaultFilters);
   }
 
-  ngOnInit() {
-    this.isLoading = true;
+  ngOnInit(): void {
 
-    this.dataService.getProduct().subscribe({
-      next: (data: any) => {
-        this.productList = data.products;
-        this.isLoading = false;
-      },
-      error: () => {
-        this.isLoading = false;
-      }
+    // Listen for product list changes
+    this.dataService.products$.subscribe(products => {
+      this.productList = products;
     });
 
+    // Listen for loading status
+    this.dataService.loading$.subscribe(loading => {
+      this.isLoading = loading;
+    });
+
+    // Load products through service
+    this.dataService.loadProducts();
+
+    // Get categories
     this.dataService.getCategory().subscribe((data: any) => {
       this.categoryList = data;
     });
 
-    this.dataService.category$.subscribe((selectedCategory: string) => {
-      this.filterForm.patchValue({ category: selectedCategory || 'allcategory' });
+    // Listen for category changes
+    this.dataService.category$.subscribe(selectedCategory => {
+      this.filterForm.patchValue({
+        category: selectedCategory || 'allcategory'
+      });
       this.pageIndex = 0;
     });
 
-    this.dataService.searchedProduct$.subscribe((productName: string) => {
-      this.filterForm.patchValue({ search: productName });
+    // Listen for search changes
+    this.dataService.searchedProduct$.subscribe(productName => {
+      this.filterForm.patchValue({
+        search: productName
+      });
       this.pageIndex = 0;
-    })
+    });
+
   }
 
-  // Filter form methods
+  // Filter methods
   hasActiveFilters(): boolean {
     const current = this.filterForm.value;
+
     return (
       current.search?.trim() !== this.defaultFilters.search ||
       current.category !== this.defaultFilters.category ||
@@ -88,20 +100,19 @@ export class ProductPageComponent implements OnInit {
     );
   }
 
-  clearFilters() {
+  clearFilters(): void {
     this.filterForm.reset(this.defaultFilters);
     this.dataService.resetCategory();
   }
 
-  // Add to bag methods
-  addProduct(product: any) {
+  // Bag methods
+  addProduct(product: Product): void {
     this.bagService.addToBag(product);
   }
 
   // Wishlist methods
-  toggleWishlist(product: any) {
+  toggleWishlist(product: Product): void {
     this.wishlistService.toggleWishlist(product);
-    this.wishlistService.isInWishlist(product.id);
   }
 
   isWishlisted(productId: number): boolean {
@@ -110,15 +121,20 @@ export class ProductPageComponent implements OnInit {
     );
   }
 
-  // Filter product getter
+  // Filtered products
   get filteredProducts(): Product[] {
-    const { search, category, maxPrice, minPrice, sortBy } = this.filterForm.value;
+
+    const { search, category, maxPrice, minPrice, sortBy } =
+      this.filterForm.value;
 
     let result = [...this.productList];
 
     if (search?.trim()) {
       const term = search.toLowerCase();
-      result = result.filter(p => p.title.toLowerCase().includes(term));
+
+      result = result.filter(p =>
+        p.title.toLowerCase().includes(term)
+      );
     }
 
     if (category !== 'allcategory') {
@@ -126,30 +142,39 @@ export class ProductPageComponent implements OnInit {
     }
 
     if (minPrice > 0 || maxPrice < 20000) {
-      result = result.filter(p => p.price >= minPrice && p.price <= maxPrice);
+      result = result.filter(p =>
+        p.price >= minPrice && p.price <= maxPrice
+      );
     }
 
-
     switch (sortBy) {
-      case 'low-high': result.sort((a, b) => a.price - b.price); break;
-      case 'high-low': result.sort((a, b) => b.price - a.price); break;
-      case 'popularity': result.sort((a, b) => b.rating - a.rating); break;
-      default: break;
+      case 'low-high':
+        result.sort((a, b) => a.price - b.price);
+        break;
+
+      case 'high-low':
+        result.sort((a, b) => b.price - a.price);
+        break;
+
+      case 'popularity':
+        result.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+        break;
     }
 
     return result;
   }
 
-  onPageChange(event: PageEvent) {
+  onPageChange(event: PageEvent): void {
     this.pageSize = event.pageSize;
     this.isPageSize = event.pageSize;
     this.pageIndex = event.pageIndex;
   }
 
-  scrollToTop() {
+  scrollToTop(): void {
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
     });
   }
+
 }

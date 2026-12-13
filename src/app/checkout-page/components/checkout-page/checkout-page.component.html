@@ -106,7 +106,7 @@
                                     <p>x {{product.quantity}}</p>
                                 </div>
                                 <div class="item-price">
-                                    <p>{{product.price | currency:'INR':'symbol':'1.0-0' }}</p>
+                                    <p>{{product.price | currency:'USD' }}</p>
                                 </div>
                             </div>
                             }
@@ -116,11 +116,11 @@
                         <div class="order-payment-details">
                             <div class="discount-price">
                                 <p class="payment-text">Discount</p>
-                                <p>-{{chk_discountPrice | currency:'INR':'symbol':'1.0-0' }}</p>
+                                <p>-{{chk_discountPrice | currency:'USD' }}</p>
                             </div>
                             <div class="final-price">
                                 <p class="payment-text">Total</p>
-                                <p>{{chk_finalPrice | currency:'INR':'symbol':'1.0-0' }}</p>
+                                <p>{{chk_finalPrice | currency:'USD' }}</p>
                             </div>
                         </div>
                     </div>
