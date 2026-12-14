@@ -20,7 +20,8 @@
         background-color: $app-bg;
         padding-bottom: 35px;
         position: relative;
-        flex: 1 0 auto;
+        flex: 1 auto;
+        min-height: 100%;
     }
 
     .footer {

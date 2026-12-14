@@ -43,29 +43,164 @@ html{
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 .wrapper {
   margin: 0 auto;
   width: 90%;
-  max-width: 1800px;
+  max-width: 1369px;
 }
 
 .font-dark {
   color: c.$dark;
 }
 
+
 .font-purple {
   color: c.$purple;
 }
 
-.mat-mdc-select-arrow {
 
-  svg {
-    display: none;
+//status-pill
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 14px;
+    border-radius: 9999px; 
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    &.active {
+        background-color: #e6f7ef; 
+        color: #15803d; 
+    }
+
+    &.inactive {
+        background-color: #fee2e2;
+        color: #b91c1c; 
+    }
+}
+
+//ag grid
+.ag-theme-alpine {
+  /* Table borders & rounding */
+  --ag-border-color: #f1f5f9;
+  --ag-row-border-color: #f1f5f9;
+  --ag-wrapper-border-radius: 12px;
+  --ag-row-hover-color: transparent;
+
+  /* Header styling */
+  --ag-header-background-color: #f8fafc;
+  --ag-header-foreground-color: #64748b;
+  --ag-header-height: 48px;
+  --ag-header-column-separator-display: none;
+
+  /* Row sizing & hover */
+  --ag-row-height: 100px;
+  
+  /* Typography & checkboxes */
+  --ag-font-family: inherit;
+  --ag-font-size: 13px;
+  --ag-foreground-color: #1e293b;
+  --ag-checkbox-checked-color: #7c3aed;
+  --ag-checkbox-unchecked-color: #cbd5e1;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+
+  .ag-header-cell-text {
+    font-weight: 500;
+    font-size: 12px;
+  }
+
+  .ag-cell {
+    display: flex;
+    align-items: center;
   }
 }
+
+/* Custom Cell Elements */
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  img {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+  }
+
+  .title {
+    font-weight: 500;
+    color: #0f172a;
+  }
+
+  .sku {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-left: 4px;
+  }
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  &.green {
+    background-color: #e6f7ef;
+    color: #15803d;
+  }
+
+  &.amber {
+    background-color: #fef3c7;
+    color: #b45309;
+  }
+
+  &.red {
+    background-color: #fee2e2;
+    color: #b91c1c;
+  }
+}
+
+.action-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f3e8ff;
+    color: #7c3aed;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #e9d5ff;
+    }
+  }
+}
+
 
 .mat-mdc-slider {
   --mdc-slider-handle-color: #6845e8;

@@ -5,6 +5,7 @@ import type { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
 import { Product } from '../../../models/product.model';
 import { ProductDetailDialogComponent } from '../product-detail-dialog/product-detail-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-products-section',
@@ -17,11 +18,13 @@ export class ProductsSectionComponent implements OnInit {
   productList: Product[] = [];
   rowData: Product[] = [];
 
+  searchValue = new FormControl('');
   public paginationPageSize = 9;
 
-  private dialog = inject(MatDialog);
-
-  constructor(private service: ProductServiceService) { }
+  constructor(
+    private service: ProductServiceService,
+    private dialog: MatDialog
+  ) { }
 
   ngOnInit(): void {
 
@@ -41,15 +44,47 @@ export class ProductsSectionComponent implements OnInit {
     // Fetch products through service
     this.service.loadProducts();
 
+    //search bar handling
+    this.searchValue.valueChanges.subscribe((value) => {
 
+      if (!this.gridApi) return;
+
+      const currentFilters = this.gridApi.getFilterModel();
+
+      if (value) {
+        currentFilters['title'] = {
+          filterType: 'text',
+          type: 'contains',
+          filter: value
+        };
+      } else {
+        delete currentFilters['title'];
+      }
+
+      this.gridApi.setFilterModel(currentFilters);
+
+    });
 
   }
 
   gridApi!: GridApi;
 
-  onGridReady(params: GridReadyEvent) {
-    this.gridApi = params.api;
+  onGridReady(event: GridReadyEvent) {
+    this.gridApi = event.api;
   }
+
+  onCellClicked(event: any): void {
+  const action = event.event?.target?.closest('button')?.getAttribute('data-action');
+  if (!action) return;
+
+  if (action === 'edit') {
+    this.openDialog(); // Pass row product data to edit
+  } else if (action === 'delete') {
+    this.productList = this.productList.filter(p => p.id !== event.data.id);
+    this.rowData = [...this.productList];
+  }
+}
+
 
   openDialog() {
 
@@ -59,20 +94,32 @@ export class ProductsSectionComponent implements OnInit {
 
   }
 
-  filterChange(category: string) {
-    if (category === 'allcategory') {
-      this.gridApi.setFilterModel(null);
-      return;
-    }
+  toggleSelectedStatus(): void {
+    if (!this.gridApi) return;
 
-    this.gridApi.setFilterModel({
-      category: {
-        filterType: 'text',
-        type: 'equals',
-        filter: category
+    const selectedRows: Product[] = this.gridApi.getSelectedRows();
+    if (selectedRows.length === 0) return;
+
+    const selectedIds = new Set(selectedRows.map(row => row.id));
+
+    // Flip status between 'Active' and 'Inactive'
+    const updatedList = this.productList.map(product => {
+      if (selectedIds.has(product.id)) {
+        const currentStatus = product.status || 'Active';
+        const nextStatus = currentStatus === 'Active' ? 'Inactive' : 'Active';
+        return { ...product, status: nextStatus };
       }
-    })
+      return product;
+    });
+
+    this.productList = updatedList;
+    this.rowData = updatedList;
+
+    // Refresh the status cells immediately while keeping row checkboxes selected
+    this.gridApi.refreshCells({ columns: ['status'], force: true });
   }
+
+
 
   colDefs: ColDef[] = [
     {
@@ -83,29 +130,107 @@ export class ProductsSectionComponent implements OnInit {
       flex: 0,
       sortable: false,
       filter: false,
-      resizable: false
+      resizable: false,
+      pinned: 'left'
     },
-    { field: "title" },
     {
-      field: "category",
+      field: 'title',
+      headerName: 'Product / Image',
+      flex: 4,
+      resizable: true,
+      filter: 'agTextColumnFilter',
+      cellRenderer: (params: any) => {
+        const p = params.data;
+        const imgUrl = p?.images?.[0] || 'assets/placeholder.png';
+        const sku = p?.sku || `P-${p?.id}`;
+        return `
+        <div class="product-cell">
+          <img src="${imgUrl}" alt="${p?.title}" />
+          <div>
+            <span class="title">${p?.title}</span>
+            <span class="sku">${sku}</span>
+          </div>
+        </div>
+      `;
+      }
+    },
+    {
+      field: 'category',
       headerName: 'Category',
-      filter: 'agTextColumnFilter'
+      filter: 'agTextColumnFilter',
+      valueFormatter: (params) =>
+        params.value ? params.value.charAt(0).toUpperCase() + params.value.slice(1) : ''
     },
     {
-      field: "price",
-      valueFormatter: (params) => `$${params.value?.toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })}`
+      field: 'price',
+      headerName: 'Price',
+      valueFormatter: (params) =>
+        params.value != null ? `$${params.value.toLocaleString('en-US')}` : ''
     },
-    { field: "stock" },
-    { field: "status" },
-    { field: "rating" },
-    { field: "actions" }
+    {
+      field: 'stock',
+      headerName: 'Stock',
+      cellRenderer: (params: any) => {
+        const stock = params.value ?? 0;
+        const colorClass = stock <= 5 ? 'amber' : 'green';
+        return `<span class="pill-badge ${colorClass}">${stock} units</span>`;
+      }
+    },
+    {
+      field: 'status',
+      headerName: 'Status',
+      cellRenderer: (params: any) => {
+        const status = params.value || 'Active';
+        const colorClass = status.toLowerCase() === 'active' ? 'green' : 'red';
+        return `<span class="pill-badge ${colorClass}">${status}</span>`;
+      }
+    },
+    {
+      field: 'rating',
+      headerName: 'Rating',
+      cellRenderer: (params: any) => `★ ${params.value ?? 0}`
+    },
+    {
+      field: 'actions',
+      headerName: 'Actions',
+      sortable: false,
+      filter: false,
+      pinned: 'right',
+      maxWidth: 85,
+      cellRenderer: () => `
+      <div class="action-btns">
+        <button type="button" data-action="edit" title="Edit">✎</button>
+        <button type="button" data-action="delete" title="Delete">×</button>
+      </div>
+    `
+    }
   ];
 
+
   defaultColDef: ColDef = {
-    flex: 1
+    flex: 1,
+    minWidth:150,
+    resizable:true,
+    sortable:true
   };
+
+
+  filterChange(category: string) {
+
+    const currentFilters = this.gridApi.getFilterModel();
+
+    if (category === 'allcategory') {
+      delete currentFilters['category'];
+    } else {
+      currentFilters['category'] = {
+        filterType: 'text',
+        type: 'equals',
+        filter: category
+      };
+    }
+
+    this.gridApi.setFilterModel(currentFilters);
+
+  }
 
 }

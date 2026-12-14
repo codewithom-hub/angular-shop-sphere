@@ -113,6 +113,8 @@
     display: flex;
     align-items: flex-start;
     gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
 
     //product
     .product-list {
@@ -122,6 +124,7 @@
         gap: 10px;
         overflow-x: auto;
         height: 430px;
+        min-width: 380px;
     }
 
     .product {
@@ -158,11 +161,11 @@
         background-color: $white-bg;
         border: 1px solid $card-border;
         border-radius: 12px;
-        width: 520px;
         justify-content: center;
         align-items: center;
         padding: 13px;
-
+        min-width: 360px;
+        flex: 1;
     }
 
     .summary {
@@ -335,4 +338,20 @@
     --mdc-outlined-text-field-input-text-placeholder-color: #6d6c6ccb;
     width: 100%;
     --mat-select-focused-arrow-color: #5429c7;
+}
+
+@media (max-width:769px){
+    .main{
+        flex-direction: column;
+        align-items: center;
+    }
+    .product-list{
+        max-height: 350px;
+    }
+    .total-price{
+        p{
+            font-size: 14px;
+        }
+    }
+
 }

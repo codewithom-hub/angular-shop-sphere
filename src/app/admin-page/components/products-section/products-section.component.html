@@ -25,23 +25,25 @@
 
         <div class="product-section">
             <div class="input-field">
-                <div class="search-field">
-                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
-                        <input matInput placeholder="Quick search product">
-                    </mat-form-field>
-                </div>
-                <div class="category-select-field">
-                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
-                        <mat-select value="allcategory" (selectionChange)="filterChange($event.value)">
-                            <mat-option value="allcategory">All categories</mat-option>
-                            @for(category of categoryList; track category){
-                            <mat-option [value]="category" class="inp-label">{{category | titlecase}}</mat-option>
-                            }
-                        </mat-select>
-                    </mat-form-field>
+                <div class="field-grps">
+                    <div class="search-field">
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <input matInput placeholder="Quick search product" [formControl] = "searchValue">
+                        </mat-form-field>
+                    </div>
+                    <div class="category-select-field">
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-select value="allcategory" (selectionChange)="filterChange($event.value)">
+                                <mat-option value="allcategory">All categories</mat-option>
+                                @for(category of categoryList; track category){
+                                <mat-option [value]="category" class="inp-label">{{category | titlecase}}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
                 </div>
                 <div class="btn-grps">
-                    <button mat-flat-button class="status-btns">
+                    <button mat-flat-button class="status-btns" (click)="toggleSelectedStatus()">
                         <p class="purple-text">Toggle selected status</p>
                     </button>
                     <button mat-flat-button class="delete-btns">
@@ -51,14 +53,19 @@
             </div>
 
             <div class="ag-grid">
-                <ag-grid-angular class="ag-theme-alpine" style="height: 477px; width: 100%;" 
+                <ag-grid-angular
+                    class="ag-theme-alpine"
+                    style="height: 676px; width: 100%;"
                     [rowData]="rowData"
-                    [columnDefs]="colDefs" 
-                    rowSelection="multiple" 
-                    [defaultColDef]="defaultColDef" 
+                    [columnDefs]="colDefs"
+                    rowSelection="multiple"
+                    [defaultColDef]="defaultColDef"
                     [pagination]="true"
-                    [paginationPageSize]="paginationPageSize" 
-                    (gridReady)="onGridReady($event)"/>
+                    [rowHeight]="64"
+                    [paginationPageSize]="paginationPageSize"
+                    (gridReady)="onGridReady($event)"
+                    (cellClicked)="onCellClicked($event)">
+                </ag-grid-angular>
             </div>
         </div>
     </div>

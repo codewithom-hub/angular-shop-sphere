@@ -65,6 +65,13 @@
     display: flex;
     align-items: first baseline;
     gap: 8px;
+    flex-wrap: wrap;
+
+    .field-grps{
+        display: flex;
+        width: 100%;
+        gap: 8px;
+    }
 
     .search-field,
     .category-select-field {
@@ -76,6 +83,10 @@
     display: flex;
     gap: 8px;
     align-self: center;
+    width: 100%;
+    p{
+        font-size: 12px;
+    }
 
 }
 
@@ -89,12 +100,48 @@
     font-weight: 400;
 }
 
-ag-grid {
+ag-grid-angular {
+    display: block;
     width: 100%;
 }
 
+.ag-theme-alpine {
+  /* Table borders & rounding */
+  --ag-border-color: #f1f5f9;
+  --ag-row-border-color: #f1f5f9;
+  --ag-wrapper-border-radius: 12px;
+  --ag-row-hover-color: transparent;
 
+  /* Header styling */
+  --ag-header-background-color: #f8fafc;
+  --ag-header-foreground-color: #64748b;
+  --ag-header-height: 48px;
+  --ag-header-column-separator-display: none;
 
+  /* Row sizing & hover */
+  --ag-row-height: 100px;
+  
+  /* Typography & checkboxes */
+  --ag-font-family: inherit;
+  --ag-font-size: 13px;
+  --ag-foreground-color: #1e293b;
+  --ag-checkbox-checked-color: #7c3aed;
+  --ag-checkbox-unchecked-color: #cbd5e1;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+
+  .ag-header-cell-text {
+    font-weight: 400;
+    font-size: 12px;
+  }
+
+  .ag-cell {
+    display: flex;
+    align-items: center;
+  }
+}
 
 
 ::ng-deep .add-product-dailog.mat-mdc-unelevated-button {
@@ -135,4 +182,53 @@ ag-grid {
     --mat-form-field-container-vertical-padding: 8px;
     --mdc-outlined-text-field-container-shape: 12px;
     width: 100%;
+}
+
+@media (max-width: 769px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+
+        .dialog-btn {
+            align-self: stretch;
+            width: 100%;
+
+            button,
+            .add-product-dailog {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    }
+
+    .input-field {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+
+        .field-grps {
+            flex-direction: column; 
+            gap: 10px;
+            width: 100%;
+        }
+
+        .search-field,
+        .category-select-field {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+
+    .btn-grps {
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+
+        button {
+            flex: 1 1 calc(50% - 4px); 
+            min-width: 140px;
+            justify-content: center;
+        }
+    }
 }

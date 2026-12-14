@@ -34,3 +34,41 @@
         font-size: 13px;
     }
 }
+
+.ag-theme-alpine {
+  /* Table borders & rounding */
+  --ag-border-color: #f1f5f9;
+  --ag-row-border-color: #f1f5f9;
+  --ag-wrapper-border-radius: 12px;
+  --ag-row-hover-color: transparent;
+
+  /* Header styling */
+  --ag-header-background-color: #f8fafc;
+  --ag-header-foreground-color: #64748b;
+  --ag-header-height: 48px;
+  --ag-header-column-separator-display: none;
+
+  /* Row sizing & hover */
+  --ag-row-height: 100px;
+  
+  /* Typography & checkboxes */
+  --ag-font-family: inherit;
+  --ag-font-size: 13px;
+  --ag-foreground-color: #1e293b;
+  --ag-checkbox-checked-color: #7c3aed;
+  --ag-checkbox-unchecked-color: #cbd5e1;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+
+  .ag-header-cell-text {
+    font-weight: 400;
+    font-size: 12px;
+  }
+
+  .ag-cell {
+    display: flex;
+    align-items: center;
+  }
+}

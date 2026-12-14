@@ -16,7 +16,7 @@ export class OrderSectionComponent implements OnInit {
     {
       headerCheckboxSelection: true,
       checkboxSelection: true,
-      width: 50,
+      maxWidth: 50,
       pinned: 'left'
     },
     { field: 'orderId', headerName: 'Order ID', flex: 1 },
@@ -45,7 +45,8 @@ export class OrderSectionComponent implements OnInit {
     },
     {
       headerName: 'Action',
-      flex: 0.9,
+      pinned: 'right',
+      maxWidth: 90,
       cellRenderer: () => {
         return `<button style="border:1px solid #d0d5dd; background:#fff; color:#5e35b1; padding:4px 14px; border-radius:8px; cursor:pointer; font-weight:500;">Update</button>`;
       },
@@ -57,6 +58,14 @@ export class OrderSectionComponent implements OnInit {
     }
   ];
 
+  defaultColDef: ColDef = {
+    flex: 1,
+    minWidth:150,
+    resizable:true,
+    sortable:true
+  };
+
+
   constructor(private checkoutService: CheckoutService) { }
 
   ngOnInit(): void {
@@ -66,7 +75,18 @@ export class OrderSectionComponent implements OnInit {
   }
 
   toggleOrderStatus(order: Order) {
-    order.status = order.status === 'Processing' ? 'Shipped' : 'Processing';
+    if (order.status === 'Processing') {
+      order.status = 'Shipped';
+    } else if (order.status === 'Shipped') {
+      order.status = 'Delivered';
+    } else if (order.status === 'Delivered') {
+      order.status = 'Cancelled';
+    } else {
+      order.status = 'Processing';
+    }
+
     this.rowData = [...this.rowData];
   }
+
+
 }

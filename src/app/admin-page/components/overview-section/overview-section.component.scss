@@ -38,13 +38,16 @@
 .detail-card-list{
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 .card{
-   flex: 1;
+    flex: 1;
     border: 1px solid $card-border;
     border-radius: 12px;
     padding: 12px 0;
     padding-left: 12px;
+    min-width: 268px;
+    max-width: 268px;
 
     .details{
         display: flex;
@@ -62,5 +65,12 @@
     .count p{
         font-size: 20px;
         font-weight: 500;
+    }
+}
+
+@media (max-width:769px){
+    .card{
+        min-width: 165px;
+        max-width: 165px;
     }
 }

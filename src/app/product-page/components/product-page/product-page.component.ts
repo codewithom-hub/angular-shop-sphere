@@ -31,7 +31,7 @@ export class ProductPageComponent implements OnInit {
   defaultFilters = {
     search: '',
     category: 'allcategory',
-    maxPrice: 20000,
+    maxPrice: 40000,
     minPrice: 0,
     sortBy: 'popularity'
   };
@@ -103,6 +103,7 @@ export class ProductPageComponent implements OnInit {
   clearFilters(): void {
     this.filterForm.reset(this.defaultFilters);
     this.dataService.resetCategory();
+    this.dataService.resetName();
   }
 
   // Bag methods
@@ -124,8 +125,7 @@ export class ProductPageComponent implements OnInit {
   // Filtered products
   get filteredProducts(): Product[] {
 
-    const { search, category, maxPrice, minPrice, sortBy } =
-      this.filterForm.value;
+    const { search, category, maxPrice, minPrice, sortBy } = this.filterForm.value;
 
     let result = [...this.productList];
 

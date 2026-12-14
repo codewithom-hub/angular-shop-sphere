@@ -32,7 +32,9 @@ export class ProductServiceService {
     this.searchedProductSubject.next(params);
   }
 
-
+  resetName(){
+    this.searchedProductSubject.next('')
+  }
   // get product data
   private productSubject = new BehaviorSubject<Product[]>([]);
   products$ = this.productSubject.asObservable();

@@ -11,6 +11,7 @@ export interface Product {
 
   brand?: string;
   tags?: string[];
+  status: string;
 
   thumbnail?: string;
   images?: string[];

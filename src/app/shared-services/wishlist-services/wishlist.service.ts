@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Product } from '../../models/product.model';
 import { BehaviorSubject } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +10,7 @@ export class WishlistService {
 
   wishlistProductList: Product[] = []
 
-  constructor() {
+  constructor(private _snackBar: MatSnackBar) {
     const savedData = localStorage.getItem('my_wishlist');
     if (savedData) {
       this.wishlistProductList = JSON.parse(savedData);
@@ -36,7 +37,16 @@ export class WishlistService {
       this.wishlistProductList.push({ ...product });
     }
     this.updateWishlistCount();
+    this.openBagSnackBar()
 
+  }
+
+  openBagSnackBar() {
+    this._snackBar.open('Wishlisted','',{
+      duration: 1000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top'
+    });
   }
 
   removeFromWishlist(productId: any) {

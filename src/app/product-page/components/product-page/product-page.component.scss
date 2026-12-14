@@ -143,7 +143,7 @@
     flex-shrink: 0; //temp
     height: fit-content; //temp
     position: sticky;
-    top: 15%;
+    top: 13%;
 
     .head-text {
         display: flex;
@@ -379,4 +379,29 @@
     background-color: white;
     border-radius: 12px;
     width: 60px !important;
+}
+
+@media (max-width:769px){
+    .main{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .filter-container{
+        position: relative;
+        width: 100%;
+        max-width: 355px;
+    }
+    .filter-card{
+        width: 100%;
+    }
+    .product-card-list{
+        justify-content: center;
+    }
+
+    .product-card{
+        max-width: 165px;
+    }
+
+    
 }

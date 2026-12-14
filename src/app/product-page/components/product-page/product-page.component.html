@@ -58,7 +58,7 @@
                                     {{ filterForm.value.maxPrice | currency:'USD' }}
                                 </label>
                             </div>
-                            <mat-slider max=20000 min=0 step=1 class="price-slider" subscriptSizing="dynamic">
+                            <mat-slider [max]='defaultFilters.maxPrice' [min]='defaultFilters.minPrice' step=1 class="price-slider" subscriptSizing="dynamic">
                                 <input matSliderStartThumb formControlName="minPrice" class="silde-style">
                                 <input matSliderEndThumb formControlName="maxPrice" class="silde-style">
                             </mat-slider>

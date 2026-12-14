@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Bag } from '../../models/bag.model';
 import { BehaviorSubject } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root'
@@ -9,18 +10,18 @@ export class BagService {
 
   bagList: Bag[] = []
 
-  constructor() { 
+  constructor(private _snackBar: MatSnackBar) {
     const savedData = localStorage.getItem('my_bag');
-    if(savedData){
+    if (savedData) {
       this.bagList = JSON.parse(savedData);
       this.updateCount();
       this.updateSubtotal();
     }
   }
-  private bagCountSubject  = new BehaviorSubject<number>(0)
+  private bagCountSubject = new BehaviorSubject<number>(0)
   bagCount$ = this.bagCountSubject.asObservable()
 
-  private subtotalSubject  = new BehaviorSubject<number>(0)
+  private subtotalSubject = new BehaviorSubject<number>(0)
   subTotal$ = this.subtotalSubject.asObservable()
 
   //add item
@@ -40,33 +41,44 @@ export class BagService {
 
     this.updateCount();
     this.updateSubtotal();
+    this.openBagSnackBar()
+
   }
 
+  openBagSnackBar() {
+    this._snackBar.open('Added to BAG','',{
+      duration: 1000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top'
+    });
+  }
+
+
   //remove item
-  removeFromBag(product: any){
+  removeFromBag(product: any) {
     const index = this.bagList.findIndex(
       item => item.id === product.id
     )
 
     if (index !== -1) {
       this.bagList.splice(index, 1);
-      this.updateCount(); 
+      this.updateCount();
       this.updateSubtotal();
     }
   }
 
   //update count
-  private updateCount(): void{
+  private updateCount(): void {
     this.bagCountSubject.next(this.bagList.reduce((sum, item) => sum + Number(item.quantity), 0))
     localStorage.setItem('my_bag', JSON.stringify(this.bagList));
   }
 
-   updateSubtotal(): void{
+  updateSubtotal(): void {
     //subtotal of products
-    this.subtotalSubject.next(this.bagList.reduce((sum, item) => sum + Number(item.price * item.quantity || 0), 0)) ;
+    this.subtotalSubject.next(this.bagList.reduce((sum, item) => sum + Number(item.price * item.quantity || 0), 0));
   }
 
-  clearBag(){
+  clearBag() {
     this.bagList = [];
     this.bagCountSubject.next(0);
     localStorage.removeItem('my_bag');

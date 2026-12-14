@@ -31,6 +31,8 @@
     display: flex;
     width: 100%;
     gap: 12px;
+    min-width: 100px;
+    flex-wrap: wrap;
 
     .email,
     .phone,
@@ -38,7 +40,8 @@
     .payment,
     .city,
     .pin-code {
-        flex-grow: 1;
+        flex: 1;
+        min-width: 0;
     }
 }
 
@@ -56,12 +59,11 @@
         font-weight: 500;
     }
 
-    .order-btn{
+    .order-btn {
         margin-top: 20px;
-
         width: 100%;
 
-        button{
+        button {
             width: 100%;
         }
     }
@@ -75,9 +77,13 @@
 
     .checkout-container {
         width: 800px;
+        min-width: 0;
+        flex: 1 1 40%;
     }
 
     .order-summary-conatiner {
+        flex: 1 1 40%;
+        min-width: 0;
         width: 600px;
         display: flex;
         flex-direction: column;
@@ -150,4 +156,31 @@
     --mat-select-focused-arrow-color: #5429c7;
     --mat-form-field-container-height: 40px;
     --mat-form-field-container-vertical-padding: 10px;
+}
+
+@media (max-width:769px) {
+    .main {
+        flex-direction: column;
+    }
+
+    .flex-fields {
+        flex-direction: column;
+        gap: 0;
+
+        .email,
+        .phone,
+        .delivery,
+        .payment,
+        .city,
+        .pin-code {
+            width: 100%;
+        }
+    }
+
+    .checkout-container,
+    .order-summary-conatiner {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 auto;
+    }
 }

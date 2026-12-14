@@ -284,3 +284,9 @@
     --mat-filled-button-horizontal-padding: 10px;
     --mdc-filled-button-container-height: 35px;
 }
+
+@media (max-width:769px){
+    .product-card-list{
+        justify-content: center;
+    }
+}

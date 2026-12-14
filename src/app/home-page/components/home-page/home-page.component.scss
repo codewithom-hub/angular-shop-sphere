@@ -239,7 +239,7 @@
     background-color: #ffffff;
     border: 1px solid #e9e6f2;
     border-radius: 10px;
-    width: 307px;
+    width: 300px;
     padding: 12px;
     height: 340px;
 
@@ -401,4 +401,28 @@
     border: 1px solid $purple;
     display: flex;
     align-items: center;
+}
+
+@media (max-width:769px){
+    .banner-logo{
+        display: none;
+    }
+    .card-list{
+        flex-wrap: wrap;
+        gap: 12;
+        justify-content: center;
+    }
+    .card{
+        margin: 3px;
+        max-width: 190px;
+    }
+
+    .product-card-list{
+        justify-content: center;
+    }
+
+    .product-card{
+        max-width: 166px;
+    }
+    
 }
