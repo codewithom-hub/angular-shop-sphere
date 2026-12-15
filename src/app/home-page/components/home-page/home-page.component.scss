@@ -4,6 +4,7 @@
     0% {
         background-position: -200% 0;
     }
+
     100% {
         background-position: 200% 0;
     }
@@ -16,12 +17,13 @@
     animation: shimmer 1.5s infinite linear;
     border-radius: 6px;
 }
+
 .skeleton-card {
     pointer-events: none;
 
     .skeleton-image {
         width: 100%;
-        height: 220px; 
+        height: 220px;
         border-radius: 8px;
         margin-bottom: 12px;
     }
@@ -255,7 +257,7 @@
         height: 220px;
         background-color: $card-imag-bg;
         border-radius: 10px;
-        overflow: hidden; 
+        overflow: hidden;
 
         img {
             padding: 14px;
@@ -273,7 +275,7 @@
             0 4px 10px -4px rgba($purple, 0.08);
 
         .image-container img {
-            transform: scale(1.07); 
+            transform: scale(1.07);
         }
     }
 
@@ -403,31 +405,64 @@
     align-items: center;
 }
 
-@media (max-width:769px){
-    .banner-logo{
+@media (max-width:769px) {
+    .banner-logo {
         display: none;
     }
-    .card-list{
+
+    .card-list {
         flex-wrap: wrap;
         gap: 12;
         justify-content: center;
     }
-    .banner-info{
-        .heading{
-            font-size: 40px;
+
+    .banner-info {
+        .heading {
+            font-size: 32px;
         }
     }
-    .card{
+
+    .card {
         margin: 3px;
-        max-width: 190px;
+        max-width: 150px;
     }
 
-    .product-card-list{
+    .product-card-list {
         justify-content: center;
     }
 
-    .product-card{
-        max-width: 166px;
+    .product-card {
+        max-width: 130px;
+        max-height: 290px;
+
+        img {
+            max-width: 130px;
+        }
+
+        .product-details {
+
+            .category-tag {
+                font-size: 12px;
+            }
+
+            .name {
+                font-size: 13px;
+            }
+        }
+
+        .add-to-btns {
+            .btn-text {
+                font-size: 10px;
+            }
+
+            .wishlist-btn {
+
+                mat-icon {
+                    width: 14px;
+                    font-size: 14px;
+                }
+            }
+        }
+
     }
-    
 }

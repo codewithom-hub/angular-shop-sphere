@@ -15,6 +15,7 @@
     .left{
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 5px;
 
         mat-icon{
@@ -30,7 +31,15 @@
 @media (max-width:769px){
     .footer-section{
         p{
-            font-size: 9px;
+            font-size: 7.5px;
+        }
+        
+        .left{
+            mat-icon{
+                align-items: center;
+                font-size: 15px;
+                width: 15px;
+            }
         }
     }
 }

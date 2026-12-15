@@ -6,7 +6,7 @@
 
             </div>
         </div>
-        <mat-divider></mat-divider>
+        <!-- <mat-divider></mat-divider> -->
         <div class="dialog-wrapper">
             <div class="form-container">
                 <form [formGroup]="productForm" class="formProduct">
@@ -108,10 +108,12 @@
                 </form>
             </div>
         </div>
-        <mat-divider></mat-divider>
-        <mat-dialog-actions>
-            <button mat-flat-button type="button" (click)="cancelForm()" class="cancel-btn">Cancel</button>
-            <button mat-flat-button type="button" (click)="saveForm()" class="save-btn" [disabled]="!productForm.valid || !uploadImage">Save product</button>
-        </mat-dialog-actions>
+        <!-- <mat-divider></mat-divider> -->
+         <div class="action-btn-grps">
+             <mat-dialog-actions>
+                 <button mat-flat-button type="button" (click)="cancelForm()" class="cancel-btn">Cancel</button>
+                 <button mat-flat-button type="button" (click)="saveForm()" class="save-btn" [disabled]="!productForm.valid || !uploadImage">Save product</button>
+             </mat-dialog-actions>
+         </div>
     </div>
 </div>

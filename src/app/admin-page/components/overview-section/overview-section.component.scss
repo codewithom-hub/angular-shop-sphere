@@ -35,6 +35,7 @@
     }
 }
 
+
 .detail-card-list{
     display: flex;
     gap: 10px;
@@ -70,7 +71,7 @@
 
 @media (max-width:769px){
     .card{
-        min-width: 165px;
-        max-width: 165px;
+        min-width: 130px;
+        max-width: 130px;
     }
 }

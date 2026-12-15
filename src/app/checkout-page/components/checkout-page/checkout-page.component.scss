@@ -161,6 +161,12 @@
 @media (max-width:769px) {
     .main {
         flex-direction: column;
+        .checkout-container{
+            width: 300px;
+        }
+        .order-summary-conatiner{
+            width: 300px;
+        }
     }
 
     .flex-fields {
@@ -183,4 +189,6 @@
         max-width: 100%;
         flex: 1 1 auto;
     }
+
+
 }

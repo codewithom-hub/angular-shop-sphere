@@ -30,6 +30,9 @@ $my-shop-sphere-theme: mat.define-theme((color: (theme-type: light,
 // Comment out the line below if you want to use the deprecated `color` inputs.
 // @include mat.color-variants-backwards-compatibility($my-shop-sphere-theme);
 /* You can add global styles to this file, and also import other style files */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
 
 html,
 body {

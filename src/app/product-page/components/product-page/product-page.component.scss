@@ -399,8 +399,40 @@
         justify-content: center;
     }
 
-    .product-card{
-        max-width: 165px;
+
+    .product-card {
+        max-width: 130px;
+        max-height: 290px;
+
+        img {
+            max-width: 130px;
+        }
+
+        .product-details {
+
+            .category-tag {
+                font-size: 12px;
+            }
+
+            .name {
+                font-size: 13px;
+            }
+        }
+
+        .add-to-btns {
+            .btn-text {
+                font-size: 10px;
+            }
+
+            .wishlist-btn {
+
+                mat-icon {
+                    width: 14px;
+                    font-size: 14px;
+                }
+            }
+        }
+
     }
 
     
