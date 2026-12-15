@@ -1,6 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
 import { Product } from '../../../models/product.model';
 
@@ -22,7 +22,8 @@ export class ProductDetailDialogComponent implements OnInit {
   constructor(
     private service: ProductServiceService,
     private fb: FormBuilder,
-    public dialogRef: MatDialogRef<ProductDetailDialogComponent>
+    public dialogRef: MatDialogRef<ProductDetailDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.productForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3)]],
@@ -37,7 +38,14 @@ export class ProductDetailDialogComponent implements OnInit {
   ngOnInit(): void {
     this.service.getCategory().subscribe((data: any) => {
       this.categoryList = data;
-    })
+    });
+
+    if (this.data) {
+      const existingImg = this.data.images?.[0] || this.data.thumbnail || '';
+      this.imageUrl = existingImg;
+
+      this.productForm.patchValue({...this.data, image: existingImg});
+    }
   }
 
   onImageSelected(event: Event): void {
@@ -101,7 +109,7 @@ export class ProductDetailDialogComponent implements OnInit {
   }
 
   removeImage(event: Event, fileInput: HTMLInputElement): void {
-    event.stopPropagation(); // Prevents the parent dropzone click from opening the file explorer
+    event.stopPropagation();
     this.uploadImage = null;
     this.imageUrl = null;
     this.imageError = '';
@@ -111,25 +119,32 @@ export class ProductDetailDialogComponent implements OnInit {
 
   saveForm() {
 
-    if (this.productForm.invalid || !this.uploadImage) {
+    if (this.productForm.invalid || !this.imageUrl) {
       this.productForm.markAllAsTouched();
       return;
     }
 
+    const finalImage = this.imageUrl as string;
+
     const payload: Product = {
-      id: Date.now(),
+      ...this.data,
       ...this.productForm.value,
-      thumbnail: this.imageUrl as string,
-      images: [this.imageUrl as string],
-      imageFile: this.uploadImage!,
-      previewUrl: this.imageUrl
+      id: this.data?.id ?? Date.now(),
+      ...this.productForm.value,
+      thumbnail: finalImage,
+      images: [finalImage],
+      imageFile: this.uploadImage ?? this.data?.imageFile,
+      previewUrl: finalImage
     };
 
-    // Add product directly to service
-    this.service.addProduct(payload);
+    if(!this.data){
+      // Add product directly to service
+      this.service.addProduct(payload);
+    }
+
 
     // Close dialog
-    this.dialogRef.close();
+    this.dialogRef.close(payload);
 
   }
 

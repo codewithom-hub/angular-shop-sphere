@@ -78,23 +78,29 @@ export class ProductsSectionComponent implements OnInit {
   if (!action) return;
 
   if (action === 'edit') {
-    this.openDialog(); // Pass row product data to edit
+    this.openDialog(event.data); 
   } else if (action === 'delete') {
-    this.productList = this.productList.filter(p => p.id !== event.data.id);
-    this.rowData = [...this.productList];
+    this.service.deleteProduct(event.data.id)
   }
 }
 
 
-  openDialog() {
-
-    this.dialog.open(ProductDetailDialogComponent, {
+  openDialog(product?: Product) {
+    const dialogRef = this.dialog.open(ProductDetailDialogComponent, {
+      data: product,
       disableClose: true
     });
 
+    dialogRef.afterClosed().subscribe(result => {
+      if(!result) return;
+
+      if (product) {
+      this.service.updateProduct(result);
+    } 
+    })
   }
 
-  toggleSelectedStatus(): void {
+  toggleSelectedStatus() {
     if (!this.gridApi) return;
 
     const selectedRows: Product[] = this.gridApi.getSelectedRows();
@@ -112,13 +118,22 @@ export class ProductsSectionComponent implements OnInit {
       return product;
     });
 
-    this.productList = updatedList;
-    this.rowData = updatedList;
+    this.service.saveProduct(updatedList);
 
     // Refresh the status cells immediately while keeping row checkboxes selected
     this.gridApi.refreshCells({ columns: ['status'], force: true });
   }
 
+  deleteSelected(){
+    if(!this.gridApi) return;
+
+    const selectedRows = this.gridApi.getSelectedRows();
+    if(selectedRows.length === 0) return;
+    const selectedId = new Set(selectedRows.map(row => row.id));
+    const updatedList = this.productList.filter(p => !selectedId.has(p.id));
+
+    this.service.saveProduct(updatedList);
+  }
 
 
   colDefs: ColDef[] = [

@@ -8,9 +8,18 @@ import { BehaviorSubject, Observable } from 'rxjs';
 })
 export class ProductServiceService {
 
+  private storageKey = 'myProduct'
+  private productList: Product[] = [];
   constructor(
     private http: HttpClient
-  ) { }
+  ) {
+    const productData = localStorage.getItem(this.storageKey)
+    if (productData) {
+      this.productSubject.next(JSON.parse(productData));
+      this.productsLoaded = true;
+      this.loadingSubject.next(false);
+    }
+  }
 
   // category handling
   private categorySubject = new BehaviorSubject<string>('allcategory');
@@ -32,7 +41,7 @@ export class ProductServiceService {
     this.searchedProductSubject.next(params);
   }
 
-  resetName(){
+  resetName() {
     this.searchedProductSubject.next('')
   }
   // get product data
@@ -50,7 +59,6 @@ export class ProductServiceService {
   private productsLoaded = false;
 
   loadProducts() {
-
     // Prevent unnecessary API calls
     if (this.productsLoaded) {
       return;
@@ -64,6 +72,7 @@ export class ProductServiceService {
 
       next: (response) => {
         this.productSubject.next(response.products);
+        this.productList = this.productSubject.value;
         this.productsLoaded = true;
         this.loadingSubject.next(false);
       },
@@ -83,11 +92,40 @@ export class ProductServiceService {
       product,
       ...currentProducts
     ]);
+
+    const updatedProducts = this.productSubject.value;
+    this.saveProduct(updatedProducts)
+
   }
+
+  saveProduct(product: any) {
+    this.productSubject.next(product);
+    localStorage.setItem(this.storageKey, JSON.stringify(this.productSubject.value))
+  }
+
+  updateProduct(editedProduct: Product) {
+    const updatedList = this.productSubject.value.map(item =>
+      item.id === editedProduct.id ? editedProduct : item
+    );
+    this.saveProduct(updatedList);
+  }
+
+  deleteProduct(id: number) {
+    const updatedList = this.productSubject.value.filter(item => item.id !== id);
+    this.saveProduct(updatedList);
+  }
+
 
   getCategory() {
     return this.http.get('https://dummyjson.com/products/category-list')
   }
+
+  clearProduct() {
+    localStorage.removeItem(this.storageKey);
+    this.productSubject.next(this.productList);
+    this.loadProducts();
+  }
+
 }
 
 

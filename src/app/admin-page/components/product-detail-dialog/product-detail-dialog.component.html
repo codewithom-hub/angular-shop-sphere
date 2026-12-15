@@ -1,7 +1,7 @@
 <div class="dialog-container">
     <div class="dialog">
         <div class="dialog-head">
-            <h3 mat-dialog-title>Add product</h3>
+            <h3 mat-dialog-title>{{ data ? 'Edit product' : 'Add product' }}</h3>
             <div class="icon-container">
 
             </div>
@@ -65,14 +65,14 @@
 
                         <div 
                             class="upload-dropzone"
-                            [class.has-image]="uploadImage"
+                            [class.has-image]="imageUrl"
                             [class.dragging]="isDragging"
                             (click)="fileInput.click()"
                             (dragover)="onDragOver($event)"
                             (dragleave)="onDragLeave($event)"
                             (drop)="onDrop($event, fileInput)"
                         >
-                            @if (!uploadImage) {
+                            @if (!imageUrl) {
                                 <div class="empty-state">
                                     <div class="upload-icon-circle">
                                         <mat-icon>image_arrow_up</mat-icon>
@@ -86,7 +86,7 @@
                                         <img [src]="imageUrl" alt="Product Preview">
                                     </div>
                                     <div class="info">
-                                        <p class="font-dark">{{ uploadImage.name }}</p>
+                                        <p class="font-dark">{{ uploadImage?.name || 'Current product image' }}</p>
                                         <p class="font-light">Click anywhere to replace image</p>
                                         <button 
                                             mat-flat-button 
@@ -112,7 +112,7 @@
          <div class="action-btn-grps">
              <mat-dialog-actions>
                  <button mat-flat-button type="button" (click)="cancelForm()" class="cancel-btn">Cancel</button>
-                 <button mat-flat-button type="button" (click)="saveForm()" class="save-btn" [disabled]="!productForm.valid || !uploadImage">Save product</button>
+                 <button mat-flat-button type="button" (click)="saveForm()" class="save-btn" [disabled]="!productForm.valid || !imageUrl">Save product</button>
              </mat-dialog-actions>
          </div>
     </div>

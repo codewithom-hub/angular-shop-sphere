@@ -59,6 +59,7 @@ export class BagPageComponent implements OnInit {
     } else {
       this.removeItem(product);
     }
+    this.bagService.updateSubtotal()
   }
 
   emptyBag(){

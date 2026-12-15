@@ -88,9 +88,9 @@ export class CheckoutService {
   }
 
   clearOrder() {
-    this.orderProductList = [];
-    this.discountPrice = 0;
-    this.finalPrice = 0;
+    localStorage.removeItem(this.storageKey);
     this.latestOrder = null;
+    this.orderDetailSubject.next([...this.initialOrders]);
   }
+
 }
