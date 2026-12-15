@@ -167,7 +167,9 @@
                             </mat-paginator>
                         </div>
                         @if(isPageSize === 50){
-                        <mat-icon (click)="scrollToTop()">navigation</mat-icon>
+                            <div class="topnav">
+                                <mat-icon (click)="scrollToTop()">navigation</mat-icon>
+                            </div>
                         }
                     </div>
                     }

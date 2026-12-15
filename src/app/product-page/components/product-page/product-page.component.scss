@@ -4,6 +4,7 @@
     0% {
         background-position: -200% 0;
     }
+
     100% {
         background-position: 200% 0;
     }
@@ -21,7 +22,7 @@
 
     .skeleton-image {
         width: 100%;
-        height: 128px; 
+        height: 128px;
         border-radius: 8px;
         margin-bottom: 12px;
     }
@@ -104,17 +105,17 @@
     gap: 24px;
 }
 
-.page-nav{
+.page-nav {
     display: flex;
     align-items: center;
     width: 100%;
     justify-content: end;
 
-    .paginator{
+    .paginator {
         display: flex;
     }
 
-    mat-icon{
+    mat-icon {
         font-size: 20px;
         display: flex;
         align-items: center;
@@ -123,11 +124,11 @@
         justify-content: center;
         cursor: pointer;
 
-        &:hover{
-        background-color: #4945452d;
+        &:hover {
+            background-color: #4945452d;
+        }
     }
-    }
-    
+
 }
 
 //filter
@@ -223,7 +224,7 @@
         height: 128px;
         background-color: $card-imag-bg;
         border-radius: 10px;
-        overflow: hidden; 
+        overflow: hidden;
 
         img {
             padding: 14px;
@@ -240,7 +241,7 @@
             0 4px 10px -4px rgba($purple, 0.08);
 
         .image-container img {
-            transform: scale(1.07); 
+            transform: scale(1.07);
         }
     }
 
@@ -339,6 +340,7 @@
     }
 }
 
+.topnav {}
 
 .price-slider {
     width: 90%;
@@ -381,21 +383,24 @@
     width: 60px !important;
 }
 
-@media (max-width:769px){
-    .main{
+@media (max-width:769px) {
+    .main {
         flex-direction: column;
         justify-content: center;
         align-items: center;
     }
-    .filter-container{
+
+    .filter-container {
         position: relative;
         width: 90%;
         max-width: 355px;
     }
-    .filter-card{
+
+    .filter-card {
         width: 100%;
     }
-    .product-card-list{
+
+    .product-card-list {
         justify-content: center;
     }
 
@@ -435,5 +440,15 @@
 
     }
 
-    
+    .topnav {
+        position: fixed;
+        z-index: 1000;
+        bottom: 7%;
+        right: 4%;
+        mat-icon{
+            background-color: #4945452d;
+        }
+    }
+
+
 }

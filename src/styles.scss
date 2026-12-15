@@ -40,7 +40,7 @@ body {
   min-height: 100%;
 }
 
-html{
+html {
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
 }
@@ -50,6 +50,7 @@ body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
+
 .wrapper {
   margin: 0 auto;
   width: 90%;
@@ -68,24 +69,24 @@ body {
 
 //status-pill
 .status-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 14px;
-    border-radius: 9999px; 
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
 
-    &.active {
-        background-color: #e6f7ef; 
-        color: #15803d; 
-    }
+  &.active {
+    background-color: #e6f7ef;
+    color: #15803d;
+  }
 
-    &.inactive {
-        background-color: #fee2e2;
-        color: #b91c1c; 
-    }
+  &.inactive {
+    background-color: #fee2e2;
+    color: #b91c1c;
+  }
 }
 
 //ag grid
@@ -104,7 +105,7 @@ body {
 
   /* Row sizing & hover */
   --ag-row-height: 100px;
-  
+
   /* Typography & checkboxes */
   --ag-font-family: inherit;
   --ag-font-size: 13px;
@@ -223,4 +224,12 @@ body {
   // Optional: Adjust thumb dot size (default is 20px)
   --mdc-slider-handle-width: 16px;
   --mdc-slider-handle-height: 16px;
+}
+
+
+@media (max-width:769px) {
+
+  .ag-paging-panel {
+    font-size: 8px;
+  }
 }
