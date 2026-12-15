@@ -46,7 +46,7 @@ export class OrderSectionComponent implements OnInit {
     {
       headerName: 'Action',
       pinned: 'right',
-      maxWidth: 90,
+      maxWidth: 100,
       cellRenderer: () => {
         return `<button style="border:1px solid #d0d5dd; background:#fff; color:#5e35b1; padding:4px 14px; border-radius:8px; cursor:pointer; font-weight:500;">Update</button>`;
       },

@@ -196,7 +196,7 @@ export class ProductsSectionComponent implements OnInit {
       sortable: false,
       filter: false,
       pinned: 'right',
-      maxWidth: 85,
+      maxWidth: 90,
       cellRenderer: () => `
       <div class="action-btns">
         <button type="button" data-action="edit" title="Edit">✎</button>

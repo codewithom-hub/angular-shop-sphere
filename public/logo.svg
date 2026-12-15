@@ -1,0 +1,30 @@
+<svg xmlns="http://w3.org" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Storefront geometry -->
+    <g id="store-shape" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Base store body -->
+      <path d="M 42 110 V 182 A 12 12 0 0 0 54 194 H 202 A 12 12 0 0 0 214 182 V 110" />
+      <!-- Awning outer frame & scalloped bottom -->
+      <path d="M 38 36 A 16 16 0 0 1 54 22 H 202 A 16 16 0 0 1 218 36 L 232 90 A 25 25 0 0 1 182 90 A 25 25 0 0 1 128 90 A 25 25 0 0 1 74 90 A 25 25 0 0 1 24 90 Z" />
+      <!-- Awning vertical dividers -->
+      <path d="M 82 22 L 74 90" />
+      <path d="M 128 22 V 90" />
+      <path d="M 174 22 L 182 90" />
+    </g>
+  </defs>
+
+  <!-- Storefront Layer 1: Outer thick dark border -->
+  <use href="#store-shape" stroke="#18181b" stroke-width="24" />
+  <!-- Storefront Layer 2: Middle purple line -->
+  <use href="#store-shape" stroke="#6d4aff" stroke-width="13" />
+  <!-- Storefront Layer 3: Inner thin dark line -->
+  <use href="#store-shape" stroke="#18181b" stroke-width="4.5" />
+
+  <!-- Amazon-style smile curve -->
+  <path d="M 46 218 Q 128 248 206 216" fill="none" stroke="#18181b" stroke-width="16" stroke-linecap="round" />
+  <path d="M 46 218 Q 128 248 206 216" fill="none" stroke="#6d4aff" stroke-width="9" stroke-linecap="round" />
+
+  <!-- Arrowhead at the right end of the smile -->
+  <path d="M 192 208 L 212 214 L 204 233" fill="none" stroke="#18181b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 192 208 L 212 214 L 204 233" fill="none" stroke="#6d4aff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
