@@ -28,6 +28,7 @@ export class HeaderComponent implements OnInit {
   bagCount: number = 0;
   wishlistCount: number = 0;
   searchValue = new FormControl('');
+  isAdminLoggedIn = true;
 
   constructor(
     private route: Router, 
@@ -61,6 +62,10 @@ export class HeaderComponent implements OnInit {
     this.searchValue.reset('');
   }
 
+  openAdminLogin(){
+
+  }
+  
 
   // naviagtion methods
   goToHome() {
