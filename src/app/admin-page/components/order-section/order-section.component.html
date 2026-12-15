@@ -13,8 +13,15 @@
         </div>
 
         <div class="ag-grid">
-            <ag-grid-angular class="ag-theme-alpine" style="height: 477px; width: 100%;" [rowData]="rowData"
-                [columnDefs]="colDefs" rowSelection=multiple [rowHeight]="60" [defaultColDef]="defaultColDef">
+            <ag-grid-angular 
+                class="ag-theme-alpine" 
+                style="height: 290px; width: 100%;" 
+                [rowData]="rowData"
+                [columnDefs]="colDefs" 
+                rowSelection=multiple 
+                [paginationPageSize]="paginationPageSize"
+                [rowHeight]="60" 
+                [defaultColDef]="defaultColDef">
             </ag-grid-angular>
         </div>
     </div>

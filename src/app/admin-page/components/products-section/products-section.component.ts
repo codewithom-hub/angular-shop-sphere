@@ -226,7 +226,8 @@ export class ProductsSectionComponent implements OnInit {
     flex: 1,
     minWidth:150,
     resizable:true,
-    sortable:true
+    sortable:true,
+    filter: true
   };
 
 

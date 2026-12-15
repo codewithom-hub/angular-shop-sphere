@@ -12,6 +12,8 @@ export class OrderSectionComponent implements OnInit {
 
   rowData: Order[] = [];
 
+  public paginationPageSize = 4;
+
   colDefs: ColDef<Order>[] = [
     {
       headerCheckboxSelection: true,
@@ -62,7 +64,8 @@ export class OrderSectionComponent implements OnInit {
     flex: 1,
     minWidth:150,
     resizable:true,
-    sortable:true
+    sortable:true,
+    filter: true
   };
 
 
