@@ -105,7 +105,10 @@
 }
 
 // empty wishlist
-
+.main{
+    height: 427px;
+    overflow-y: auto;
+}
 
 .product-card-list {
     display: flex;
@@ -123,7 +126,7 @@
     background-color: #ffffff;
     border: 1px solid #e9e6f2;
     border-radius: 10px;
-    width: 238px;
+    width: 235px;
     padding: 12px;
     height: 284px;
 
@@ -286,14 +289,16 @@
 }
 
 @media (max-width:769px) {
+
+    .main{
+        height: 585px;
+    }
     .product-card-list {
         justify-content: center;
-        height: 400px;
-        overflow-y: auto;
         flex-wrap: wrap;
 
         .product-card {
-            max-width: 130px;
+            max-width: 140px;
             max-height: 290px;
 
             img {

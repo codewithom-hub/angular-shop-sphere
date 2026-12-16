@@ -43,9 +43,10 @@ export class WishlistService {
 
   openBagSnackBar() {
     this._snackBar.open('Wishlisted','',{
-      duration: 1000,
+      duration: 300,
       horizontalPosition: 'center',
-      verticalPosition: 'top'
+      verticalPosition: 'top',
+      panelClass: 'shopsphere-snackbar'
     });
   }
 

@@ -26,11 +26,23 @@ export class BagService {
 
   //add item
   addToBag(product: any) {
+    const availableStock = product.stock ?? 0;
+
+    if( availableStock <=0){
+      this.openBagSnackBar('Out of stock');
+      return;
+    }
+
+
     const isAdded = this.bagList.find(
       item => item.id === product.id
     );
 
     if (isAdded) {
+      if(isAdded.quantity >= availableStock){
+        this.openBagSnackBar(`Only ${availableStock} left in stock, it is already in BAG`, true);
+        return;
+      }
       isAdded.quantity++;
     } else {
       this.bagList.push({
@@ -41,15 +53,17 @@ export class BagService {
 
     this.updateCount();
     this.updateSubtotal();
-    this.openBagSnackBar()
+    this.openBagSnackBar('Added to BAG')
 
   }
 
-  openBagSnackBar() {
-    this._snackBar.open('Added to BAG','',{
-      duration: 1000,
+
+  openBagSnackBar(msg:string, isWarning: boolean = false) {
+    this._snackBar.open(msg,'',{
+      duration: 300,
       horizontalPosition: 'center',
-      verticalPosition: 'top'
+      verticalPosition: 'top',
+      panelClass: isWarning ? ['shopsphere-snackbar', 'snackbar-warn'] : ['shopsphere-snackbar']
     });
   }
 

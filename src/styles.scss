@@ -205,6 +205,43 @@ body {
   }
 }
 
+//snackbar
+// Custom ShopSphere Snackbar Styling (src/styles.scss)
+.shopsphere-snackbar {
+  --mdc-snackbar-container-color: #f5f3ff;
+  --mdc-snackbar-supporting-text-color: #6c5ce7;
+  --mdc-snackbar-container-shape: 12px;
+  --mdc-snackbar-supporting-text-font: 'Roboto', sans-serif;
+  --mdc-snackbar-supporting-text-size: 15px;
+  --mdc-snackbar-supporting-text-weight: 500;
+
+  margin-top: 16px !important;
+
+  .mdc-snackbar__surface {
+    border: 1px solid rgba(108, 92, 231, 0.45); // Subtle purple accent border
+    box-shadow: 0 10px 25px -5px rgba(17, 24, 39, 0.25) !important;
+    padding: 4px 14px !important;
+    min-width: auto !important;
+  }
+
+  .mdc-snackbar__label {
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+
+  // Soft red variant for stock limits / errors
+  &.snackbar-warn {
+    --mdc-snackbar-container-color: #fee2e2;
+    --mdc-snackbar-supporting-text-color: #dc2626;
+
+    .mdc-snackbar__surface {
+      border: 1px solid #fecaca;
+      box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.15) !important;
+    }
+  }
+}
+
+
 
 .mat-mdc-slider {
   --mdc-slider-handle-color: #6845e8;
