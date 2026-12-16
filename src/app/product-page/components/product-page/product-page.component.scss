@@ -193,7 +193,6 @@
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    cursor: pointer;
 
     p {
         margin: 0;
@@ -340,7 +339,6 @@
     }
 }
 
-.topnav {}
 
 .price-slider {
     width: 90%;
@@ -382,6 +380,11 @@
     border-radius: 12px;
     width: 60px !important;
 }
+@media (max-width:935px){
+    .product-card-list{
+        align-self: center;
+    }
+}
 
 @media (max-width:769px) {
     .main {
@@ -392,8 +395,8 @@
 
     .filter-container {
         position: relative;
-        width: 90%;
-        max-width: 355px;
+        max-width: 100%;
+        min-width: 300px;
     }
 
     .filter-card {

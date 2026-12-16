@@ -110,16 +110,16 @@
         margin: auto;
         width: 90%;
         padding: 19px 0;
+        gap: 8px;
     }
 
 }
 
 
 .banner-info {
-
     .heading {
         font-weight: 500;
-        font-size: 50px;
+        font-size: 45px;
 
         p {
             margin: 0;
@@ -133,9 +133,16 @@
 }
 
 .banner-logo {
+    width: 100%;
+    align-self: center;
+    max-width: 480px;
 
     img {
-        width: 600px;
+        width: 100%;
+        height: auto;
+        max-width: 1400px;
+        display: block;
+        margin: 0 auto;
     }
 }
 
@@ -152,7 +159,9 @@
 
 .card-list {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
 
     .card {
         display: flex;
@@ -161,8 +170,10 @@
         border: 1px solid $border;
         border-radius: 12px;
         background-color: $white-bg;
-        width: 220px;
+        width: 222px;
+        max-width: 222px;
         padding: 12px 0;
+        flex-grow: 1;
         cursor: pointer;
 
         .font-dark {
@@ -228,6 +239,7 @@
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
+    justify-content: center;
 
     p {
         margin: 0;
@@ -262,7 +274,6 @@
         img {
             padding: 14px;
             width: 160px;
-            ;
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
     }
@@ -405,6 +416,20 @@
     align-items: center;
 }
 
+
+@media (max-width:1025px) {
+    .banner-logo {
+
+        max-width: 350px;
+    }
+
+    .banner-info {
+        .heading {
+            font-size: 32px;
+        }
+    }
+}
+
 @media (max-width:769px) {
     .banner-logo {
         display: none;
@@ -414,6 +439,11 @@
         flex-wrap: wrap;
         gap: 12;
         justify-content: center;
+
+        .card {
+            margin: 3px;
+            width: 150px;
+        }
     }
 
     .banner-info {
@@ -422,10 +452,7 @@
         }
     }
 
-    .card {
-        margin: 3px;
-        max-width: 154px;
-    }
+
 
     .product-card-list {
         justify-content: center;

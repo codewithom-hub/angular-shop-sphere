@@ -123,7 +123,7 @@
         flex-direction: column;
         gap: 10px;
         overflow-x: auto;
-        height: 430px;
+        max-height: 430px;
         min-width: 380px;
     }
 
@@ -146,7 +146,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
         font-weight: 400;
         font-size: 17px;
         margin-left: auto;
@@ -198,7 +198,7 @@
     .product-detail {
         display: flex;
         flex-direction: column;
-        gap: 9px;
+        gap: 4px;
 
         .details {
             display: flex;
@@ -368,7 +368,7 @@
                     font-size: 12px;
                 }
                 .decrement-btn, .increment-btn{
-                    min-width: 20px;
+                    min-width: 40px;
                 }
             }
 
