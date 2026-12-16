@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Bag } from '../../models/bag.model';
 import { Order } from '../../models/order.model';
+import { ProductServiceService } from '../product-services/product-service.service';
 
 @Injectable({
   providedIn: 'root'
@@ -51,7 +52,7 @@ export class CheckoutService {
   private orderDetailSubject = new BehaviorSubject<Order[]>(this.loadOrders());
   orders$ = this.orderDetailSubject.asObservable();
 
-  constructor() { }
+  constructor(private productService : ProductServiceService) { }
 
   private loadOrders(): Order[] {
     const saved = localStorage.getItem(this.storageKey);
@@ -83,6 +84,12 @@ export class CheckoutService {
     const updatedOrders = [newOrder, ...this.orderDetailSubject.value];
     localStorage.setItem(this.storageKey, JSON.stringify(updatedOrders));
     this.orderDetailSubject.next(updatedOrders);
+
+     const stockUpdates = this.orderProductList.map(item => ({
+      id: item.id,
+      quantity: item.quantity || 1
+    }));
+    this.productService.decreaseStock(stockUpdates);
 
     return newOrder;
   }

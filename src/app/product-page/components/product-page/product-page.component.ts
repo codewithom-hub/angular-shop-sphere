@@ -127,7 +127,9 @@ export class ProductPageComponent implements OnInit {
 
     const { search, category, maxPrice, minPrice, sortBy } = this.filterForm.value;
 
-    let result = [...this.productList];
+    let result = this.productList.filter(p => 
+      p.status.toLocaleLowerCase() !== 'inactive'
+    );
 
     if (search?.trim()) {
       const term = search.toLowerCase();

@@ -58,7 +58,8 @@
                                     {{ filterForm.value.maxPrice | currency:'USD' }}
                                 </label>
                             </div>
-                            <mat-slider [max]='defaultFilters.maxPrice' [min]='defaultFilters.minPrice' step=1 class="price-slider" subscriptSizing="dynamic">
+                            <mat-slider [max]='defaultFilters.maxPrice' [min]='defaultFilters.minPrice' step=1
+                                class="price-slider" subscriptSizing="dynamic">
                                 <input matSliderStartThumb formControlName="minPrice" class="silde-style">
                                 <input matSliderEndThumb formControlName="maxPrice" class="silde-style">
                             </mat-slider>
@@ -123,7 +124,13 @@
 
                             <div class="aligned-info">
                                 <div class="price">
-                                    <p>{{product.price | currency:'USD'}}</p>
+                                    @if (product.discountPercentage && product.discountPercentage > 0) {
+                                    <p class="discounted-price font-dark">{{ product.discountedPrice | currency:'USD' }}
+                                    </p>
+                                    <p class="original-price">{{ product.price | currency:'USD' }}</p>
+                                    } @else {
+                                    <p class="discounted-price font-dark">{{ product.price | currency:'USD' }}</p>
+                                    }
                                 </div>
                                 <div class="info">
                                     <div class="rating">
@@ -132,17 +139,26 @@
                                     </div>
                                     <p>&CenterDot;</p>
                                     <div class="stock">
-                                        <p>In stock</p>
+                                        <p>{{product.availabilityStatus}}</p>
                                     </div>
                                 </div>
 
                                 <div class="add-to-btns">
-                                    <button mat-flat-button class="bag-btn">
-                                        <div class="btn-text" (click)="addProduct(product)">
+                                    @if (product.stock > 0) {
+                                    <button mat-flat-button class="bag-btn" (click)="addProduct(product)">
+                                        <div class="btn-text">
                                             <p><mat-icon>add</mat-icon></p>
                                             <p>Add to bag</p>
                                         </div>
                                     </button>
+                                    } @else {
+                                    <button mat-flat-button class="out-of-stock-btn" disabled>
+                                        <div class="btn-text-disable">
+                                            <p><mat-icon>block</mat-icon></p>
+                                            <p>Out of stock</p>
+                                        </div>
+                                    </button>
+                                    }
 
                                     <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
                                         @if(isWishlisted(product.id)){
@@ -159,7 +175,7 @@
                         }
                         }
                     </div>
-                    @if (!isLoading) {
+                    @if (!isLoading && filteredProducts.length > 0) {
                     <div class="page-nav">
                         <div class="paginator">
                             <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize"
@@ -167,10 +183,60 @@
                             </mat-paginator>
                         </div>
                         @if(isPageSize === 50){
-                            <div class="topnav">
-                                <mat-icon (click)="scrollToTop()">navigation</mat-icon>
-                            </div>
+                        <div class="topnav">
+                            <mat-icon (click)="scrollToTop()">navigation</mat-icon>
+                        </div>
                         }
+                    </div>
+                    }@else if(!isLoading){
+                    <div class="no-product">
+                        <div class="empty-state-content">
+                            <!-- Custom Shopping Bag SVG matching your reference -->
+                            <svg class="empty-bag-svg" viewBox="0 0 160 145" fill="none" xmlns="http://w3.org">
+                                <!-- Decorative Accents -->
+                                <path d="M128 34L134 40M134 34L128 40" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" />
+                                <path d="M136 54C140 52 142 56 146 54C150 52 152 56 156 54" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" />
+                                <circle cx="30" cy="68" r="4" stroke="currentColor" stroke-width="2.2" />
+                                <circle cx="132" cy="86" r="3.5" stroke="currentColor" stroke-width="2.2" />
+
+                                <!-- Bag Handle -->
+                                <path d="M58 42V30C58 18.9543 66.9543 10 78 10H82C93.0457 10 102 18.9543 102 30V42"
+                                    stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+
+                                <!-- Bag Body -->
+                                <path d="M44 42H116L123 114H37L44 42Z" fill="#ffffff" stroke="currentColor"
+                                    stroke-width="3.5" stroke-linejoin="round" />
+
+                                <!-- Right-side Bag Fold Shadow -->
+                                <path d="M106 42H116L123 114H112L106 42Z" fill="currentColor" fill-opacity="0.22" />
+
+                                <!-- Sad Face -->
+                                <circle cx="66" cy="68" r="4.5" fill="currentColor" />
+                                <circle cx="94" cy="68" r="4.5" fill="currentColor" />
+                                <path d="M62 94C68 83 92 83 98 94" stroke="currentColor" stroke-width="4"
+                                    stroke-linecap="round" />
+
+                                <!-- Bottom-left Sparkle Star -->
+                                <path
+                                    d="M38 104L40.5 111.5L48 114L40.5 116.5L38 124L35.5 116.5L28 114L35.5 111.5L38 104Z"
+                                    fill="#ffffff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                            </svg>
+
+                            <div class="sorry-header">
+                                <mat-icon>error_outline</mat-icon>
+                                <span>SORRY</span>
+                            </div>
+
+                            <p class="font-dark empty-title">No Product Found</p>
+
+                            @if(hasActiveFilters()){
+                            <button mat-flat-button class="reset-filter-btn" (click)="clearFilters()">
+                                Clear Filters
+                            </button>
+                            }
+                        </div>
                     </div>
                     }
                 </div>

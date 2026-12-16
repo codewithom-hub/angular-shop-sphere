@@ -6,6 +6,7 @@ export interface Product {
 
   price: number;
   discountPercentage: number;
+  discountedPrice?: number;
   rating?: number;
   stock: number;
 
@@ -13,6 +14,7 @@ export interface Product {
   tags?: string[];
   status: string;
 
+  availabilityStatus: string;
   thumbnail?: string;
   images?: string[];
 

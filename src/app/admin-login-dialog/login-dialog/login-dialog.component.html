@@ -1,1 +1,68 @@
-<p>login-dialog works!</p>
+<div class="login-dialog-container">
+  <!-- Header -->
+  <div class="dialog-header">
+    <div class="title-group">
+      <p class="eyebrow font-purple">ADMIN ACCESS</p>
+      <h2 class="heading font-dark">Welcome back</h2>
+      <p class="subtitle">Sign in to manage products, inventory, and orders.</p>
+    </div>
+
+    <button mat-icon-button type="button" class="close-btn" (click)="onCancel()" aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Reactive Login Form -->
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+    
+    <!-- Email Field -->
+    <div class="form-field-group">
+      <label class="inp-label">Email Address</label>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-icon matPrefix class="field-icon">mail_outline</mat-icon>
+        <input matInput type="email" placeholder="admin@shopsphere.com" formControlName="email" autocomplete="email">
+        @if (loginForm.get('email')?.hasError('required')) {
+          <mat-error>Email is required</mat-error>
+        } @else if (loginForm.get('email')?.hasError('email')) {
+          <mat-error>Enter a valid email address</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-field-group">
+      <label class="inp-label">Password</label>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-icon matPrefix class="field-icon">lock_outline</mat-icon>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" placeholder="••••••••" formControlName="password" autocomplete="current-password">
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" [attr.aria-label]="'Hide password'">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        @if (loginForm.get('password')?.hasError('required')) {
+          <mat-error>Password is required</mat-error>
+        } @else if (loginForm.get('password')?.hasError('minlength')) {
+          <mat-error>Password must be at least 6 characters</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <!-- Optional Server / Credential Error Banner -->
+    @if (loginError) {
+      <div class="error-banner">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ loginError }}</span>
+      </div>
+    }
+
+    <!-- Actions -->
+    <div class="dialog-actions">
+      <button mat-stroked-button type="button" class="cancel-btn" (click)="onCancel()">
+        Cancel
+      </button>
+      <button mat-flat-button type="submit" class="submit-btn">
+        Sign In
+      </button>
+    </div>
+
+  </form>
+</div>

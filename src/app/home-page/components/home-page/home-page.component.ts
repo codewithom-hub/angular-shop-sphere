@@ -31,8 +31,10 @@ export class HomePageComponent implements OnInit {
 
     // Listen for product list changes
     this.productService.products$.subscribe((products: Product[]) => {
-
-      this.productList = products;
+      const list = products.filter(p =>
+        p.status.toLocaleLowerCase() !== 'inactive'
+      )
+      this.productList = list;
 
       // Show top 4 products on homepage
       this.trendingProductList = products.slice(0, 4);

@@ -5,6 +5,7 @@ import { ProductPageComponent } from './product-page/components/product-page/pro
 import { AdminPageComponent } from './admin-page/components/admin-page/admin-page.component';
 import { WishlistPageComponent } from './wishlist-page/components/wishlist-page/wishlist-page.component';
 import { BagPageComponent } from './bag-page/components/bag-page/bag-page.component';
+import { adminGuard } from './guards/admin.guard';
 
 const routes: Routes = [
   {
@@ -19,6 +20,7 @@ const routes: Routes = [
   },
   {
     path: 'admin',
+    canActivate: [adminGuard],
     loadChildren: () => import('./admin-page/admin-page.module').then(m => m.AdminPageModule),
     data: { animation: 'AdminPage' }
   },

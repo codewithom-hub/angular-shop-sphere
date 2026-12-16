@@ -8,6 +8,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { ProductServiceService } from '../shared-services/product-services/product-service.service';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { LoginDialogComponent } from '../admin-login-dialog/login-dialog/login-dialog.component';
+import { AuthServiceService } from '../shared-services/auth-services/auth-service.service';
 
 
 @Component({
@@ -28,13 +31,15 @@ export class HeaderComponent implements OnInit {
   bagCount: number = 0;
   wishlistCount: number = 0;
   searchValue = new FormControl('');
-  isAdminLoggedIn = true;
+  isAdminLoggedIn?:boolean;
 
   constructor(
     private route: Router, 
     private bagData: BagService,
     private wishlistData: WishlistService,
-    private productService: ProductServiceService
+    private productService: ProductServiceService,
+    private authService: AuthServiceService,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -46,6 +51,10 @@ export class HeaderComponent implements OnInit {
 
     this.wishlistData.wishlistCount$.subscribe( count =>{
       this.wishlistCount =  count;
+    })
+
+    this.authService.isAdminLogin$.subscribe( logged => {
+      this.isAdminLoggedIn = logged;
     })
   }
 
@@ -63,9 +72,25 @@ export class HeaderComponent implements OnInit {
   }
 
   openAdminLogin(){
+    if(this.authService.isLoggedIn()){
+      this.goToAdmin();
+      return;
+    }
+    const dialogRef = this.dialog.open(LoginDialogComponent,{
+      disableClose: true
+    });
 
+    dialogRef.afterClosed().subscribe( status =>{
+      if(status){
+        this.goToAdmin()
+      }
+    })
   }
   
+  logoutAdmin(){
+    this.authService.logout();
+    this.goToHome();
+  }
 
   // naviagtion methods
   goToHome() {

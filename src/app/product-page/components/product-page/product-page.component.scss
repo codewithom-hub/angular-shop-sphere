@@ -273,10 +273,28 @@
         margin-top: auto;
 
         .price {
-            margin: 3px 0;
-            font-weight: 500;
-            font-size: 15px;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+
+            p {
+                margin: 0;
+            }
+
+            .discounted-price {
+                font-size: 16px;
+                font-weight: 500;
+                color: #111827; // Dark primary text matching ₹196
+            }
+
+            .original-price {
+                font-size: 13px;
+                font-weight: 400;
+                color: #9ca3af; // Muted grey matching ₹200
+                text-decoration: line-through;
+            }
         }
+
 
 
         .info {
@@ -319,8 +337,8 @@
             gap: 8px;
 
             mat-icon {
-                width: 13px;
-                font-size: 17px;
+                width: 16px;
+                font-size: 16px;
                 display: flex;
                 align-items: center;
             }
@@ -338,6 +356,126 @@
         }
     }
 }
+
+.out-of-stock-btn {
+    background-color: #fee2e2 !important; // Soft red tint
+
+    border: 1px solid #fecaca;
+    cursor: not-allowed;
+    opacity: 0.9;
+
+    .btn-text-disable {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: #dc2626;
+        font-size: 13px;
+        font-weight: 400;
+
+        p {
+            margin: 0;
+        }
+
+        mat-icon {
+            width: 17px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+        }
+    }
+}
+
+.stock .out-of-stock-text {
+    color: #dc2626;
+    font-weight: 500;
+}
+
+//no products
+
+.main {
+    display: flex;
+    align-items: stretch; // Makes .filter-container and .main-product-section equal height
+    gap: 24px;
+}
+
+.main-product-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.no-product {
+    flex: 1;
+    width: 100%;
+    height: 100%; // Matches .filter-container height
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border: 1px solid #ececf1; // Matches clean card border
+    border-radius: 12px; // Matches .filter-card border-radius
+    padding: 32px 24px;
+    box-sizing: border-box;
+
+    .empty-state-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: 320px;
+
+        .empty-bag-svg {
+            width: 130px;
+            height: auto;
+            color: #6c5ce7; // Matches your .font-purple theme color
+            margin-bottom: 12px;
+        }
+
+        .sorry-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #dc2626; // Crisp alert red for SORRY + exclamation icon
+            margin-bottom: 6px;
+
+            mat-icon {
+                font-size: 24px;
+                width: 24px;
+                height: 24px;
+            }
+
+            span {
+                font-size: 22px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+        }
+
+        .empty-title {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .empty-subtitle {
+            margin: 0 0 18px;
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        .reset-filter-btn {
+            background-color: #6c5ce7; // Matches your site's purple accent
+            color: #ffffff;
+            border-radius: 8px;
+            font-size: 13px;
+            padding: 0 20px;
+        }
+    }
+}
+
+
 
 
 .price-slider {
@@ -380,8 +518,9 @@
     border-radius: 12px;
     width: 60px !important;
 }
-@media (max-width:935px){
-    .product-card-list{
+
+@media (max-width:935px) {
+    .product-card-list {
         align-self: center;
     }
 }
@@ -448,7 +587,8 @@
         z-index: 1000;
         bottom: 7%;
         right: 4%;
-        mat-icon{
+
+        mat-icon {
             background-color: #4945452d;
         }
     }

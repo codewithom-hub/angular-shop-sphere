@@ -35,7 +35,15 @@
     }
 }
 
+.main{
+    display: flex;
+    gap: 8px;
+}
 .reset-btn{
+    font-weight: 400;
+}
+.red-text {
+    color: #dd5e70;
     font-weight: 400;
 }
 
@@ -46,4 +54,13 @@
     --mdc-filled-button-container-height: 35px;
     --mat-filled-button-ripple-color: #6845e82f;
     border: 1px solid $purple;
+}
+
+::ng-deep .logout-btn.mat-mdc-unelevated-button {
+    --mdc-filled-button-container-color: #{$white-bg};
+    --mdc-filled-button-container-shape: 8px;
+    --mat-filled-button-horizontal-padding: 11px;
+    --mdc-filled-button-container-height: 35px;
+    --mat-filled-button-ripple-color: #fef2f2;
+    border: 1px solid #f7aaaa;
 }

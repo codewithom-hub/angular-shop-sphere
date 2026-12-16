@@ -69,9 +69,13 @@
                                     <p class="font-purple">-</p>
                                 </button>
                                 <p>{{bagItem.quantity}}</p>
-                                <button mat-flat-button class="increment-btn" (click)="increaseQuantity(bagItem)">
+                                <button mat-flat-button class="increment-btn" (click)="increaseQuantity(bagItem)"
+                                    [disabled]="isMaxStockReached(bagItem)">
                                     <p class="font-purple">+</p>
                                 </button>
+                                @if (isMaxStockReached(bagItem)) {
+                                <small class="stock-limit-msg">Max stock reached ({{ getAvailableStock(bagItem) }})</small>
+                                }
                             </div>
                         </div>
 

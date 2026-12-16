@@ -233,6 +233,20 @@
     }
 }
 
+.increment-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.stock-limit-msg {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #dc2626;
+    font-weight: 500;
+}
+
+
 .summary {
     p {
         margin: 8px 0;
@@ -355,25 +369,30 @@
             min-width: 300px;
             max-width: 300px;
         }
+
         .product-list {
             max-height: 350px;
             min-width: 300px;
         }
-        .product{
-            .product-detail{
-                .name{
+
+        .product {
+            .product-detail {
+                .name {
                     font-size: 12px;
                 }
-                .price{
+
+                .price {
                     font-size: 12px;
                 }
-                .decrement-btn, .increment-btn{
+
+                .decrement-btn,
+                .increment-btn {
                     min-width: 40px;
                 }
             }
 
-            .img-container{
-                img{
+            .img-container {
+                img {
                     width: 80px;
                 }
             }

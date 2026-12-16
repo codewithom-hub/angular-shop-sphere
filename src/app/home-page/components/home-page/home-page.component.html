@@ -93,7 +93,7 @@
                 <!-- product cards -->
                 <div class="product-card-container">
                     <div class="product-card-list">
-                        @if(isLoading){
+                        @if(isLoading || productList.length === 0){
                         @for(items of arrayItems; track items){
                         <div class="product-card skeleton-card">
                             <div class="skeleton-box skeleton-image"></div>
@@ -135,7 +135,13 @@
 
                             <div class="aligned-info">
                                 <div class="price">
-                                    <p>{{product.price | currency:'USD'}}</p>
+                                    @if (product.discountPercentage && product.discountPercentage > 0) {
+                                    <p class="discounted-price font-dark">{{ product.discountedPrice | currency:'USD' }}
+                                    </p>
+                                    <p class="original-price">{{ product.price | currency:'USD' }}</p>
+                                    } @else {
+                                    <p class="discounted-price font-dark">{{ product.price | currency:'USD' }}</p>
+                                    }
                                 </div>
                                 <div class="info">
                                     <div class="rating">
@@ -144,7 +150,7 @@
                                     </div>
                                     <p>&CenterDot;</p>
                                     <div class="stock">
-                                        <p>In stock</p>
+                                        <p>{{product.availabilityStatus}}</p>
                                     </div>
                                 </div>
 

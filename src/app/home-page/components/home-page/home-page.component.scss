@@ -320,9 +320,26 @@
         margin-top: auto;
 
         .price {
-            margin: 3px 0;
-            font-weight: 500;
-            font-size: 15px;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+
+            p {
+                margin: 0;
+            }
+
+            .discounted-price {
+                font-size: 16px;
+                font-weight: 500;
+                color: #111827; // Dark primary text matching ₹196
+            }
+
+            .original-price {
+                font-size: 13px;
+                font-weight: 400;
+                color: #9ca3af; // Muted grey matching ₹200
+                text-decoration: line-through;
+            }
         }
 
 

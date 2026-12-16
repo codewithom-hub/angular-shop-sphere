@@ -1,0 +1,132 @@
+.login-dialog-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-sizing: border-box;
+
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+
+    .title-group {
+      .eyebrow {
+        margin: 0 0 4px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: #6c5ce7; // Matches your .font-purple accent
+      }
+
+      .heading {
+        margin: 0 0 6px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #111827; // Matches your .font-dark text
+        line-height: 1.2;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 13px;
+        color: #6b7280;
+        line-height: 1.4;
+      }
+    }
+
+    .close-btn {
+      margin: -8px -8px 0 0;
+      color: #6b7280;
+
+      &:hover {
+        color: #111827;
+        background-color: #f3f4f6;
+      }
+    }
+  }
+
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    .form-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      .inp-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #374151;
+      }
+
+      mat-form-field {
+        width: 100%;
+      }
+
+      .field-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        color: #9ca3af;
+        margin-right: 4px;
+      }
+    }
+
+    .error-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 500;
+
+      mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+
+      .cancel-btn {
+        border-radius: 8px;
+        border-color: #e5e7eb;
+        color: #4b5563;
+        font-weight: 500;
+        padding: 0 18px;
+        height: 40px;
+      }
+
+      .submit-btn {
+        border-radius: 8px;
+        background-color: #6c5ce7; // Matches your primary purple button style
+        color: #ffffff;
+        font-weight: 500;
+        padding: 0 22px;
+        height: 40px;
+        box-shadow: none;
+
+        &:hover {
+          background-color: #5b4bc4;
+        }
+      }
+    }
+  }
+}

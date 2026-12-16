@@ -74,15 +74,15 @@ export class ProductsSectionComponent implements OnInit {
   }
 
   onCellClicked(event: any): void {
-  const action = event.event?.target?.closest('button')?.getAttribute('data-action');
-  if (!action) return;
+    const action = event.event?.target?.closest('button')?.getAttribute('data-action');
+    if (!action) return;
 
-  if (action === 'edit') {
-    this.openDialog(event.data); 
-  } else if (action === 'delete') {
-    this.service.deleteProduct(event.data.id)
+    if (action === 'edit') {
+      this.openDialog(event.data);
+    } else if (action === 'delete') {
+      this.service.deleteProduct(event.data.id)
+    }
   }
-}
 
 
   openDialog(product?: Product) {
@@ -92,11 +92,11 @@ export class ProductsSectionComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if(!result) return;
+      if (!result) return;
 
       if (product) {
-      this.service.updateProduct(result);
-    } 
+        this.service.updateProduct(result);
+      }
     })
   }
 
@@ -124,11 +124,11 @@ export class ProductsSectionComponent implements OnInit {
     this.gridApi.refreshCells({ columns: ['status'], force: true });
   }
 
-  deleteSelected(){
-    if(!this.gridApi) return;
+  deleteSelected() {
+    if (!this.gridApi) return;
 
     const selectedRows = this.gridApi.getSelectedRows();
-    if(selectedRows.length === 0) return;
+    if (selectedRows.length === 0) return;
     const selectedId = new Set(selectedRows.map(row => row.id));
     const updatedList = this.productList.filter(p => !selectedId.has(p.id));
 
@@ -177,7 +177,7 @@ export class ProductsSectionComponent implements OnInit {
         params.value ? params.value.charAt(0).toUpperCase() + params.value.slice(1) : ''
     },
     {
-      field: 'price',
+      field: 'discountedPrice',
       headerName: 'Price',
       valueFormatter: (params) =>
         params.value != null ? `$${params.value.toLocaleString('en-US')}` : ''
@@ -187,7 +187,7 @@ export class ProductsSectionComponent implements OnInit {
       headerName: 'Stock',
       cellRenderer: (params: any) => {
         const stock = params.value ?? 0;
-        const colorClass = stock <= 5 ? 'amber' : 'green';
+        const colorClass = stock === 0 ? 'red' : stock <= 5 ? 'amber' : 'green';
         return `<span class="pill-badge ${colorClass}">${stock} units</span>`;
       }
     },
@@ -224,9 +224,9 @@ export class ProductsSectionComponent implements OnInit {
 
   defaultColDef: ColDef = {
     flex: 1,
-    minWidth:150,
-    resizable:true,
-    sortable:true,
+    minWidth: 150,
+    resizable: true,
+    sortable: true,
     filter: true
   };
 

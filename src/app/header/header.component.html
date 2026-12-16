@@ -20,7 +20,9 @@
                 <div class="nav-btn">
                     <p (click)="goToHome()" [class.active]="isUrlActive('/')">Home</p>
                     <p (click)="goToProducts()" [class.active]="isUrlActive('/product')">Products</p>
-                    <p (click)="goToAdmin()" [class.active]="isUrlActive('/admin')">Admin</p>
+                    @if(isAdminLoggedIn){
+                        <p (click)="goToAdmin()" [class.active]="isUrlActive('/admin')">Admin</p>
+                    }
                 </div>
             </div>
 

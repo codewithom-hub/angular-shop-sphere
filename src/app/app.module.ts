@@ -12,15 +12,15 @@ import { LoginDialogComponent } from './admin-login-dialog/login-dialog/login-di
 
 @NgModule({
   declarations: [
-    AppComponent,
-    LoginDialogComponent
+    AppComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
     HeaderComponent,
-    FooterComponent
+    FooterComponent,
+    LoginDialogComponent
   ],
   providers: [
     provideAnimationsAsync(),
