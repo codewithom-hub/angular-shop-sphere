@@ -60,7 +60,7 @@ export class BagService {
 
   openBagSnackBar(msg:string, isWarning: boolean = false) {
     this._snackBar.open(msg,'',{
-      duration: 300,
+      duration: 600,
       horizontalPosition: 'center',
       verticalPosition: 'top',
       panelClass: isWarning ? ['shopsphere-snackbar', 'snackbar-warn'] : ['shopsphere-snackbar']
