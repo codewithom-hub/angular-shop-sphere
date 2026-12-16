@@ -18,6 +18,7 @@ import {MatDividerModule} from '@angular/material/divider';
 import { ProductDetailDialogComponent } from './components/product-detail-dialog/product-detail-dialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 
 @NgModule({
@@ -41,7 +42,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     AgGridModule,
     MatDialogModule,
     ReactiveFormsModule,
-    MatDividerModule
+    MatDividerModule,
+    MatSnackBarModule
   ],
   exports: [
     AdminPageComponent
