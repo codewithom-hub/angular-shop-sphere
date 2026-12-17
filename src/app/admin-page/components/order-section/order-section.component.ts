@@ -1,5 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
+import {
+  ColDef,
+  ColumnApi,
+  GridApi,
+  GridReadyEvent,
+  IDetailCellRendererParams,
+  SideBarDef
+} from 'ag-grid-community';
 import { CheckoutService } from '../../../shared-services/checkout-services/checkout.service';
 import { Order } from '../../../models/order.model';
 
@@ -12,33 +19,130 @@ export class OrderSectionComponent implements OnInit {
   rowData: Order[] = [];
   public paginationPageSize = 4;
   gridApi!: GridApi;
+  columnApi!: ColumnApi;
+  private gridStateKey = 'shopsphere_orders_grid_state';
+
+  // Expandable sub-grid showing ordered products inside each order
+  detailCellRendererParams: IDetailCellRendererParams = {
+    detailGridOptions: {
+      columnDefs: [
+        { field: 'title', headerName: 'Product', flex: 2 },
+        {
+          field: 'category',
+          headerName: 'Category',
+          flex: 1,
+          valueFormatter: (p: any) =>
+            p.value ? p.value.charAt(0).toUpperCase() + p.value.slice(1) : ''
+        },
+        {
+          field: 'price',
+          headerName: 'Unit Price',
+          flex: 1,
+          valueFormatter: (p: any) =>
+            p.value != null
+              ? `$${Number(p.value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+              : ''
+        },
+        { field: 'quantity', headerName: 'Qty', flex: 0.7 },
+        {
+          headerName: 'Subtotal',
+          flex: 1,
+          valueGetter: (p: any) => (Number(p.data?.price) || 0) * (Number(p.data?.quantity) || 1),
+          valueFormatter: (p: any) =>
+            `$${Number(p.value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        }
+      ],
+      defaultColDef: {
+        resizable: true,
+        sortable: true
+      }
+    },
+    getDetailRowData: (params: any) => {
+      params.successCallback(params.data?.products || []);
+    }
+  } as IDetailCellRendererParams;
+
+  // Collapsible right-hand Side Bar matching ProductsSectionComponent
+  sideBar: SideBarDef = {
+    toolPanels: [
+      {
+        id: 'columns',
+        labelDefault: 'Columns',
+        labelKey: 'columns',
+        iconKey: 'columns',
+        toolPanel: 'agColumnsToolPanel',
+        toolPanelParams: {
+          suppressRowGroups: false,
+          suppressValues: true,
+          suppressPivots: true,
+          suppressPivotMode: true
+        }
+      },
+      {
+        id: 'filters',
+        labelDefault: 'Filters',
+        labelKey: 'filters',
+        iconKey: 'filter',
+        toolPanel: 'agFiltersToolPanel'
+      }
+    ],
+    defaultToolPanel: ''
+  };
+
+  autoGroupColumnDef: ColDef = {
+    headerName: 'Group',
+    minWidth: 180
+  };
 
   colDefs: ColDef<Order>[] = [
     {
       headerCheckboxSelection: true,
       checkboxSelection: true,
       maxWidth: 50,
-      pinned: 'left'
+      pinned: 'left',
+      sortable: false,
+      filter: false,
+      resizable: false,
+      suppressColumnsToolPanel: true
     },
-    { field: 'orderId', headerName: 'Order ID', flex: 1 },
+    {
+      field: 'orderId',
+      headerName: 'Order ID',
+      flex: 1.2,
+      cellRenderer: 'agGroupCellRenderer' // Enables expand arrow (▸) for Master/Detail
+    },
     { field: 'name', headerName: 'Customer', flex: 1 },
-    { field: 'items', headerName: 'Items', flex: 0.7 },
+    { field: 'items', headerName: 'Items', flex: 0.7, aggFunc: 'sum' },
     {
       field: 'total',
       headerName: 'Total',
       flex: 1,
+      aggFunc: 'sum',
       valueFormatter: (params) =>
-        `$${params.value?.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        })}`
+        params.value != null
+          ? `$${Number(params.value).toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            })}`
+          : ''
     },
-    { field: 'payment', headerName: 'Payment', flex: 1 },
+    {
+      field: 'payment',
+      headerName: 'Payment',
+      flex: 1,
+      enableRowGroup: true,
+      filter: 'agSetColumnFilter'
+    },
     {
       field: 'status',
       headerName: 'Status',
       flex: 1,
+      minWidth:90,
+      enableRowGroup: true,
+      filter: 'agSetColumnFilter',
       cellRenderer: (params: any) => {
+        if (params.node?.group || !params.data) return '';
+
         const styles: Record<string, { bg: string; color: string }> = {
           Processing: { bg: '#fff8e1', color: '#b28704' },
           Shipped: { bg: '#e3f2fd', color: '#1565c0' },
@@ -56,11 +160,15 @@ export class OrderSectionComponent implements OnInit {
       headerName: 'Action',
       pinned: 'right',
       maxWidth: 100,
-      cellRenderer: () => {
+      sortable: false,
+      filter: false,
+      suppressColumnsToolPanel: true,
+      cellRenderer: (params: any) => {
+        if (params.node?.group || !params.data) return '';
         return `<button style="border:1px solid #d0d5dd; background:#fff; color:#5e35b1; padding:4px 14px; border-radius:8px; cursor:pointer; font-weight:500;">Update</button>`;
       },
       onCellClicked: (params) => {
-        if (params.data) {
+        if (params.data && !params.node?.group) {
           this.toggleOrderStatus(params.data);
         }
       }
@@ -69,13 +177,13 @@ export class OrderSectionComponent implements OnInit {
 
   defaultColDef: ColDef = {
     flex: 1,
-    minWidth: 150,
+    minWidth: 80,
     resizable: true,
     sortable: true,
     filter: true
   };
 
-  constructor(private checkoutService: CheckoutService) { }
+  constructor(private checkoutService: CheckoutService) {}
 
   ngOnInit(): void {
     this.checkoutService.orders$.subscribe((orders) => {
@@ -85,6 +193,20 @@ export class OrderSectionComponent implements OnInit {
 
   onGridReady(event: GridReadyEvent): void {
     this.gridApi = event.api;
+    this.columnApi = event.columnApi;
+
+    const savedState = localStorage.getItem(this.gridStateKey);
+    if (savedState) {
+      this.columnApi.applyColumnState({
+        state: JSON.parse(savedState),
+        applyOrder: true
+      });
+    }
+  }
+
+  saveGridState(): void {
+    if (!this.columnApi) return;
+    localStorage.setItem(this.gridStateKey, JSON.stringify(this.columnApi.getColumnState()));
   }
 
   private getNextStatus(currentStatus: string): string {
@@ -128,5 +250,4 @@ export class OrderSectionComponent implements OnInit {
     this.checkoutService.updateOrders(this.rowData);
     this.gridApi.refreshCells({ columns: ['status'], force: true });
   }
-
 }

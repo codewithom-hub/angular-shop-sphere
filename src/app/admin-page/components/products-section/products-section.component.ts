@@ -1,7 +1,7 @@
 
 import { Component, inject, OnInit } from '@angular/core';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
-import type { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
+import type { ColDef, ColumnApi, GridApi, GridReadyEvent, SideBarDef } from 'ag-grid-community';
 import 'ag-grid-enterprise';
 import { Product } from '../../../models/product.model';
 import { ProductDetailDialogComponent } from '../product-detail-dialog/product-detail-dialog.component';
@@ -18,9 +18,10 @@ export class ProductsSectionComponent implements OnInit {
   categoryList = [];
   productList: Product[] = [];
   rowData: Product[] = [];
+  private gridStateKey = 'gridState'
 
   searchValue = new FormControl('');
-  public paginationPageSize = 9;
+  public paginationPageSize = 8;
 
   constructor(
     private service: ProductServiceService,
@@ -69,10 +70,26 @@ export class ProductsSectionComponent implements OnInit {
   }
 
   gridApi!: GridApi;
+  columnApi!: ColumnApi;
 
   onGridReady(event: GridReadyEvent) {
     this.gridApi = event.api;
+    this.columnApi = event.columnApi;
+
+    const savedState = localStorage.getItem(this.gridStateKey);
+    if (savedState) {
+      this.columnApi.applyColumnState({
+        state: JSON.parse(savedState),
+        applyOrder: true
+      });
+    }
   }
+
+  saveGridState(): void {
+  if (!this.columnApi) return;
+  const columnState = this.columnApi.getColumnState();
+  localStorage.setItem(this.gridStateKey, JSON.stringify(columnState));
+}
 
   //cell clicked btn
   onCellClicked(event: any): void {
@@ -137,9 +154,36 @@ export class ProductsSectionComponent implements OnInit {
     this.service.saveProduct(updatedList);
   }
 
-  round(data:any){
-    Math.round(data);
-  }
+
+  // Add inside ProductsSectionComponent class:
+  public sideBar: SideBarDef | string | string[] | boolean | null = {
+    toolPanels: [
+      {
+        id: 'columns',
+        labelDefault: 'Columns',
+        labelKey: 'columns',
+        iconKey: 'columns',
+        toolPanel: 'agColumnsToolPanel',
+        toolPanelParams: {
+          suppressRowGroups: true,
+          suppressValues: true,
+          suppressPivots: true,
+          suppressPivotMode: true,
+          suppressColumnFilter: false,
+          suppressColumnSelectAll: false
+        }
+      },
+      {
+        id: 'filters',
+        labelDefault: 'Filters',
+        labelKey: 'filters',
+        iconKey: 'filter',
+        toolPanel: 'agFiltersToolPanel'
+      }
+    ],
+    defaultToolPanel: ''
+  };
+
 
 
   colDefs: ColDef[] = [
@@ -152,15 +196,28 @@ export class ProductsSectionComponent implements OnInit {
       sortable: false,
       filter: false,
       resizable: false,
-      pinned: 'left'
+      pinned: 'left',
+      suppressColumnsToolPanel: true
     },
     {
       field: 'title',
       headerName: 'Product / Image',
       flex: 4,
       resizable: true,
+      maxWidth: 200,
+      suppressColumnsToolPanel: false,
       filter: 'agSetCloumnFilter',
       cellRenderer: (params: any) => {
+        if (params.node?.group || !params.data) {
+          return `
+          <div class="product-cell">
+            <div>
+              <span class="title">Product Title</span>
+              <span class="sku">Image</span>
+            </div>
+          </div>
+        `;
+        }
         const p = params.data;
         const imgUrl = p?.images?.[0] || 'assets/placeholder.png';
         const sku = p?.sku || `P-${p?.id}`;
@@ -178,14 +235,17 @@ export class ProductsSectionComponent implements OnInit {
     {
       field: 'category',
       headerName: 'Category',
-      rowGroup: true,
-      hide:true,
+      filter: 'agSetCloumnFilter',
+      enableRowGroup: true,
+      minWidth: 80,
       valueFormatter: (params) =>
         params.value ? params.value.charAt(0).toUpperCase() + params.value.slice(1) : ''
     },
     {
       field: 'discountedPrice',
       headerName: 'Price',
+      aggFunc: 'sum',
+      minWidth: 80,
       valueFormatter: (params) =>
         params.value != null ? `$${params.value.toLocaleString('en-US')}` : ''
     },
@@ -193,6 +253,7 @@ export class ProductsSectionComponent implements OnInit {
       field: 'stock',
       headerName: 'Stock',
       aggFunc: 'sum',
+      minWidth: 80,
       cellRenderer: (params: any) => {
         const stock = params.value ?? 0;
         const colorClass = stock === 0 ? 'red' : stock <= 5 ? 'amber' : 'green';
@@ -202,6 +263,8 @@ export class ProductsSectionComponent implements OnInit {
     {
       field: 'status',
       headerName: 'Status',
+      enableRowGroup: true,
+      minWidth: 80,
       cellRenderer: (params: any) => {
         const status = params.value || 'Active';
         const colorClass = status.toLowerCase() === 'active' ? 'green' : 'red';
@@ -212,7 +275,11 @@ export class ProductsSectionComponent implements OnInit {
       field: 'rating',
       headerName: 'Rating',
       aggFunc: 'avg',
-      cellRenderer: (params: any) => `★ ${params.value ?? 0}`
+      minWidth: 80,
+      cellRenderer: (params: any) => {
+        if (params.value == null) return '';
+        return `★ ${Number(params.value).toFixed(2)}`;
+      }
     },
     {
       field: 'actions',
@@ -220,7 +287,8 @@ export class ProductsSectionComponent implements OnInit {
       sortable: false,
       filter: false,
       pinned: 'right',
-      maxWidth: 90,
+      suppressColumnsToolPanel: true,
+      maxWidth: 100,
       cellRenderer: () => `
       <div class="action-btns">
         <button type="button" data-action="edit" title="Edit">✎</button>
@@ -233,7 +301,6 @@ export class ProductsSectionComponent implements OnInit {
 
   defaultColDef: ColDef = {
     flex: 1,
-    minWidth: 150,
     resizable: true,
     sortable: true,
     filter: 'agSetCloumnFilter'

@@ -52,17 +52,23 @@
             <div class="ag-grid">
                 <ag-grid-angular
                     class="ag-theme-alpine"
-                    style="height: 676px; width: 100%;"
+                    style="height: 672px; width: 100%;"
                     [rowData]="rowData"
                     [columnDefs]="colDefs"
                     rowSelection="multiple"
                     [defaultColDef]="defaultColDef"
                     [pagination]="true"
                     [rowHeight]="64"
+                    [sideBar]="sideBar"
                     rowGroupPanelShow="always"
                     [paginationPageSize]="paginationPageSize"
                     (gridReady)="onGridReady($event)"
-                    (cellClicked)="onCellClicked($event)">
+                    (cellClicked)="onCellClicked($event)"
+                    (columnVisible)="saveGridState()"
+                    (columnRowGroupChanged)="saveGridState()"
+                    (columnMoved)="saveGridState()"
+                    (columnResized)="saveGridState()"
+                    (sortChanged)="saveGridState()">
                 </ag-grid-angular>
             </div>
         </div>

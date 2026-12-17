@@ -50,6 +50,24 @@
     --ag-row-border-color: #f1f5f9;
     --ag-wrapper-border-radius: 12px;
     --ag-row-hover-color: transparent;
+    --ag-side-button-selected-background-color: #7f40eb6f;
+    --ag-chip-background-color: #a578f37d;
+    --ag-alpine-active-color: #7c3aed !important;
+    --ag-checkbox-checked-color: #7c3aed !important;
+    --ag-checkbox-indeterminate-color: #7c3aed !important;
+    --ag-selected-tab-underline-color: #7c3aed !important;
+    --ag-input-focus-border-color: #7c3aed !important;
+    --ag-input-focus-box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2) !important;
+
+    // Active tab icon & underline inside the column header menu popup
+    .ag-menu-header .ag-tab.ag-tab-selected {
+        color: #7c3aed !important;
+        border-bottom-color: #7c3aed !important;
+    }
+
+    .ag-menu-header .ag-tab:hover {
+        color: #7c3aed !important;
+    }
 
     /* Header styling */
     --ag-header-background-color: #f8fafc;
@@ -58,7 +76,8 @@
     --ag-header-column-separator-display: none;
 
     /* Row sizing & hover */
-    --ag-row-height: 100px;
+    --ag-row-height: 60px;
+
 
     /* Typography & checkboxes */
     --ag-font-family: inherit;
@@ -66,6 +85,13 @@
     --ag-foreground-color: #1e293b;
     --ag-checkbox-checked-color: #7c3aed;
     --ag-checkbox-unchecked-color: #cbd5e1;
+
+    /* Purple active & focus accents */
+    --ag-alpine-active-color: #7c3aed;
+    --ag-selected-tab-underline-color: #7c3aed;
+    --ag-selected-tab-underline-width: 2px;
+    --ag-range-selection-border-color: #7c3aed;
+    --ag-input-focus-border-color: #7c3aed;
 
     border: 1px solid #e2e8f0;
     border-radius: 12px;
@@ -80,7 +106,78 @@
         display: flex;
         align-items: center;
     }
+
+    .ag-side-bar {
+        border-left: 1px solid #f1f5f9;
+        background-color: #f8fafc;
+    }
+
+    .ag-unseletable {
+        .ag-column-drop-horizontal {
+            height: 44px;
+            min-height: 44px;
+            padding: 0 12px;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .ag-column-drop-cell {
+            background-color: rgba(124, 58, 237, 0.1) !important;
+            color: #7c3aed !important;
+            border-radius: 6px !important;
+            font-weight: 500;
+        }
+
+    }
+
+
+
+    .ag-side-button {
+        border-left: 2px solid transparent;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+        .ag-side-button-button {
+            color: #64748b;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: #7c3aed !important;
+                background-color: rgba(124, 58, 237, 0.05) !important;
+            }
+        }
+
+        /* Selected / clicked tab state */
+        &.ag-selected {
+            background-color: #7c3aed8b !important;
+            border-left-color: #7c3aed !important;
+
+            .ag-side-button-button {
+                color: #7c3aed !important;
+                font-weight: 600;
+            }
+
+            .ag-side-button.ag-selected {
+                background-color: #5429c7;
+            }
+        }
+
+    }
+
+    /* Hover state inside the expanded Columns / Filters drawer */
+    .ag-column-select-column:hover,
+    .ag-filter-toolpanel-header:hover {
+        background-color: rgba(124, 58, 237, 0.06) !important;
+        color: #7c3aed !important;
+    }
+
+    .ag-side-button-button:focus-visible,
+    .ag-input-field-input:focus {
+        outline: none;
+        border-color: #7c3aed !important;
+        box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.18) !important;
+    }
 }
+
 
 
 

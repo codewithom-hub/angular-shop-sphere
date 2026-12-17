@@ -30,7 +30,16 @@ export class CheckoutService {
       items: 1,
       total: 8200.79,
       status: 'Shipped',
-      products: []
+      products: [
+        {
+          id: 95,
+          title: 'Rolex Cellini Date Black Dial',
+          category: 'mens-watches',
+          price: 8200.79,
+          discountedPrice: 8200.79,
+          quantity: 1,
+        } as unknown as Bag
+      ]
     },
     {
       orderId: 'ORD-2408000',
@@ -45,31 +54,44 @@ export class CheckoutService {
       items: 1,
       total: 30917.19,
       status: 'Processing',
-      products: []
+      products: [
+        {
+          id: 170,
+          title: 'Durango SXT RWD',
+          category: 'vehicle',
+          price: 30917.19,
+          discountedPrice: 30917.19,
+          quantity: 1,
+        } as unknown as Bag
+      ]
     }
   ];
 
   private orderDetailSubject = new BehaviorSubject<Order[]>(this.loadOrders());
   orders$ = this.orderDetailSubject.asObservable();
-  
-  private totalOrderSubject = new BehaviorSubject(0);
+
+  private totalOrderSubject = new BehaviorSubject<number>(0);
   totalOrder$ = this.totalOrderSubject.asObservable();
 
-  private totalRevenueSubject = new BehaviorSubject(0);
+  private totalRevenueSubject = new BehaviorSubject<number>(0);
   totalRevenue$ = this.totalRevenueSubject.asObservable();
 
   constructor(private productService: ProductServiceService) {
-
-    const revenue = this.orderDetailSubject.value.reduce((sum, p) => sum + p.total, 0);
-    this.totalRevenueSubject.next(revenue);
-
-    const orders = this.orderDetailSubject.value.length;
-    this.totalOrderSubject.next(orders);
+    this.syncMetrics(this.orderDetailSubject.value);
   }
 
   private loadOrders(): Order[] {
     const saved = localStorage.getItem(this.storageKey);
     return saved ? JSON.parse(saved) : this.initialOrders;
+  }
+
+  private syncMetrics(orders: Order[]): void {
+    const revenue = orders
+      .filter(o => o.status?.toLowerCase() !== 'cancelled')
+      .reduce((sum, p) => sum + (Number(p.total) || 0), 0);
+
+    this.totalRevenueSubject.next(revenue);
+    this.totalOrderSubject.next(orders.length);
   }
 
   orderDetail(product: Bag[], discountPrice: number, finalPrice: number) {
@@ -89,14 +111,13 @@ export class CheckoutService {
       items: totalItems,
       total: this.finalPrice,
       status: 'Processing',
-      products: [...this.orderProductList]
+      products: this.orderProductList.map(item => ({ ...item }))
     };
 
     this.latestOrder = newOrder;
 
     const updatedOrders = [newOrder, ...this.orderDetailSubject.value];
-    localStorage.setItem(this.storageKey, JSON.stringify(updatedOrders));
-    this.orderDetailSubject.next(updatedOrders);
+    this.updateOrders(updatedOrders);
 
     const stockUpdates = this.orderProductList.map(item => ({
       id: item.id,
@@ -110,23 +131,12 @@ export class CheckoutService {
   updateOrders(updatedOrders: Order[]): void {
     localStorage.setItem(this.storageKey, JSON.stringify(updatedOrders));
     this.orderDetailSubject.next(updatedOrders);
-
-    const revenue = updatedOrders.reduce((sum, p) => sum + p.total, 0);
-    this.totalRevenueSubject.next(revenue);
-    this.totalOrderSubject.next(updatedOrders.length);
+    this.syncMetrics(updatedOrders);
   }
-
 
   clearOrder() {
     localStorage.removeItem(this.storageKey);
     this.latestOrder = null;
-    this.orderDetailSubject.next([...this.initialOrders]);
-
-    const revenue = this.orderDetailSubject.value.reduce((sum, p) => sum + p.total, 0);
-    this.totalRevenueSubject.next(revenue);
-
-    const orders = this.orderDetailSubject.value.length;
-    this.totalOrderSubject.next(orders);
+    this.updateOrders([...this.initialOrders]);
   }
-
 }

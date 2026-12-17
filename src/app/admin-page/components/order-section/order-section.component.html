@@ -18,17 +18,30 @@
         </div>
 
         <div class="ag-grid">
-            <ag-grid-angular class="ag-theme-alpine" 
-                style="height: 290px; width: 100%;" 
+            <ag-grid-angular
+                class="ag-theme-alpine"
+                style="height: 500px; width: 100%;"
                 [rowData]="rowData"
-                [columnDefs]="colDefs" 
-                rowSelection=multiple 
-                [pagination]="true"
-                [paginationPageSize]="paginationPageSize" 
-                [rowHeight]="60" 
+                [columnDefs]="colDefs"
                 [defaultColDef]="defaultColDef"
-                (gridReady)="onGridReady($event)">
-            </ag-grid-angular>
+                [autoGroupColumnDef]="autoGroupColumnDef"
+                [masterDetail]="true"
+                [detailCellRendererParams]="detailCellRendererParams"
+                [detailRowAutoHeight]="true"
+                rowSelection=multiple 
+                [rowHeight]="60"
+                [sideBar]="sideBar"
+                [rowGroupPanelShow]="'onlyWhenGrouping'"
+                [suppressAggFuncInHeader]="true"
+                [pagination]="true"
+                [paginationPageSize]="paginationPageSize"
+                (gridReady)="onGridReady($event)"
+                (columnVisible)="saveGridState()"
+                (columnRowGroupChanged)="saveGridState()"
+                (columnMoved)="saveGridState()"
+                (columnResized)="saveGridState()"
+                (sortChanged)="saveGridState()">
+                </ag-grid-angular>
         </div>
     </div>
 </div>
