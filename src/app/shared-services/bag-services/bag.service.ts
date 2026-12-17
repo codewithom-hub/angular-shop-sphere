@@ -40,7 +40,7 @@ export class BagService {
 
     if (isAdded) {
       if(isAdded.quantity >= availableStock){
-        this.openBagSnackBar(`Only ${availableStock} left in stock, its already in BAG`, true);
+        this.openBagSnackBar(`Only 1 left in stock, its already in BAG`, true);
         return;
       }
       isAdded.quantity++;

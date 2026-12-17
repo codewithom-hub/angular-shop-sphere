@@ -15,42 +15,42 @@
         <div class="main">
             <div class="detail-card-list">
                 <div class="card">
-                    <div class="details">
+                    <div class="details" (click)="goToOrder()">
                         <div class="head">
-                            <p>Total products</p>
+                            <p>Total Revenue</p>
                         </div>
                         <div class="count">
-                            <p class="font-dark">196</p>
+                            <p class="font-dark">{{totalRevenue | currency:'USD'}}</p>
                         </div>
                     </div>
                 </div>
                 <div class="card">
-                    <div class="details">
+                    <div class="details" (click)="goToProduct()">
                         <div class="head">
-                            <p>Orders</p>
+                            <p>Total Products</p>
                         </div>
                         <div class="count">
-                            <p class="font-dark">248</p>
+                            <p class="font-dark">{{totalProducts}}</p>
                         </div>
                     </div>
                 </div>
                 <div class="card">
-                    <div class="details">
+                    <div class="details" (click)="goToProduct()">
                         <div class="head">
-                            <p>Revenue</p>
+                            <p>Active Products</p>
                         </div>
                         <div class="count">
-                            <p class="font-dark">₹8.42L</p>
+                            <p class="font-dark">{{activeProducts}} / {{totalProducts}}</p>
                         </div>
                     </div>
                 </div>
                 <div class="card">
-                    <div class="details">
+                    <div class="details" (click)="goToOrder()">
                         <div class="head">
-                            <p>Pending</p>
+                            <p>Total Orders</p>
                         </div>
                         <div class="count">
-                            <p class="font-dark">18</p>
+                            <p class="font-dark">{{totalOrders}}</p>
                         </div>
                     </div>
                 </div>

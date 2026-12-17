@@ -51,8 +51,20 @@ export class CheckoutService {
 
   private orderDetailSubject = new BehaviorSubject<Order[]>(this.loadOrders());
   orders$ = this.orderDetailSubject.asObservable();
+  private totalOrderSubject = new BehaviorSubject(0);
+  totalOrder$ = this.totalOrderSubject.asObservable(); 
 
-  constructor(private productService : ProductServiceService) { }
+  private totalRevenueSubject = new BehaviorSubject(0);
+  totalRevenue$ = this.totalRevenueSubject.asObservable();
+
+  constructor(private productService : ProductServiceService) { 
+
+    const revenue = this.orderDetailSubject.value.reduce((sum,p) => sum + p.total,0);
+    this.totalRevenueSubject.next(revenue);
+
+    const orders = this.orderDetailSubject.value.length;
+    this.totalOrderSubject.next(orders);
+  }
 
   private loadOrders(): Order[] {
     const saved = localStorage.getItem(this.storageKey);
@@ -91,13 +103,19 @@ export class CheckoutService {
     }));
     this.productService.decreaseStock(stockUpdates);
 
-    return newOrder;
+    return newOrder;    
   }
 
   clearOrder() {
     localStorage.removeItem(this.storageKey);
     this.latestOrder = null;
     this.orderDetailSubject.next([...this.initialOrders]);
+
+    const revenue = this.orderDetailSubject.value.reduce((sum,p) => sum + p.total,0);
+    this.totalRevenueSubject.next(revenue);
+
+    const orders = this.orderDetailSubject.value.length;
+    this.totalOrderSubject.next(orders);
   }
 
 }

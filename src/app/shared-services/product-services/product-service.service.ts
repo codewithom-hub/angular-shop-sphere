@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Product } from '../../models/product.model';
 import { BehaviorSubject } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root'
@@ -11,13 +12,17 @@ export class ProductServiceService {
   private storageKey = 'myProduct';
   private productList: Product[] = [];
 
-  constructor(private http: HttpClient) {
+  constructor(
+    private http: HttpClient
+  ) {
     const productData = localStorage.getItem(this.storageKey);
     if (productData) {
       const parsed: Product[] = JSON.parse(productData);
       this.productSubject.next(parsed.map(p => this.normalizeProduct(p)));
       this.productsLoaded = true;
       this.loadingSubject.next(false);
+      const totalLength = parsed.filter(p => p.status !== 'Inactive');
+      this.activeProductSubject.next(totalLength.length);
     }
   }
 
@@ -69,6 +74,10 @@ export class ProductServiceService {
     return this.productSubject.value;
   }
 
+  //helper subject
+  private activeProductSubject = new BehaviorSubject(0);
+  activeSubject$ = this.activeProductSubject.asObservable();
+
   // loading
   private loadingSubject = new BehaviorSubject<boolean>(true);
   loading$ = this.loadingSubject.asObservable();
@@ -91,12 +100,16 @@ export class ProductServiceService {
         this.productList = initializedProducts;
         this.productsLoaded = true;
         this.loadingSubject.next(false);
+        const totalLength = this.productList.filter(p => p.status !== 'Inactive');
+      this.activeProductSubject.next(totalLength.length);
       },
       error: (error) => {
         console.error(error);
         this.loadingSubject.next(false);
       }
     });
+
+
   }
 
   addProduct(product: Product) {
@@ -109,6 +122,8 @@ export class ProductServiceService {
     const normalizedList = products.map(p => this.normalizeProduct(p));
     this.productSubject.next(normalizedList);
     localStorage.setItem(this.storageKey, JSON.stringify(normalizedList));
+    const totalLength = products.filter(p => p.status !== 'Inactive');
+    this.activeProductSubject.next(totalLength.length);
   }
 
   updateProduct(editedProduct: Product) {

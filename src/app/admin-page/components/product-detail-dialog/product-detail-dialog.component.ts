@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
 import { Product } from '../../../models/product.model';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-product-detail-dialog',
@@ -23,6 +24,7 @@ export class ProductDetailDialogComponent implements OnInit {
     private service: ProductServiceService,
     private fb: FormBuilder,
     public dialogRef: MatDialogRef<ProductDetailDialogComponent>,
+    private _snackbar: MatSnackBar,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.productForm = this.fb.group({
@@ -44,7 +46,7 @@ export class ProductDetailDialogComponent implements OnInit {
       const existingImg = this.data.images?.[0] || this.data.thumbnail || '';
       this.imageUrl = existingImg;
 
-      this.productForm.patchValue({...this.data, image: existingImg});
+      this.productForm.patchValue({ ...this.data, image: existingImg });
     }
   }
 
@@ -137,15 +139,28 @@ export class ProductDetailDialogComponent implements OnInit {
       previewUrl: finalImage
     };
 
-    if(!this.data){
+    if (!this.data) {
       // Add product directly to service
       this.service.addProduct(payload);
+      this.showSnackbar('Product Added')
+    }else{
+      this.showSnackbar('Product Updated')
     }
 
 
     // Close dialog
     this.dialogRef.close(payload);
 
+
+  }
+
+  showSnackbar(msg:string){
+    this._snackbar.open(msg, '', {
+      duration: 900,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['shopsphere-snackbar']
+    })
   }
 
   cancelForm(): void {
