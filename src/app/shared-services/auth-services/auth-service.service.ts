@@ -6,22 +6,21 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class AuthServiceService {
 
-  private adminId = 'DBadmin@shopsphere.com';
+  private adminId = 'dbadmin@shopsphere.com';
   private adminPassKey = 'D32@12BSHSP';
   private storageKey = 'loginStatus';
 
-  private isAdminLoginSubject = new BehaviorSubject<boolean>(false);
+  private isAdminLoginSubject = new BehaviorSubject<boolean>(
+    localStorage.getItem(this.storageKey) === 'true'
+  );
   isAdminLogin$ = this.isAdminLoginSubject.asObservable();
 
-  constructor() {
-    const storedData = localStorage.getItem(this.storageKey);
-    this.isAdminLoginSubject.next(storedData === 'true');
-  }
+  constructor() {  }
 
   login(email: string, password: string): boolean {
-    if (email?.trim().toLowerCase() === this.adminId.toLowerCase() && password === this.adminPassKey) {
-      this.isAdminLoginSubject.next(true);
+    if (email?.trim() === this.adminId && password === this.adminPassKey) {
       localStorage.setItem(this.storageKey, 'true');
+      this.isAdminLoginSubject.next(true);
       return true;
     }
     return false;

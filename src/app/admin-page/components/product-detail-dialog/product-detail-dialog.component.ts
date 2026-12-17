@@ -31,7 +31,7 @@ export class ProductDetailDialogComponent implements OnInit {
       title: ['', [Validators.required, Validators.minLength(3)]],
       category: ['', Validators.required],
       price: [null, [Validators.required, Validators.min(1)]],
-      stock: [null, [Validators.required, Validators.min(0)]],
+      stock: [null, [Validators.required, Validators.min(0),Validators.pattern(/^[0-9]+$/)]],
       discountPercentage: [null, [Validators.required, Validators.min(0), Validators.max(100)]],
       image: ['', Validators.required]
     });

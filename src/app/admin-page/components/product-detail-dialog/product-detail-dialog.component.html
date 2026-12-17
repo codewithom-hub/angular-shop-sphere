@@ -31,6 +31,7 @@
                     <div class="price">
                         <p>Price</p>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <span matTextPrefix>$&nbsp;</span>
                             <input matInput type="number" formControlName="price">
                         </mat-form-field>
                     </div>
@@ -47,6 +48,7 @@
                             <p>Discount</p>
                             <mat-form-field appearance="outline" subscriptSizing="dynamic">
                                 <input matInput type="number" formControlName="discountPercentage">
+                                <span matTextSuffix>%</span>
                             </mat-form-field>
                         </div>
                     </div>

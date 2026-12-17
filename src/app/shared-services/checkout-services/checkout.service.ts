@@ -52,14 +52,14 @@ export class CheckoutService {
   private orderDetailSubject = new BehaviorSubject<Order[]>(this.loadOrders());
   orders$ = this.orderDetailSubject.asObservable();
   private totalOrderSubject = new BehaviorSubject(0);
-  totalOrder$ = this.totalOrderSubject.asObservable(); 
+  totalOrder$ = this.totalOrderSubject.asObservable();
 
   private totalRevenueSubject = new BehaviorSubject(0);
   totalRevenue$ = this.totalRevenueSubject.asObservable();
 
-  constructor(private productService : ProductServiceService) { 
+  constructor(private productService: ProductServiceService) {
 
-    const revenue = this.orderDetailSubject.value.reduce((sum,p) => sum + p.total,0);
+    const revenue = this.orderDetailSubject.value.reduce((sum, p) => sum + p.total, 0);
     this.totalRevenueSubject.next(revenue);
 
     const orders = this.orderDetailSubject.value.length;
@@ -97,21 +97,31 @@ export class CheckoutService {
     localStorage.setItem(this.storageKey, JSON.stringify(updatedOrders));
     this.orderDetailSubject.next(updatedOrders);
 
-     const stockUpdates = this.orderProductList.map(item => ({
+    const stockUpdates = this.orderProductList.map(item => ({
       id: item.id,
       quantity: item.quantity || 1
     }));
     this.productService.decreaseStock(stockUpdates);
 
-    return newOrder;    
+    return newOrder;
   }
+
+  updateOrders(updatedOrders: Order[]): void {
+    localStorage.setItem(this.storageKey, JSON.stringify(updatedOrders));
+    this.orderDetailSubject.next(updatedOrders);
+
+    const revenue = updatedOrders.reduce((sum, p) => sum + p.total, 0);
+    this.totalRevenueSubject.next(revenue);
+    this.totalOrderSubject.next(updatedOrders.length);
+  }
+
 
   clearOrder() {
     localStorage.removeItem(this.storageKey);
     this.latestOrder = null;
     this.orderDetailSubject.next([...this.initialOrders]);
 
-    const revenue = this.orderDetailSubject.value.reduce((sum,p) => sum + p.total,0);
+    const revenue = this.orderDetailSubject.value.reduce((sum, p) => sum + p.total, 0);
     this.totalRevenueSubject.next(revenue);
 
     const orders = this.orderDetailSubject.value.length;

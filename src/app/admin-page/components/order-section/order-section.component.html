@@ -1,28 +1,33 @@
 <div class="overview-conatiner">
     <div class="overview-section">
         <div class="header">
-            <div class="eyebrow">
-                <p class="font-purple">STORE MANAGEMENT</p>
+            <div class="info">
+                <div class="eyebrow">
+                    <p class="font-purple">STORE MANAGEMENT</p>
+                </div>
+                <div class="heading">
+                    <p class="font-dark">Order management</p>
+                </div>
             </div>
-            <div class="heading">
-                <p class="font-dark">Order management</p>
-            </div>
-            <div class="tag">
-                <p>Reference interaction for the Angular AG Grid task.</p>
+
+            <div class="btn-container">
+                <button mat-flat-button class="status-btns" (click)="toggleSelectedStatus()">
+                    <p class="purple-text">Toggle selected status</p>
+                </button>
             </div>
         </div>
 
         <div class="ag-grid">
-            <ag-grid-angular 
-                class="ag-theme-alpine" 
+            <ag-grid-angular class="ag-theme-alpine" 
                 style="height: 290px; width: 100%;" 
                 [rowData]="rowData"
                 [columnDefs]="colDefs" 
                 rowSelection=multiple 
                 [pagination]="true"
-                [paginationPageSize]="paginationPageSize"
+                [paginationPageSize]="paginationPageSize" 
                 [rowHeight]="60" 
-                [defaultColDef]="defaultColDef">
+                [defaultColDef]="defaultColDef"
+                (gridReady)="onGridReady($event)">
             </ag-grid-angular>
         </div>
     </div>

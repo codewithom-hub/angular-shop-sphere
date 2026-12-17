@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ColDef } from 'ag-grid-community';
+import { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
 import { CheckoutService } from '../../../shared-services/checkout-services/checkout.service';
 import { Order } from '../../../models/order.model';
 
@@ -9,10 +9,9 @@ import { Order } from '../../../models/order.model';
   styleUrl: './order-section.component.scss'
 })
 export class OrderSectionComponent implements OnInit {
-
   rowData: Order[] = [];
-
   public paginationPageSize = 4;
+  gridApi!: GridApi;
 
   colDefs: ColDef<Order>[] = [
     {
@@ -28,10 +27,11 @@ export class OrderSectionComponent implements OnInit {
       field: 'total',
       headerName: 'Total',
       flex: 1,
-      valueFormatter: (params) => `$${params.value?.toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })}`
+      valueFormatter: (params) =>
+        `$${params.value?.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`
     },
     { field: 'payment', headerName: 'Payment', flex: 1 },
     {
@@ -39,9 +39,16 @@ export class OrderSectionComponent implements OnInit {
       headerName: 'Status',
       flex: 1,
       cellRenderer: (params: any) => {
-        const isShipped = params.value === 'Shipped';
-        const bg = isShipped ? '#e6f4ea' : '#e8f5e9';
-        const color = '#1e7e34';
+        const styles: Record<string, { bg: string; color: string }> = {
+          Processing: { bg: '#fff8e1', color: '#b28704' },
+          Shipped: { bg: '#e3f2fd', color: '#1565c0' },
+          Delivered: { bg: '#e8f5e9', color: '#1e7e34' },
+          Cancelled: { bg: '#ffebee', color: '#c62828' }
+        };
+        const { bg, color } = styles[params.value] || {
+          bg: '#f5f5f5',
+          color: '#616161'
+        };
         return `<span style="background:${bg}; color:${color}; padding:4px 12px; border-radius:16px; font-size:12px; font-weight:500;">${params.value}</span>`;
       }
     },
@@ -62,12 +69,11 @@ export class OrderSectionComponent implements OnInit {
 
   defaultColDef: ColDef = {
     flex: 1,
-    minWidth:150,
-    resizable:true,
-    sortable:true,
+    minWidth: 150,
+    resizable: true,
+    sortable: true,
     filter: true
   };
-
 
   constructor(private checkoutService: CheckoutService) { }
 
@@ -77,19 +83,50 @@ export class OrderSectionComponent implements OnInit {
     });
   }
 
-  toggleOrderStatus(order: Order) {
-    if (order.status === 'Processing') {
-      order.status = 'Shipped';
-    } else if (order.status === 'Shipped') {
-      order.status = 'Delivered';
-    } else if (order.status === 'Delivered') {
-      order.status = 'Cancelled';
-    } else {
-      order.status = 'Processing';
-    }
-
-    this.rowData = [...this.rowData];
+  onGridReady(event: GridReadyEvent): void {
+    this.gridApi = event.api;
   }
 
+  private getNextStatus(currentStatus: string): string {
+    switch (currentStatus) {
+      case 'Processing':
+        return 'Shipped';
+      case 'Shipped':
+        return 'Delivered';
+      case 'Delivered':
+        return 'Cancelled';
+      default:
+        return 'Processing';
+    }
+  }
+
+  toggleOrderStatus(order: Order): void {
+    this.rowData = this.rowData.map((item) =>
+      item.orderId === order.orderId
+        ? { ...item, status: this.getNextStatus(item.status) }
+        : item
+    );
+
+    this.checkoutService.updateOrders(this.rowData);
+    this.gridApi?.refreshCells({ columns: ['status'], force: true });
+  }
+
+  toggleSelectedStatus(): void {
+    if (!this.gridApi) return;
+
+    const selectedRows = this.gridApi.getSelectedRows();
+    if (selectedRows.length === 0) return;
+
+    const selectedIds = new Set(selectedRows.map((row) => row.orderId));
+
+    this.rowData = this.rowData.map((order) =>
+      selectedIds.has(order.orderId)
+        ? { ...order, status: this.getNextStatus(order.status) }
+        : order
+    );
+
+    this.checkoutService.updateOrders(this.rowData);
+    this.gridApi.refreshCells({ columns: ['status'], force: true });
+  }
 
 }
