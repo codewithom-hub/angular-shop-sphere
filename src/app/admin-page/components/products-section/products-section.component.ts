@@ -7,6 +7,7 @@ import { Product } from '../../../models/product.model';
 import { ProductDetailDialogComponent } from '../product-detail-dialog/product-detail-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { FormControl } from '@angular/forms';
+import { SHOPSPHERE_EXCEL_STYLES } from '../../../helper/ag-grid-excel-styles';
 
 @Component({
   selector: 'app-products-section',
@@ -18,7 +19,8 @@ export class ProductsSectionComponent implements OnInit {
   categoryList = [];
   productList: Product[] = [];
   rowData: Product[] = [];
-  private gridStateKey = 'gridState'
+  private gridStateKey = 'gridState';
+  excelStyles = SHOPSPHERE_EXCEL_STYLES;
 
   searchValue = new FormControl('');
   public paginationPageSize = 8;
@@ -86,10 +88,10 @@ export class ProductsSectionComponent implements OnInit {
   }
 
   saveGridState(): void {
-  if (!this.columnApi) return;
-  const columnState = this.columnApi.getColumnState();
-  localStorage.setItem(this.gridStateKey, JSON.stringify(columnState));
-}
+    if (!this.columnApi) return;
+    const columnState = this.columnApi.getColumnState();
+    localStorage.setItem(this.gridStateKey, JSON.stringify(columnState));
+  }
 
   //cell clicked btn
   onCellClicked(event: any): void {
@@ -184,6 +186,22 @@ export class ProductsSectionComponent implements OnInit {
     defaultToolPanel: ''
   };
 
+  defaultExcelExportParams = {
+    fileName: 'ShopSphere-Products.xlsx',
+    sheetName: 'Products',
+    // Only exports these exact columns (automatically skips checkbox & Actions)
+    columnKeys: ['title', 'category', 'discountedPrice', 'stock', 'status', 'rating'],
+    processCellCallback: (params: any) => {
+      // Strip HTML from custom cellRenderers so Excel gets clean values
+      if (params.column.getColId() === 'title') {
+        return params.node?.data?.title ?? '';
+      }
+      if (params.column.getColId() === 'rating') {
+        return Number(params.value ?? 0).toFixed(2);
+      }
+      return params.value;
+    }
+  };
 
 
   colDefs: ColDef[] = [

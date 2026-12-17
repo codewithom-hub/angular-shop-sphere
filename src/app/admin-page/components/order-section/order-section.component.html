@@ -35,6 +35,8 @@
                 [suppressAggFuncInHeader]="true"
                 [pagination]="true"
                 [paginationPageSize]="paginationPageSize"
+                [defaultExcelExportParams]="defaultExcelExportParams"
+                [excelStyles]="excelStyles"
                 (gridReady)="onGridReady($event)"
                 (columnVisible)="saveGridState()"
                 (columnRowGroupChanged)="saveGridState()"

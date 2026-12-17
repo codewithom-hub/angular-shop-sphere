@@ -62,6 +62,8 @@
                     [sideBar]="sideBar"
                     rowGroupPanelShow="always"
                     [paginationPageSize]="paginationPageSize"
+                    [defaultExcelExportParams]="defaultExcelExportParams"
+                    [excelStyles]="excelStyles"
                     (gridReady)="onGridReady($event)"
                     (cellClicked)="onCellClicked($event)"
                     (columnVisible)="saveGridState()"

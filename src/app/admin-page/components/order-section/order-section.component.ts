@@ -9,6 +9,7 @@ import {
 } from 'ag-grid-community';
 import { CheckoutService } from '../../../shared-services/checkout-services/checkout.service';
 import { Order } from '../../../models/order.model';
+import { SHOPSPHERE_EXCEL_STYLES } from '../../../helper/ag-grid-excel-styles';
 
 @Component({
   selector: 'app-orders-section',
@@ -21,6 +22,7 @@ export class OrderSectionComponent implements OnInit {
   gridApi!: GridApi;
   columnApi!: ColumnApi;
   private gridStateKey = 'shopsphere_orders_grid_state';
+  excelStyles = SHOPSPHERE_EXCEL_STYLES;
 
   // Expandable sub-grid showing ordered products inside each order
   detailCellRendererParams: IDetailCellRendererParams = {
@@ -121,9 +123,9 @@ export class OrderSectionComponent implements OnInit {
       valueFormatter: (params) =>
         params.value != null
           ? `$${Number(params.value).toLocaleString('en-US', {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2
-            })}`
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          })}`
           : ''
     },
     {
@@ -137,7 +139,7 @@ export class OrderSectionComponent implements OnInit {
       field: 'status',
       headerName: 'Status',
       flex: 1,
-      minWidth:90,
+      minWidth: 90,
       enableRowGroup: true,
       filter: 'agSetColumnFilter',
       cellRenderer: (params: any) => {
@@ -175,6 +177,13 @@ export class OrderSectionComponent implements OnInit {
     }
   ];
 
+  defaultExcelExportParams = {
+    fileName: 'ShopSphere-Orders.xlsx',
+    sheetName: 'Orders',
+    // Only exports data columns (automatically skips checkbox & Action)
+    columnKeys: ['orderId', 'name', 'items', 'total', 'payment', 'status']
+  };
+
   defaultColDef: ColDef = {
     flex: 1,
     minWidth: 80,
@@ -183,7 +192,7 @@ export class OrderSectionComponent implements OnInit {
     filter: true
   };
 
-  constructor(private checkoutService: CheckoutService) {}
+  constructor(private checkoutService: CheckoutService) { }
 
   ngOnInit(): void {
     this.checkoutService.orders$.subscribe((orders) => {
