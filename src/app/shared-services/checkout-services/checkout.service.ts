@@ -27,8 +27,8 @@ export class CheckoutService {
       pinCode: '400001',
       delivery: 'Express',
       payment: 'UPI',
-      items: 2,
-      total: 7398,
+      items: 1,
+      total: 8200.79,
       status: 'Shipped',
       products: []
     },
@@ -43,7 +43,7 @@ export class CheckoutService {
       delivery: 'Standard',
       payment: 'Card',
       items: 1,
-      total: 89999,
+      total: 30917.19,
       status: 'Processing',
       products: []
     }
