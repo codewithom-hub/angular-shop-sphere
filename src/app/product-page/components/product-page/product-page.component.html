@@ -177,15 +177,17 @@
                     </div>
                     @if (!isLoading && filteredProducts.length > 0) {
                     <div class="page-nav">
-                        <div class="paginator">
-                            <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize"
-                                [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)" showFirstLastButtons>
-                            </mat-paginator>
-                        </div>
-                        @if(isPageSize === 50){
-                        <div class="topnav">
-                            <mat-icon (click)="scrollToTop()">navigation</mat-icon>
-                        </div>
+                        @if(filteredProducts.length > 6){
+                            <div class="paginator">
+                                <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize"
+                                    [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)" showFirstLastButtons>
+                                </mat-paginator>
+                            </div>
+                            @if(isPageSize === 50){
+                            <div class="topnav">
+                                <mat-icon (click)="scrollToTop()">navigation</mat-icon>
+                            </div>
+                        }
                         }
                     </div>
                     }@else if(!isLoading){
