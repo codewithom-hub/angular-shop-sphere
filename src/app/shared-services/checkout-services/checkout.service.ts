@@ -51,6 +51,7 @@ export class CheckoutService {
 
   private orderDetailSubject = new BehaviorSubject<Order[]>(this.loadOrders());
   orders$ = this.orderDetailSubject.asObservable();
+  
   private totalOrderSubject = new BehaviorSubject(0);
   totalOrder$ = this.totalOrderSubject.asObservable();
 

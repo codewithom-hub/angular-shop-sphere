@@ -2,6 +2,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
 import type { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
+import 'ag-grid-enterprise';
 import { Product } from '../../../models/product.model';
 import { ProductDetailDialogComponent } from '../product-detail-dialog/product-detail-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -73,6 +74,7 @@ export class ProductsSectionComponent implements OnInit {
     this.gridApi = event.api;
   }
 
+  //cell clicked btn
   onCellClicked(event: any): void {
     const action = event.event?.target?.closest('button')?.getAttribute('data-action');
     if (!action) return;
@@ -135,6 +137,10 @@ export class ProductsSectionComponent implements OnInit {
     this.service.saveProduct(updatedList);
   }
 
+  round(data:any){
+    Math.round(data);
+  }
+
 
   colDefs: ColDef[] = [
     {
@@ -153,7 +159,7 @@ export class ProductsSectionComponent implements OnInit {
       headerName: 'Product / Image',
       flex: 4,
       resizable: true,
-      filter: 'agTextColumnFilter',
+      filter: 'agSetCloumnFilter',
       cellRenderer: (params: any) => {
         const p = params.data;
         const imgUrl = p?.images?.[0] || 'assets/placeholder.png';
@@ -172,7 +178,8 @@ export class ProductsSectionComponent implements OnInit {
     {
       field: 'category',
       headerName: 'Category',
-      filter: 'agTextColumnFilter',
+      rowGroup: true,
+      hide:true,
       valueFormatter: (params) =>
         params.value ? params.value.charAt(0).toUpperCase() + params.value.slice(1) : ''
     },
@@ -185,6 +192,7 @@ export class ProductsSectionComponent implements OnInit {
     {
       field: 'stock',
       headerName: 'Stock',
+      aggFunc: 'sum',
       cellRenderer: (params: any) => {
         const stock = params.value ?? 0;
         const colorClass = stock === 0 ? 'red' : stock <= 5 ? 'amber' : 'green';
@@ -203,6 +211,7 @@ export class ProductsSectionComponent implements OnInit {
     {
       field: 'rating',
       headerName: 'Rating',
+      aggFunc: 'avg',
       cellRenderer: (params: any) => `★ ${params.value ?? 0}`
     },
     {
@@ -227,7 +236,7 @@ export class ProductsSectionComponent implements OnInit {
     minWidth: 150,
     resizable: true,
     sortable: true,
-    filter: true
+    filter: 'agSetCloumnFilter'
   };
 
 

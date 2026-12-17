@@ -140,7 +140,6 @@ export class ProductDetailDialogComponent implements OnInit {
     };
 
     if (!this.data) {
-      // Add product directly to service
       this.service.addProduct(payload);
       this.showSnackbar('Product Added')
     }else{
