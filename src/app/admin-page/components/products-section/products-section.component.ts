@@ -224,7 +224,7 @@ export class ProductsSectionComponent implements OnInit {
       resizable: true,
       maxWidth: 200,
       suppressColumnsToolPanel: false,
-      filter: 'agSetCloumnFilter',
+      filter: 'agSetColumnFilter',
       cellRenderer: (params: any) => {
         if (params.node?.group || !params.data) {
           return `
@@ -253,7 +253,7 @@ export class ProductsSectionComponent implements OnInit {
     {
       field: 'category',
       headerName: 'Category',
-      filter: 'agSetCloumnFilter',
+      filter: 'agSetColumnFilter',
       enableRowGroup: true,
       minWidth: 80,
       valueFormatter: (params) =>
@@ -321,7 +321,7 @@ export class ProductsSectionComponent implements OnInit {
     flex: 1,
     resizable: true,
     sortable: true,
-    filter: 'agSetCloumnFilter'
+    filter: 'agSetColumnFilter'
   };
 
 
