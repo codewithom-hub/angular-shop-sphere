@@ -43,6 +43,10 @@ export class ProductsSectionComponent implements OnInit {
     this.service.products$.subscribe((products: Product[]) => {
       this.productList = products;
       this.rowData = products;
+
+      if (this.gridApi) {
+        this.gridApi.refreshClientSideRowModel('aggregate');
+      }
     });
 
     // Fetch products through service
@@ -139,7 +143,8 @@ export class ProductsSectionComponent implements OnInit {
 
     this.service.saveProduct(updatedList);
 
-    // Refresh the status cells immediately while keeping row checkboxes selected
+    // Refresh the status cells and group aggregations immediately
+    this.gridApi.refreshClientSideRowModel('aggregate');
     this.gridApi.refreshCells({ columns: ['status'], force: true });
   }
 
@@ -208,7 +213,7 @@ export class ProductsSectionComponent implements OnInit {
       filter: false,
       resizable: false,
       pinned: 'left',
-      suppressColumnsToolPanel: true
+      suppressColumnsToolPanel: true,
     },
     {
       field: 'title',
@@ -276,6 +281,13 @@ export class ProductsSectionComponent implements OnInit {
       headerName: 'Status',
       enableRowGroup: true,
       minWidth: 80,
+      aggFunc: (params) => {
+        if (!params.values || params.values.length === 0) return 'Active';
+        const allInactive = params.values.every(
+          (val: string) => (val || 'Active').toLowerCase() === 'inactive'
+        );
+        return allInactive ? 'Inactive' : 'Active';
+      },
       cellRenderer: (params: any) => {
         const status = params.value || 'Active';
         const colorClass = status.toLowerCase() === 'active' ? 'green' : 'red';
@@ -300,12 +312,16 @@ export class ProductsSectionComponent implements OnInit {
       pinned: 'right',
       suppressColumnsToolPanel: true,
       maxWidth: 100,
-      cellRenderer: () => `
-      <div class="action-btns">
-        <button type="button" data-action="edit" title="Edit">✎</button>
-        <button type="button" data-action="delete" title="Delete">×</button>
-      </div>
-    `
+      cellRenderer: (params: any) => {
+        const isGrouped = params.columnApi?.getRowGroupColumns()?.length > 0;
+        if (isGrouped || params.node?.group) return '';
+
+        return `
+        <div class="action-btns">
+          <button type="button" data-action="edit" title="Edit">✎</button>
+          <button type="button" data-action="delete" title="Delete">×</button>
+        </div>`;
+      }
     }
   ];
 
