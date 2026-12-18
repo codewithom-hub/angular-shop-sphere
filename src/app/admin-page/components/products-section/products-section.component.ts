@@ -1,5 +1,4 @@
-
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ProductServiceService } from '../../../shared-services/product-services/product-service.service';
 import type { ColDef, ColumnApi, GridApi, GridReadyEvent, SideBarDef } from 'ag-grid-community';
 import 'ag-grid-enterprise';
@@ -25,6 +24,9 @@ export class ProductsSectionComponent implements OnInit {
   searchValue = new FormControl('');
   public paginationPageSize = 8;
 
+  gridApi!: GridApi;
+  columnApi!: ColumnApi;
+
   constructor(
     private service: ProductServiceService,
     private dialog: MatDialog
@@ -39,40 +41,37 @@ export class ProductsSectionComponent implements OnInit {
 
     // Listen for product list changes
     this.service.products$.subscribe((products: Product[]) => {
-
       this.productList = products;
       this.rowData = products;
-
     });
 
     // Fetch products through service
     this.service.loadProducts();
 
-    //search bar handling
+    // Search bar handling synced with agSetColumnFilter
     this.searchValue.valueChanges.subscribe((value) => {
-
       if (!this.gridApi) return;
 
       const currentFilters = this.gridApi.getFilterModel();
+      const searchTerm = value?.trim().toLowerCase();
 
-      if (value) {
+      if (searchTerm) {
+        const matchingTitles = this.productList
+          .filter(p => p.title?.toLowerCase().includes(searchTerm))
+          .map(p => p.title);
+
         currentFilters['title'] = {
-          filterType: 'text',
-          type: 'contains',
-          filter: value
+          filterType: 'set',
+          values: matchingTitles
         };
       } else {
         delete currentFilters['title'];
       }
 
       this.gridApi.setFilterModel(currentFilters);
-
     });
 
   }
-
-  gridApi!: GridApi;
-  columnApi!: ColumnApi;
 
   onGridReady(event: GridReadyEvent) {
     this.gridApi = event.api;
@@ -93,7 +92,7 @@ export class ProductsSectionComponent implements OnInit {
     localStorage.setItem(this.gridStateKey, JSON.stringify(columnState));
   }
 
-  //cell clicked btn
+  // Cell clicked button actions
   onCellClicked(event: any): void {
     const action = event.event?.target?.closest('button')?.getAttribute('data-action');
     if (!action) return;
@@ -101,10 +100,9 @@ export class ProductsSectionComponent implements OnInit {
     if (action === 'edit') {
       this.openDialog(event.data);
     } else if (action === 'delete') {
-      this.service.deleteProduct(event.data.id)
+      this.service.deleteProduct(event.data.id);
     }
   }
-
 
   openDialog(product?: Product) {
     const dialogRef = this.dialog.open(ProductDetailDialogComponent, {
@@ -118,7 +116,7 @@ export class ProductsSectionComponent implements OnInit {
       if (product) {
         this.service.updateProduct(result);
       }
-    })
+    });
   }
 
   toggleSelectedStatus() {
@@ -156,8 +154,6 @@ export class ProductsSectionComponent implements OnInit {
     this.service.saveProduct(updatedList);
   }
 
-
-  // Add inside ProductsSectionComponent class:
   public sideBar: SideBarDef | string | string[] | boolean | null = {
     toolPanels: [
       {
@@ -189,10 +185,8 @@ export class ProductsSectionComponent implements OnInit {
   defaultExcelExportParams = {
     fileName: 'ShopSphere-Products.xlsx',
     sheetName: 'Products',
-    // Only exports these exact columns (automatically skips checkbox & Actions)
     columnKeys: ['title', 'category', 'discountedPrice', 'stock', 'status', 'rating'],
     processCellCallback: (params: any) => {
-      // Strip HTML from custom cellRenderers so Excel gets clean values
       if (params.column.getColId() === 'title') {
         return params.node?.data?.title ?? '';
       }
@@ -202,7 +196,6 @@ export class ProductsSectionComponent implements OnInit {
       return params.value;
     }
   };
-
 
   colDefs: ColDef[] = [
     {
@@ -316,7 +309,6 @@ export class ProductsSectionComponent implements OnInit {
     }
   ];
 
-
   defaultColDef: ColDef = {
     flex: 1,
     resizable: true,
@@ -324,8 +316,9 @@ export class ProductsSectionComponent implements OnInit {
     filter: 'agSetColumnFilter'
   };
 
-
+  // Category dropdown filter synced with agSetColumnFilter
   filterChange(category: string) {
+    if (!this.gridApi) return;
 
     const currentFilters = this.gridApi.getFilterModel();
 
@@ -333,14 +326,12 @@ export class ProductsSectionComponent implements OnInit {
       delete currentFilters['category'];
     } else {
       currentFilters['category'] = {
-        filterType: 'text',
-        type: 'equals',
-        filter: category
+        filterType: 'set',
+        values: [category]
       };
     }
 
     this.gridApi.setFilterModel(currentFilters);
-
   }
 
 }
