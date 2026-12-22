@@ -7,6 +7,17 @@
     border-radius: 16px;
     color: $dark;
     box-sizing: border-box;
+    height: 650px;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #cfcbe1;
+        border-radius: 4px;
+    }
 
     .close-btn {
         position: absolute;
@@ -238,18 +249,9 @@
     }
 
     .reviews-scroll {
-        max-height: 210px;
-        overflow-y: auto;
         padding: 4px 16px;
 
-        &::-webkit-scrollbar {
-            width: 6px;
-        }
 
-        &::-webkit-scrollbar-thumb {
-            background-color: #cbd5e1;
-            border-radius: 4px;
-        }
     }
 
     .review-item {
