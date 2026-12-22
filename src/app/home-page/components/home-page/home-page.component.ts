@@ -5,6 +5,8 @@ import { ProductServiceService } from '../../../shared-services/product-services
 import { Product } from '../../../models/product.model';
 import { WishlistService } from '../../../shared-services/wishlist-services/wishlist.service';
 import { BagService } from '../../../shared-services/bag-services/bag.service';
+import { MatDialog } from '@angular/material/dialog';
+import { ProductDialogComponent } from '../../../product-dialog/product-dialog/product-dialog.component';
 
 @Component({
   selector: 'app-home-page',
@@ -24,7 +26,8 @@ export class HomePageComponent implements OnInit {
     private routes: Router,
     private productService: ProductServiceService,
     private bagService: BagService,
-    private wishlistService: WishlistService
+    private wishlistService: WishlistService,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -82,5 +85,11 @@ export class HomePageComponent implements OnInit {
       item => item.id === productId
     );
   }
+
+  openDialog(product:any){
+      this.dialog.open(ProductDialogComponent,{
+        data: product
+      });
+    }
 
 }

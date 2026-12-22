@@ -107,69 +107,72 @@
                         product.id){
                         <div class="product-card">
 
-                            <div class="image-container">
-                                <img [src]="product.thumbnail" [alt]="product.title">
-                            </div>
-
-                            <div class="product-details">
-                                <div class="category-tag">
-                                    <span>{{product.category | titlecase }}</span>
+                            <div class="dialog-click-area" (click)="openDialog(product)">
+                                <div class="image-container">
+                                    <img [src]="product.thumbnail" [alt]="product.title">
                                 </div>
 
-                                <div class="name">
-                                    <p class="font-dark">{{product.title}}</p>
-                                </div>
-                            </div>
-
-
-                            <div class="aligned-info">
-                                <div class="price">
-                                    @if (product.discountPercentage && product.discountPercentage > 0) {
-                                    <p class="discounted-price font-dark">{{ product.discountedPrice | currency:'USD' }}
-                                    </p>
-                                    <p class="original-price">{{ product.price | currency:'USD' }}</p>
-                                    } @else {
-                                    <p class="discounted-price font-dark">{{ product.price | currency:'USD' }}</p>
-                                    }
-                                </div>
-                                <div class="info">
-                                    <div class="rating">
-                                        <p><mat-icon>star</mat-icon></p>
-                                        <p>{{product.rating}}</p>
+                                <div class="product-details">
+                                    <div class="category-tag">
+                                        <span>{{product.category | titlecase }}</span>
                                     </div>
-                                    <p>&CenterDot;</p>
-                                    <div class="stock">
-                                        <p>{{product.availabilityStatus}}</p>
+
+                                    <div class="name">
+                                        <p class="font-dark">{{product.title}}</p>
                                     </div>
                                 </div>
 
-                                <div class="add-to-btns">
-                                    @if (product.stock > 0) {
-                                    <button mat-flat-button class="bag-btn" (click)="addProduct(product)">
-                                        <div class="btn-text">
-                                            <p><mat-icon>add</mat-icon></p>
-                                            <p>Add to bag</p>
-                                        </div>
-                                    </button>
-                                    } @else {
-                                    <button mat-flat-button class="out-of-stock-btn" disabled>
-                                        <div class="btn-text-disable">
-                                            <p><mat-icon>block</mat-icon></p>
-                                            <p>Out of stock</p>
-                                        </div>
-                                    </button>
-                                    }
 
-                                    <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
-                                        @if(isWishlisted(product.id)){
-                                        <p><mat-icon>favorite</mat-icon></p>
-                                        }@else{
-                                        <p><mat-icon>favorite_outline</mat-icon></p>
+                                <div class="aligned-info">
+                                    <div class="price">
+                                        @if (product.discountPercentage && product.discountPercentage > 0) {
+                                        <p class="discounted-price font-dark">{{ product.discountedPrice |
+                                            currency:'USD' }}
+                                        </p>
+                                        <p class="original-price">{{ product.price | currency:'USD' }}</p>
+                                        } @else {
+                                        <p class="discounted-price font-dark">{{ product.price | currency:'USD' }}</p>
                                         }
-
-                                    </button>
+                                    </div>
+                                    <div class="info">
+                                        <div class="rating">
+                                            <p><mat-icon>star</mat-icon></p>
+                                            <p>{{product.rating}}</p>
+                                        </div>
+                                        <p>&CenterDot;</p>
+                                        <div class="stock">
+                                            <p>{{product.availabilityStatus}}</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                            <div class="add-to-btns">
+                                @if (product.stock > 0) {
+                                <button mat-flat-button class="bag-btn" (click)="addProduct(product)">
+                                    <div class="btn-text">
+                                        <p><mat-icon>add</mat-icon></p>
+                                        <p>Add to bag</p>
+                                    </div>
+                                </button>
+                                } @else {
+                                <button mat-flat-button class="out-of-stock-btn" disabled>
+                                    <div class="btn-text-disable">
+                                        <p><mat-icon>block</mat-icon></p>
+                                        <p>Out of stock</p>
+                                    </div>
+                                </button>
+                                }
+
+                                <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
+                                    @if(isWishlisted(product.id)){
+                                    <p><mat-icon>favorite</mat-icon></p>
+                                    }@else{
+                                    <p><mat-icon>favorite_outline</mat-icon></p>
+                                    }
+
+                                </button>
+                            </div>
+
 
                         </div>
                         }
@@ -178,15 +181,15 @@
                     @if (!isLoading && filteredProducts.length > 0) {
                     <div class="page-nav">
                         @if(filteredProducts.length > 6){
-                            <div class="paginator">
-                                <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize"
-                                    [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)" showFirstLastButtons>
-                                </mat-paginator>
-                            </div>
-                            @if(isPageSize === 50){
-                            <div class="topnav">
-                                <mat-icon (click)="scrollToTop()">navigation</mat-icon>
-                            </div>
+                        <div class="paginator">
+                            <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize"
+                                [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)" showFirstLastButtons>
+                            </mat-paginator>
+                        </div>
+                        @if(isPageSize === 50){
+                        <div class="topnav">
+                            <mat-icon (click)="scrollToTop()">navigation</mat-icon>
+                        </div>
                         }
                         }
                     </div>

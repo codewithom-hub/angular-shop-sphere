@@ -7,6 +7,8 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { BagService } from '../../../shared-services/bag-services/bag.service';
 import { WishlistService } from '../../../shared-services/wishlist-services/wishlist.service';
 import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from '@angular/material/dialog';
+import { ProductDialogComponent } from '../../../product-dialog/product-dialog/product-dialog.component';
 
 @Component({
   selector: 'app-product-page',
@@ -44,7 +46,8 @@ export class ProductPageComponent implements OnInit {
     private dataService: ProductServiceService,
     private bagService: BagService,
     private wishlistService: WishlistService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private dialog: MatDialog
   ) {
     this.filterForm = this.fb.group(this.defaultFilters);
   }
@@ -170,6 +173,12 @@ export class ProductPageComponent implements OnInit {
     this.pageSize = event.pageSize;
     this.isPageSize = event.pageSize;
     this.pageIndex = event.pageIndex;
+  }
+
+  openDialog(product:any){
+    this.dialog.open(ProductDialogComponent,{
+      data: product
+    });
   }
 
   scrollToTop(): void {

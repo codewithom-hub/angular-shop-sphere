@@ -9,6 +9,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { LoginDialogComponent } from './admin-login-dialog/login-dialog/login-dialog.component';
+import { ProductDialogComponent } from './product-dialog/product-dialog/product-dialog.component';
 
 @NgModule({
   declarations: [
@@ -16,6 +17,7 @@ import { LoginDialogComponent } from './admin-login-dialog/login-dialog/login-di
   ],
   imports: [
     BrowserModule,
+    ProductDialogComponent,
     AppRoutingModule,
     BrowserAnimationsModule,
     HeaderComponent,

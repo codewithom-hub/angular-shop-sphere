@@ -119,7 +119,7 @@
                                 <mat-form-field appearance="outline" class="coupon-input">
                                     <input matInput placeholder="coupon code" [formControl]="couponCode">
                                     @if(couponCode.hasError('invalidCoupon')){
-                                    <mat-error>Inavild coupon code</mat-error>
+                                    <mat-error class="invalid-coupon">Inavild coupon code</mat-error>
                                     }
                                 </mat-form-field>
                             </div>

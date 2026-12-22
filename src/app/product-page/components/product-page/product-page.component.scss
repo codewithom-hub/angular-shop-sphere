@@ -216,6 +216,13 @@
         box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.25s ease;
 
+    .dialog-click-area {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        cursor: pointer;
+    }
+
     .image-container {
         display: flex;
         justify-content: center;
@@ -395,7 +402,7 @@
 
 .main {
     display: flex;
-    align-items: stretch; 
+    align-items: stretch;
     gap: 24px;
 }
 
@@ -551,6 +558,7 @@
     .product-card {
         max-width: 130px;
         max-height: 290px;
+
 
         img {
             max-width: 130px;

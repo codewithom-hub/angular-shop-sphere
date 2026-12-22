@@ -105,7 +105,7 @@
 }
 
 // empty wishlist
-.main{
+.main {
     height: 427px;
     overflow-y: auto;
 }
@@ -114,6 +114,7 @@
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
+    margin-top: 6px;
 
     p {
         margin: 0;
@@ -128,13 +129,19 @@
     border-radius: 10px;
     width: 235px;
     padding: 12px;
-    height: 284px;
 
 
     transition:
         transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.25s ease;
+
+    .dialog-click-area {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        cursor: pointer;
+    }
 
     .image-container {
         display: flex;
@@ -192,9 +199,25 @@
         margin-top: auto;
 
         .price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
             margin: 3px 0;
             font-weight: 500;
             font-size: 15px;
+        }
+
+        .discounted-price {
+            font-size: 16px;
+            font-weight: 500;
+            color: #111827; // Dark primary text matching ₹196
+        }
+
+        .original-price {
+            font-size: 13px;
+            font-weight: 400;
+            color: #9ca3af; // Muted grey matching ₹200
+            text-decoration: line-through;
         }
 
 
@@ -290,9 +313,10 @@
 
 @media (max-width:769px) {
 
-    .main{
+    .main {
         height: 585px;
     }
+
     .product-card-list {
         justify-content: center;
         flex-wrap: wrap;

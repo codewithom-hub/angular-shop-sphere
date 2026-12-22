@@ -1,0 +1,113 @@
+<div class="product-dialog-wrapper">
+  <!-- Top-Right Close Button -->
+  <button mat-icon-button class="close-btn" mat-dialog-close aria-label="Close">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <!-- Top Two-Column Section (1 on left, 2 & 3 on right) -->
+  <div class="top-section">
+    <!-- 1. Left Product Image Box (Matches height of right side) -->
+    <div class="image-box">
+      <img [src]="productDetail.thumbnail" [alt]="productDetail.title" />
+    </div>
+
+    <!-- 2 & 3. Right Details & Action Buttons -->
+    <div class="right-column">
+      <div class="details-content">
+        <h2 class="title font-dark">{{ productDetail.title }}</h2>
+
+        <!-- Key-Value Specs Table (Category, Brand, Price) -->
+        <div class="specs-list">
+          <div class="spec-row">
+            <span class="spec-label font-dark">Category</span>
+            <span class="spec-colon">:</span>
+            <span class="spec-value">{{ productDetail.category | titlecase }}</span>
+          </div>
+
+          @if (productDetail.brand) {
+            <div class="spec-row">
+              <span class="spec-label font-dark">Brand</span>
+              <span class="spec-colon">:</span>
+              <span class="spec-value">{{ productDetail.brand }}</span>
+            </div>
+          }
+
+          <div class="spec-row price-row">
+            <span class="spec-label font-dark">Price</span>
+            <span class="spec-colon">:</span>
+            <div class="price-values">
+              @if (productDetail.discountPercentage && productDetail.discountPercentage > 0) {
+                <span class="discounted-price">{{ productDetail.discountedPrice | currency:'USD' }}</span>
+                <span class="original-price">{{ productDetail.price | currency:'USD' }}</span>
+              } @else {
+                <span class="discounted-price">{{ productDetail.price | currency:'USD' }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Action Buttons -->
+      <div class="action-btns">
+        @if (productDetail.stock > 0) {
+          <button mat-flat-button class="bag-btn" (click)="addProduct(productDetail)">
+            <div class="btn-content">
+              <mat-icon>add</mat-icon>
+              <span>Add to Bag</span>
+            </div>
+          </button>
+        } @else {
+          <button mat-flat-button class="out-of-stock-btn" disabled>
+            <div class="btn-content-disable">
+              <mat-icon>block</mat-icon>
+              <span>Out of Stock</span>
+            </div>
+          </button>
+        }
+
+        <button mat-stroked-button class="wishlist-btn" (click)="toggleWishlist(productDetail)">
+          <div class="btn-content">
+            <mat-icon>{{ isWishlisted(productDetail.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="desc-section">
+    <p class="description">{{ productDetail.description }}</p>
+  </div>
+  <!-- 4. Bottom Reviews Section -->
+  <div class="reviews-box">
+    <div class="reviews-header">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      <h3 class="font-dark">Reviews ({{ productDetail.reviews?.length || 0 }})</h3>
+    </div>
+
+    <div class="reviews-scroll">
+      @for (review of productDetail.reviews; track $index) {
+        <div class="review-item">
+          <div class="avatar">{{ getInitials(review.reviewerName) }}</div>
+
+          <div class="review-body">
+            <div class="review-top">
+              <span class="reviewer-name font-dark">{{ review.reviewerName }}</span>
+              <div class="review-rating">
+                <mat-icon>star</mat-icon>
+                <span>{{ review.rating | number:'1.1-1' }}</span>
+              </div>
+            </div>
+
+            <p class="comment">{{ review.comment }}</p>
+
+            @if (review.date) {
+              <span class="review-date">{{ review.date | date:'mediumDate' }}</span>
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="no-reviews">No reviews yet for this product.</p>
+      }
+    </div>
+  </div>
+</div>

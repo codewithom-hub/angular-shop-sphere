@@ -3,6 +3,8 @@ import { Product } from '../../../models/product.model';
 import { WishlistService } from '../../../shared-services/wishlist-services/wishlist.service';
 import { BagService } from '../../../shared-services/bag-services/bag.service';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { ProductDialogComponent } from '../../../product-dialog/product-dialog/product-dialog.component';
 
 @Component({
   selector: 'app-wishlist-page',
@@ -16,7 +18,8 @@ export class WishlistPageComponent implements OnInit {
   constructor(
     private wishlistProductService: WishlistService,
     private bagService: BagService,
-    private route : Router
+    private route : Router,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -41,6 +44,12 @@ export class WishlistPageComponent implements OnInit {
 
   goToProduct(){
     this.route.navigate(['product'])
+  }
+
+  openDialog(product:any){
+    this.dialog.open(ProductDialogComponent,{
+      data: product
+    });
   }
 
 }

@@ -1,0 +1,96 @@
+// 500 is the base color
+
+// Use this palette to show errors.
+$error-palette: (
+  50: #ffebee,
+  100: #ffcdd2,
+  200: #ea757b,
+  300: #e57373,
+  400: #ef5350,
+  500: #f44336,
+  600: #e53935,
+  700: #d32f2f,
+  800: #c62828,
+  900: #b71c1c,
+  A100: #ff8a80,
+  A200: #ff5252,
+  A400: #ff1744,
+  A700: #f443364a,
+  A800: #5F3F3F
+);
+
+// Use this palette to show success message, process completion message, etc.
+$success-palette: (
+  50: #e8f5e9,
+  100: #c8e6c9,
+  200: #a5d6a7,
+  300: #81c784,
+  400: #66bb6a,
+  500: #4caf50,
+  600: #2ac940,
+  700: #2fc72f,
+  800: #2e7d32,
+  900: #66bb6a33,
+  A100: #b9f6ca,
+  A200: #69f0ae,
+  A400: #00e676,
+  A700: #00c853
+);
+
+// Use this palette to show warnings.
+$warning-palette: (
+  50: #fffde7,
+  100: #fff9c4,
+  200: #fff59d,
+  300: #fff176,
+  400: #ffee58,
+  500: #ffc400,
+  600: #F3A51D,
+  700: #fec32d,
+  800: #d59454,
+  900: #7c7455,
+  A100: #d5945433,
+  A200: #f3a51d33,
+  A400: #473600,
+  A700: #261D00,
+);
+
+// Use this palette to show some information.
+$info-palette: (
+  50: #d9efff,
+  100: #b2deff,
+  200: #0088cc,
+  300: #68cffe,
+  400: #00A7DE,
+  500: #225e8f,
+  600: #38abdf,
+  700: #598599,
+  800: #3f505f,
+  900: #263238,
+  A100: #82b1ff,
+  A200: #448aff,
+  A300: #8584c4,
+  A400: #2979ff,
+  A700: #00a7de33,
+);
+
+// Common gray shade colors in Light and Dark theme
+$gray-palette: (
+  50: #ffffff,
+  100: #ededed,
+  200: #b8b8b8,
+  300: #888888,
+  400: #5e5e5e,
+  500: #303030,
+  600: #c7c7c7,
+  700: #444444,
+  800: #212121,
+  900: #000000,
+  A100: #ffffff0a,
+  A200: #000000cc,
+  A400: #00000052,
+  A700: #000000a1,
+  A800: #00000036,
+  A900: #0d0d0d,
+  )
+

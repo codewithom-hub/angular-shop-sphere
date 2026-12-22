@@ -12,7 +12,7 @@
                 </div>
                 @if (wishlistedProducts.length > 1) {
                 <button type="button" class="clear-bag-btn" (click)="emptyList()">
-                    Clear bag
+                    Clear list
                 </button>
                 }
             </div>
@@ -52,48 +52,57 @@
                     @for(product of wishlistedProducts; track product.id){
                     <div class="product-card">
 
-                        <div class="image-container">
-                            <img [src]="product.thumbnail" [alt]="product.title">
-                        </div>
-
-                        <div class="product-details">
-                            <div class="category-tag">
-                                <span>{{product.category | titlecase }}</span>
+                        <div class="dialog-click-area" (click)="openDialog(product)">
+                            <div class="image-container">
+                                <img [src]="product.thumbnail" [alt]="product.title">
                             </div>
 
-                            <div class="name">
-                                <p class="font-dark">{{product.title}}</p>
-                            </div>
-                        </div>
-
-
-                        <div class="aligned-info">
-                            <div class="price">
-                                <p>{{product.price | currency:'USD'}}</p>
-                            </div>
-                            <div class="info">
-                                <div class="rating">
-                                    <p><mat-icon>star</mat-icon></p>
-                                    <p>{{product.rating}}</p>
+                            <div class="product-details">
+                                <div class="category-tag">
+                                    <span>{{product.category | titlecase }}</span>
                                 </div>
-                                <p>&CenterDot;</p>
-                                <div class="stock">
-                                    <p>In stock</p>
+
+                                <div class="name">
+                                    <p class="font-dark">{{product.title}}</p>
                                 </div>
                             </div>
 
-                            <div class="add-to-btns">
-                                <button mat-flat-button class="bag-btn">
-                                    <div class="btn-text" (click)="addProduct(product)">
-                                        <p><mat-icon>add</mat-icon></p>
-                                        <p>Add to bag</p>
+
+                            <div class="aligned-info">
+                                <div class="price">
+                                    @if (product.discountPercentage && product.discountPercentage > 0) {
+                                    <p class="discounted-price font-dark">{{ product.discountedPrice |
+                                        currency:'USD' }}
+                                    </p>
+                                    <p class="original-price">{{ product.price | currency:'USD' }}</p>
+                                    } @else {
+                                    <p class="discounted-price font-dark">{{ product.price | currency:'USD' }}</p>
+                                    }
+                                </div>
+                                <div class="info">
+                                    <div class="rating">
+                                        <p><mat-icon>star</mat-icon></p>
+                                        <p>{{product.rating}}</p>
                                     </div>
-                                </button>
-
-                                <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
-                                    <p><mat-icon>favorite</mat-icon></p>
-                                </button>
+                                    <p>&CenterDot;</p>
+                                    <div class="stock">
+                                        <p>{{product.availabilityStatus}}</p>
+                                    </div>
+                                </div>
                             </div>
+                        </div>
+
+                        <div class="add-to-btns">
+                            <button mat-flat-button class="bag-btn">
+                                <div class="btn-text" (click)="addProduct(product)">
+                                    <p><mat-icon>add</mat-icon></p>
+                                    <p>Add to bag</p>
+                                </div>
+                            </button>
+
+                            <button mat-flat-button class="wishlist-btn" (click)="toggleWishlist(product)">
+                                <p><mat-icon>favorite</mat-icon></p>
+                            </button>
                         </div>
 
                     </div>

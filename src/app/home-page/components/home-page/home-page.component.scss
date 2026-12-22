@@ -244,6 +244,7 @@
     p {
         margin: 0;
     }
+
 }
 
 
@@ -255,12 +256,18 @@
     border-radius: 10px;
     width: 300px;
     padding: 12px;
-    height: 340px;
 
     transition:
         transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.25s ease;
+
+    .dialog-click-area {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        cursor: pointer;
+    }
 
     .image-container {
         display: flex;
