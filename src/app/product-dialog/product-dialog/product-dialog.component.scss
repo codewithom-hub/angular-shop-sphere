@@ -330,9 +330,10 @@
     }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 769px) {
     .top-section {
         flex-direction: column;
+        margin-top: 40px;
     }
 
     .image-box {
@@ -340,7 +341,7 @@
         height: 190px;
     }
 
-    .right-column .action-btns {
+    .right-column {
         flex-direction: column;
     }
 }

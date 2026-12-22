@@ -126,6 +126,15 @@
         overflow-x: auto;
         max-height: 430px;
         min-width: 380px;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
     }
 
     .product {

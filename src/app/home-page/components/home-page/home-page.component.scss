@@ -245,6 +245,7 @@
         margin: 0;
     }
 
+    
 }
 
 
@@ -256,6 +257,7 @@
     border-radius: 10px;
     width: 300px;
     padding: 12px;
+    height: 375px;
 
     transition:
         transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -483,8 +485,7 @@
     }
 
     .product-card {
-        max-width: 130px;
-        max-height: 290px;
+        max-width: 170px;
 
         img {
             max-width: 130px;
